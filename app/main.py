@@ -308,6 +308,7 @@ async def get_tts(
 
 
 @app.get("/")
+@app.get("/api/index")
 def serve_index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 
