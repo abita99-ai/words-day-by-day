@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
 from pathlib import Path
 from typing import Any
@@ -17,8 +18,9 @@ from pydantic import BaseModel
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 VOCAB_PATH = DATA_DIR / "vocab.json"
-PROGRESS_PATH = DATA_DIR / "progress.json"
-CACHE_DIR = BASE_DIR / "audio_cache"
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+PROGRESS_PATH = Path("/tmp/progress.json") if IS_VERCEL else (DATA_DIR / "progress.json")
+CACHE_DIR = Path("/tmp/audio_cache") if IS_VERCEL else (BASE_DIR / "audio_cache")
 STATIC_DIR = BASE_DIR / "static"
 
 ALLOWED_VOICES = {
@@ -68,7 +70,7 @@ def load_progress() -> dict[str, Any]:
 
 
 def save_progress(progress: dict[str, Any]) -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    PROGRESS_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(PROGRESS_PATH, "w", encoding="utf-8") as f:
         json.dump(progress, f, ensure_ascii=False, indent=2)
 

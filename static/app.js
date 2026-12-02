@@ -189,12 +189,37 @@
     });
   }
 
+  function loadLocalProgress() {
+    try {
+      const raw = localStorage.getItem("voca_progress");
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveLocalProgress(progress) {
+    try {
+      localStorage.setItem("voca_progress", JSON.stringify(progress));
+    } catch {}
+  }
+
+  function mergeProgress(serverProg, localProg) {
+    if (!localProg) return serverProg;
+    const completed = Array.from(new Set([...(serverProg.completed_days || []), ...(localProg.completed_days || [])])).sort((a, b) => a - b);
+    const starred = Array.from(new Set([...(serverProg.starred_ids || []), ...(localProg.starred_ids || [])])).sort((a, b) => a - b);
+    const mistakes = { ...(localProg.mistakes || {}), ...(serverProg.mistakes || {}) };
+    const last_session = serverProg.last_session || localProg.last_session || null;
+    return { ...serverProg, completed_days: completed, starred_ids: starred, mistakes, last_session };
+  }
+
   // ---------------- Curriculum / Home ----------------
   async function loadCurriculum() {
     const res = await fetch("/api/curriculum");
     const data = await res.json();
     state.curriculum = data;
-    state.progress = data.progress;
+    state.progress = mergeProgress(data.progress, loadLocalProgress());
+    saveLocalProgress(state.progress);
     populateVoiceSelect(data.voices);
     if (state.isMobile) {
       $("recorder-box").hidden = true;
@@ -568,27 +593,36 @@
 
   // ---------------- Progress API ----------------
   async function markDayCompleted(day) {
-    const res = await fetch("/api/progress", {
+    const completed = new Set(state.progress.completed_days || []);
+    completed.add(day);
+    state.progress.completed_days = Array.from(completed).sort((a, b) => a - b);
+    saveLocalProgress(state.progress);
+    renderHome();
+    fetch("/api/progress", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ day, completed: true }),
-    });
-    state.progress = await res.json();
-    renderHome();
+    }).catch(() => {});
   }
 
   async function toggleStarCurrentWord() {
     const word = state.currentDay.words[state.wordIndex];
-    const res = await fetch("/api/progress", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ toggle_star_id: word.id }),
-    });
-    state.progress = await res.json();
-    const isStarred = (state.progress.starred_ids || []).includes(word.id);
+    const starred = new Set(state.progress.starred_ids || []);
+    if (starred.has(word.id)) starred.delete(word.id);
+    else starred.add(word.id);
+    state.progress.starred_ids = Array.from(starred).sort((a, b) => a - b);
+    saveLocalProgress(state.progress);
+
+    const isStarred = starred.has(word.id);
     const btn = $("btn-toggle-star");
     btn.setAttribute("aria-pressed", String(isStarred));
     btn.textContent = isStarred ? "⭐ 중요 표시됨" : "☆ 중요 표시";
+
+    fetch("/api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ toggle_star_id: word.id }),
+    }).catch(() => {});
   }
 
   // ---------------- Review View (Day 11, 22, 33...) ----------------
