@@ -1,0 +1,886 @@
+(() => {
+  "use strict";
+
+  // Global state
+  const state = {
+    curriculum: null,
+    progress: { completed_days: [], starred_ids: [], mistakes: {} },
+    settings: {
+      voice: localStorage.getItem("voca_voice") || "en-US-JennyNeural",
+      speed: parseFloat(localStorage.getItem("voca_speed") || "1.0"),
+      pauseSeconds: parseInt(localStorage.getItem("voca_pause") || "3", 10),
+    },
+    // Study view state
+    currentDay: null,
+    wordIndex: 0,
+    steps: [],
+    stepIndex: 0,
+    isPlaying: false,
+    blindMode: false,
+    runToken: 0,
+    resumeToken: 0,
+    currentAudio: null,
+    isMobile: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.matchMedia("(pointer: coarse)").matches,
+    // Recorder state
+    mediaRecorder: null,
+    recordedChunks: [],
+    recordedUrl: null,
+    isRecording: false,
+    // Review state
+    quickPlaying: false,
+    quickIndex: 0,
+    quickToken: 0,
+    quizIndex: 0,
+    quizScore: 0,
+    quizResults: {},
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  // Views
+  const views = {
+    home: $("view-home"),
+    study: $("view-study"),
+    review: $("view-review"),
+  };
+
+  function showView(name) {
+    stopAllPlayback();
+    Object.entries(views).forEach(([k, el]) => {
+      el.hidden = k !== name;
+    });
+  }
+
+  function stopCurrentAudio() {
+    if (state.currentAudio) {
+      state.currentAudio.pause();
+      state.currentAudio.src = "";
+      state.currentAudio = null;
+    }
+  }
+
+  function cancelAutoResume() {
+    state.resumeToken++;
+  }
+
+  function stopAllPlayback() {
+    state.runToken++;
+    state.quickToken++;
+    cancelAutoResume();
+    state.isPlaying = false;
+    state.quickPlaying = false;
+    stopCurrentAudio();
+    updatePlayButton();
+    updateQuickPlayButton();
+    $("countdown-badge").hidden = true;
+  }
+
+  async function scheduleAutoResume(prefixMsg) {
+    if (state.isMobile) return;
+    const token = ++state.resumeToken;
+    for (let s = 3; s >= 1; s--) {
+      if (state.resumeToken !== token || state.isPlaying || state.isRecording) return;
+      $("recorder-status").textContent = `${prefixMsg} (${s}초 후 자동 학습 재개...)`;
+      const ok = await sleep(1000, state, "resumeToken", token);
+      if (!ok) return;
+    }
+    if (state.resumeToken === token && !state.isPlaying && !state.isRecording && !views.study.hidden) {
+      $("recorder-status").textContent = "자동 학습을 재개합니다.";
+      runStudyLoop();
+    }
+  }
+
+  function sleep(ms, tokenObj, tokenKey, expectedToken) {
+    return new Promise((resolve) => {
+      const start = Date.now();
+      const timer = setInterval(() => {
+        if (tokenObj[tokenKey] !== expectedToken) {
+          clearInterval(timer);
+          resolve(false);
+          return;
+        }
+        if (Date.now() - start >= ms) {
+          clearInterval(timer);
+          resolve(true);
+        }
+      }, 60);
+    });
+  }
+
+  function playTts(text, speed = state.settings.speed, tokenObj = state, tokenKey = "runToken", expectedToken = state.runToken) {
+    return new Promise((resolve) => {
+      if (tokenObj[tokenKey] !== expectedToken) {
+        resolve(false);
+        return;
+      }
+      stopCurrentAudio();
+      const url = `/api/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(state.settings.voice)}`;
+      const audio = new Audio(url);
+      audio.playbackRate = speed;
+      state.currentAudio = audio;
+
+      const finish = (ok) => {
+        if (state.currentAudio === audio) state.currentAudio = null;
+        resolve(ok && tokenObj[tokenKey] === expectedToken);
+      };
+
+      audio.addEventListener("ended", () => finish(true), { once: true });
+      audio.addEventListener("error", () => finish(false), { once: true });
+      audio.play().catch(() => finish(false));
+    });
+  }
+
+  async function runCountdown(seconds, tokenObj, tokenKey, expectedToken) {
+    const badge = $("countdown-badge");
+    badge.hidden = false;
+    for (let s = seconds; s >= 1; s--) {
+      if (tokenObj[tokenKey] !== expectedToken) {
+        badge.hidden = true;
+        return false;
+      }
+      badge.textContent = String(s);
+      const ok = await sleep(1000, tokenObj, tokenKey, expectedToken);
+      if (!ok) {
+        badge.hidden = true;
+        return false;
+      }
+    }
+    badge.hidden = true;
+    return true;
+  }
+
+  function getSavedSession() {
+    if (state.progress && state.progress.last_session) {
+      return state.progress.last_session;
+    }
+    try {
+      const raw = localStorage.getItem("voca_last_session");
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveLastSession(day, wordIndex, wordText) {
+    const session = { day, word_index: wordIndex, word: wordText };
+    state.progress.last_session = session;
+    try {
+      localStorage.setItem("voca_last_session", JSON.stringify(session));
+    } catch {}
+    fetch("/api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ last_session: session }),
+    }).catch(() => {});
+  }
+
+  function askResumeOrRestart(dayNumber, savedSession) {
+    return new Promise((resolve) => {
+      const dlg = $("resume-dialog");
+      const msg = $("resume-message");
+      const num = (savedSession.word_index || 0) + 1;
+      msg.textContent = `Day ${dayNumber}에서 이전에 학습하던 기록(${num}번 단어: "${savedSession.word}")이 있습니다. 어디부터 시작할까요?`;
+      const onClose = () => {
+        dlg.removeEventListener("close", onClose);
+        resolve(dlg.returnValue);
+      };
+      dlg.addEventListener("close", onClose);
+      dlg.showModal();
+    });
+  }
+
+  // ---------------- Curriculum / Home ----------------
+  async function loadCurriculum() {
+    const res = await fetch("/api/curriculum");
+    const data = await res.json();
+    state.curriculum = data;
+    state.progress = data.progress;
+    populateVoiceSelect(data.voices);
+    if (state.isMobile) {
+      $("recorder-box").hidden = true;
+    }
+    renderHome();
+
+    const saved = getSavedSession();
+    if (saved && saved.day) {
+      const choice = await askResumeOrRestart(saved.day, saved);
+      if (choice === "resume") {
+        openDay(saved.day, saved.word_index || 0);
+      } else if (choice === "restart") {
+        openDay(saved.day, 0);
+      }
+    }
+  }
+
+  function populateVoiceSelect(voices) {
+    const sel = $("setting-voice");
+    sel.innerHTML = "";
+    Object.entries(voices).forEach(([id, label]) => {
+      const opt = document.createElement("option");
+      opt.value = id;
+      opt.textContent = label;
+      if (id === state.settings.voice) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    $("setting-speed").value = String(state.settings.speed);
+    $("setting-pause").value = String(state.settings.pauseSeconds);
+  }
+
+  function renderHome() {
+    const { days, total_words, total_days } = state.curriculum;
+    const completed = new Set(state.progress.completed_days || []);
+    const doneCount = completed.size;
+
+    $("overall-progress-text").textContent = `${doneCount} / ${total_days}일 완료`;
+    $("overall-progress-bar").max = Math.max(1, total_days);
+    $("overall-progress-bar").value = doneCount;
+
+    $("home-summary").textContent = `총 ${total_words}개 단어 · ${total_days}일 커리큘럼 (매일 10단어 + 11일차 누적 복습)`;
+
+    const grid = $("day-grid");
+    grid.innerHTML = "";
+    days.forEach((d) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "day-card";
+      if (d.type === "review") card.classList.add("review-card");
+      if (completed.has(d.day)) card.classList.add("completed");
+
+      const statusIcon = completed.has(d.day) ? "✅" : d.type === "review" ? "🔥" : "📘";
+      card.innerHTML = `
+        <div class="day-card-top">
+          <span>${d.title}</span>
+          <span>${statusIcon}</span>
+        </div>
+        <div class="day-card-sub">${escapeHtml(d.subtitle)}</div>
+        <div class="day-card-meta">${d.type === "review" ? "빠른 듣기 100 + 중요도 20 퀴즈" : `${d.count}개 단어 · 약 10~15분`}</div>
+      `;
+      card.addEventListener("click", () => openDay(d.day));
+      grid.appendChild(card);
+    });
+  }
+
+  function getNextUncompletedDay() {
+    const completed = new Set(state.progress.completed_days || []);
+    const next = state.curriculum.days.find((d) => !completed.has(d.day));
+    return next ? next.day : state.curriculum.days[0].day;
+  }
+
+  async function openDay(dayNumber, startWordIndex = null) {
+    const res = await fetch(`/api/day/${dayNumber}`);
+    const dayData = await res.json();
+    state.currentDay = dayData;
+    if (dayData.type === "review") {
+      openReviewView(dayData);
+    } else {
+      let initialIdx = 0;
+      if (startWordIndex !== null) {
+        initialIdx = startWordIndex;
+      } else {
+        const saved = getSavedSession();
+        if (saved && saved.day === dayNumber && saved.word_index > 0) {
+          const choice = await askResumeOrRestart(dayNumber, saved);
+          if (choice === "dismiss") return;
+          initialIdx = choice === "resume" ? saved.word_index : 0;
+        }
+      }
+      openStudyView(dayData, initialIdx);
+    }
+  }
+
+  // ---------------- Daily 10-Word Study View ----------------
+  function buildWordSteps(word) {
+    const steps = [];
+    for (let r = 1; r <= 5; r++) {
+      steps.push({
+        kind: "word_listen",
+        label: `단어 원어민 듣기 (${r} / 5)`,
+        detail: "원어민 발음을 집중해서 들어보세요.",
+        text: word.word,
+        exprIndex: -1,
+      });
+    }
+    steps.push({
+      kind: "word_shadow",
+      label: "단어 따라하기 연습",
+      detail: "큰 소리로 따라 말해보세요. (마이크 녹음으로 비교 가능)",
+      text: word.word,
+      exprIndex: -1,
+    });
+
+    (word.expressions || []).forEach((expr, idx) => {
+      for (let r = 1; r <= 3; r++) {
+        steps.push({
+          kind: "expr_listen",
+          label: `표현문 ${idx + 1} 듣기 (${r} / 3)`,
+          detail: "표현문의 억양과 리듬을 들어보세요.",
+          text: expr.en,
+          exprIndex: idx,
+        });
+      }
+      for (let r = 1; r <= 3; r++) {
+        steps.push({
+          kind: "expr_shadow",
+          label: `표현문 ${idx + 1} 따라하기 (${r} / 3)`,
+          detail: "카운트다운 동안 원어민처럼 따라 말해보세요.",
+          text: expr.en,
+          exprIndex: idx,
+        });
+      }
+    });
+
+    return steps;
+  }
+
+  function openStudyView(dayData, initialIdx = 0) {
+    showView("study");
+    state.wordIndex = initialIdx;
+    loadWordIntoStudy(initialIdx);
+  }
+
+  function loadWordIntoStudy(index) {
+    cancelAutoResume();
+    const words = state.currentDay.words;
+    state.wordIndex = Math.max(0, Math.min(index, words.length - 1));
+    const word = words[state.wordIndex];
+    state.steps = buildWordSteps(word);
+    state.stepIndex = 0;
+    clearRecording();
+    saveLastSession(state.currentDay.day, state.wordIndex, word.word);
+
+    $("study-day-title").textContent = state.currentDay.title;
+    $("study-word-counter").textContent = `${state.wordIndex + 1} / ${words.length}`;
+    $("study-progress-bar").max = words.length;
+    $("study-progress-bar").value = state.wordIndex + 1;
+
+    $("study-word").textContent = word.word;
+    $("study-phonetic").textContent = word.phonetic || "";
+    $("study-meaning").textContent = word.meaning_ko || "";
+
+    const starBtn = $("btn-toggle-star");
+    const isStarred = (state.progress.starred_ids || []).includes(word.id);
+    starBtn.setAttribute("aria-pressed", String(isStarred));
+    starBtn.textContent = isStarred ? "⭐ 중요 표시됨" : "☆ 중요 표시";
+
+    renderExpressionsList(word);
+    renderCurrentStepUI();
+  }
+
+  function renderExpressionsList(word) {
+    const ul = $("expressions-list");
+    ul.innerHTML = "";
+    (word.expressions || []).forEach((expr, idx) => {
+      const li = document.createElement("li");
+      li.className = "expr-item";
+      li.dataset.exprIdx = String(idx);
+      li.innerHTML = `
+        <div>
+          <div class="expr-en">${escapeHtml(expr.en)}</div>
+          <div class="expr-ko">${escapeHtml(expr.ko || "")}</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-play-expr="${idx}" aria-label="표현문 듣기">🔊</button>
+      `;
+      li.querySelector("[data-play-expr]").addEventListener("click", () => {
+        const token = ++state.runToken;
+        state.isPlaying = false;
+        updatePlayButton();
+        playTts(expr.en, state.settings.speed, state, "runToken", token);
+      });
+      ul.appendChild(li);
+    });
+  }
+
+  function renderCurrentStepUI() {
+    const step = state.steps[state.stepIndex];
+    const pill = $("phase-pill");
+    const detail = $("phase-detail");
+    if (!step) {
+      pill.textContent = "단어 완료";
+      pill.className = "phase-pill done";
+      detail.textContent = "이 단어의 모든 듣기·따라하기를 마쳤습니다!";
+      return;
+    }
+
+    pill.textContent = step.label;
+    pill.className = "phase-pill" + (step.kind.includes("shadow") ? " shadowing" : "");
+    detail.textContent = step.detail;
+
+    document.querySelectorAll("#expressions-list .expr-item").forEach((el) => {
+      el.classList.toggle("active-expr", Number(el.dataset.exprIdx) === step.exprIndex);
+    });
+  }
+
+  function updatePlayButton() {
+    const btn = $("btn-play-pause");
+    btn.textContent = state.isPlaying ? "⏸ 일시정지" : "▶ 자동 학습 시작";
+  }
+
+  async function runStudyLoop() {
+    const token = ++state.runToken;
+    state.isPlaying = true;
+    updatePlayButton();
+
+    while (state.isPlaying && state.runToken === token) {
+      if (state.stepIndex >= state.steps.length) {
+        // Move to next word or complete day
+        if (state.wordIndex < state.currentDay.words.length - 1) {
+          loadWordIntoStudy(state.wordIndex + 1);
+          // Continue automatically on next word
+          state.isPlaying = true;
+          updatePlayButton();
+        } else {
+          await markDayCompleted(state.currentDay.day);
+          state.isPlaying = false;
+          updatePlayButton();
+          $("phase-pill").textContent = "🎉 오늘 학습 완료!";
+          $("phase-pill").className = "phase-pill done";
+          $("phase-detail").textContent = `${state.currentDay.title} 10개 단어 학습을 모두 마쳤습니다.`;
+          break;
+        }
+      }
+
+      renderCurrentStepUI();
+      const step = state.steps[state.stepIndex];
+
+      if (step.kind === "word_listen" || step.kind === "expr_listen") {
+        const ok = await playTts(step.text, state.settings.speed, state, "runToken", token);
+        if (!ok) break;
+        const gapMs = step.kind === "expr_listen" ? 220 : 450;
+        const paused = await sleep(gapMs, state, "runToken", token);
+        if (!paused) break;
+      } else if (step.kind === "word_shadow" || step.kind === "expr_shadow") {
+        const ok = await runCountdown(state.settings.pauseSeconds, state, "runToken", token);
+        if (!ok) break;
+      }
+
+      if (state.runToken !== token) break;
+      state.stepIndex++;
+    }
+  }
+
+  function togglePlayPause() {
+    cancelAutoResume();
+    if (state.isPlaying) {
+      state.runToken++;
+      state.isPlaying = false;
+      stopCurrentAudio();
+      $("countdown-badge").hidden = true;
+      updatePlayButton();
+    } else {
+      runStudyLoop();
+    }
+  }
+
+  // ---------------- Voice Recording (MediaRecorder) ----------------
+  function clearRecording() {
+    if (state.recordedUrl) {
+      URL.revokeObjectURL(state.recordedUrl);
+      state.recordedUrl = null;
+    }
+    $("btn-play-mine").disabled = true;
+    $("btn-compare-native").disabled = true;
+    $("recorder-status").textContent = "따라하기 녹음으로 내 발음을 원어민과 비교해 보세요.";
+  }
+
+  async function toggleRecording() {
+    cancelAutoResume();
+    const btn = $("btn-record");
+    if (state.isRecording && state.mediaRecorder) {
+      state.mediaRecorder.stop();
+      return;
+    }
+
+    // Pause auto loop while recording
+    if (state.isPlaying) togglePlayPause();
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      $("recorder-status").textContent = "이 브라우저는 마이크 녹음을 지원하지 않습니다.";
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      state.recordedChunks = [];
+      const mr = new MediaRecorder(stream);
+      state.mediaRecorder = mr;
+      state.isRecording = true;
+      btn.classList.add("recording");
+      btn.textContent = "⏹ 녹음 중지";
+      $("recorder-status").textContent = "녹음 중입니다... 말씀하신 뒤 중지를 눌러주세요.";
+
+      mr.ondataavailable = (e) => {
+        if (e.data.size > 0) state.recordedChunks.push(e.data);
+      };
+
+      mr.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        state.isRecording = false;
+        btn.classList.remove("recording");
+        btn.textContent = "🎙️ 다시 녹음";
+        const blob = new Blob(state.recordedChunks, { type: mr.mimeType || "audio/webm" });
+        if (state.recordedUrl) URL.revokeObjectURL(state.recordedUrl);
+        state.recordedUrl = URL.createObjectURL(blob);
+        $("btn-play-mine").disabled = false;
+        $("btn-compare-native").disabled = false;
+        scheduleAutoResume("녹음 완료!");
+      };
+
+      mr.start();
+    } catch (err) {
+      $("recorder-status").textContent = "마이크 권한이 필요합니다. 브라우저 설정에서 허용해 주세요.";
+    }
+  }
+
+  function playMyRecording() {
+    if (!state.recordedUrl) return Promise.resolve();
+    return new Promise((resolve) => {
+      stopCurrentAudio();
+      const audio = new Audio(state.recordedUrl);
+      state.currentAudio = audio;
+      audio.addEventListener("ended", () => resolve(), { once: true });
+      audio.addEventListener("error", () => resolve(), { once: true });
+      audio.play().catch(() => resolve());
+    });
+  }
+
+  async function handlePlayMineClick() {
+    cancelAutoResume();
+    if (state.isPlaying) togglePlayPause();
+    $("recorder-status").textContent = "내 녹음 재생 중...";
+    await playMyRecording();
+    scheduleAutoResume("내 녹음 듣기 완료!");
+  }
+
+  async function compareWithNative() {
+    cancelAutoResume();
+    const step = state.steps[state.stepIndex] || { text: state.currentDay.words[state.wordIndex].word };
+    const token = ++state.runToken;
+    state.isPlaying = false;
+    updatePlayButton();
+    $("recorder-status").textContent = "1) 원어민 발음 재생 중...";
+    const ok = await playTts(step.text, state.settings.speed, state, "runToken", token);
+    if (!ok) return;
+    await sleep(300, state, "runToken", token);
+    $("recorder-status").textContent = "2) 내 녹음 발음 재생 중...";
+    await playMyRecording();
+    scheduleAutoResume("비교 듣기 완료!");
+  }
+
+  // ---------------- Progress API ----------------
+  async function markDayCompleted(day) {
+    const res = await fetch("/api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ day, completed: true }),
+    });
+    state.progress = await res.json();
+    renderHome();
+  }
+
+  async function toggleStarCurrentWord() {
+    const word = state.currentDay.words[state.wordIndex];
+    const res = await fetch("/api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ toggle_star_id: word.id }),
+    });
+    state.progress = await res.json();
+    const isStarred = (state.progress.starred_ids || []).includes(word.id);
+    const btn = $("btn-toggle-star");
+    btn.setAttribute("aria-pressed", String(isStarred));
+    btn.textContent = isStarred ? "⭐ 중요 표시됨" : "☆ 중요 표시";
+  }
+
+  // ---------------- Review View (Day 11, 22, 33...) ----------------
+  function openReviewView(dayData) {
+    showView("review");
+    $("review-day-title").textContent = dayData.title;
+    $("review-pool-badge").textContent = `${dayData.words.length}단어`;
+    switchReviewTab("quick");
+    renderQuickListen(dayData.words);
+    initQuiz(dayData.quiz || []);
+  }
+
+  function switchReviewTab(tab) {
+    const isQuick = tab === "quick";
+    $("tab-quick-listen").classList.toggle("active", isQuick);
+    $("tab-quick-listen").setAttribute("aria-selected", String(isQuick));
+    $("tab-priority-quiz").classList.toggle("active", !isQuick);
+    $("tab-priority-quiz").setAttribute("aria-selected", String(!isQuick));
+    $("panel-quick-listen").hidden = !isQuick;
+    $("panel-priority-quiz").hidden = isQuick;
+    if (!isQuick) {
+      state.quickToken++;
+      state.quickPlaying = false;
+      stopCurrentAudio();
+      updateQuickPlayButton();
+    }
+  }
+
+  function renderQuickListen(words) {
+    state.quickIndex = 0;
+    $("quick-counter").textContent = `0 / ${words.length}`;
+    const list = $("quick-word-list");
+    list.innerHTML = "";
+    words.forEach((w, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "quick-chip";
+      chip.dataset.qidx = String(idx);
+      const firstLine = (w.meaning_ko || "").splitlines ? w.meaning_ko : (w.meaning_ko || "").split("\n")[0];
+      chip.innerHTML = `<strong>${idx + 1}. ${escapeHtml(w.word)}</strong><br><span style="color:var(--text-muted)">${escapeHtml(firstLine.slice(0, 28))}</span>`;
+      chip.addEventListener("click", () => {
+        state.quickIndex = idx;
+        if (!state.quickPlaying) {
+          runQuickListenLoop();
+        } else {
+          state.quickToken++;
+          runQuickListenLoop();
+        }
+      });
+      list.appendChild(chip);
+    });
+  }
+
+  function updateQuickPlayButton() {
+    $("btn-quick-play").textContent = state.quickPlaying ? "⏸ 일시정지" : "▶ 빠르게 듣기 시작";
+  }
+
+  async function runQuickListenLoop() {
+    const words = state.currentDay.words;
+    const token = ++state.quickToken;
+    state.quickPlaying = true;
+    updateQuickPlayButton();
+
+    while (state.quickPlaying && state.quickToken === token && state.quickIndex < words.length) {
+      const w = words[state.quickIndex];
+      const speed = parseFloat($("quick-speed").value || "1.2");
+      const mode = $("quick-mode").value;
+
+      $("quick-counter").textContent = `${state.quickIndex + 1} / ${words.length}`;
+      $("quick-current-word").textContent = w.word;
+      $("quick-current-meaning").textContent = (w.meaning_ko || "").split("\n")[0];
+
+      document.querySelectorAll("#quick-word-list .quick-chip").forEach((el) => {
+        const active = Number(el.dataset.qidx) === state.quickIndex;
+        el.classList.toggle("active", active);
+        if (active) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
+
+      const ok1 = await playTts(w.word, speed, state, "quickToken", token);
+      if (!ok1) break;
+
+      if (mode === "word-expr" && w.expressions && w.expressions.length > 0) {
+        const paused = await sleep(250, state, "quickToken", token);
+        if (!paused) break;
+        const ok2 = await playTts(w.expressions[0].en, speed, state, "quickToken", token);
+        if (!ok2) break;
+      }
+
+      const gap = await sleep(400, state, "quickToken", token);
+      if (!gap) break;
+      state.quickIndex++;
+    }
+
+    if (state.quickIndex >= words.length) {
+      state.quickPlaying = false;
+      updateQuickPlayButton();
+      $("quick-current-word").textContent = "🎉 100개 빠른 듣기 완료!";
+    }
+  }
+
+  // ---------------- Priority 20 Quiz ----------------
+  function initQuiz(quizItems) {
+    state.quizItems = quizItems;
+    state.quizIndex = 0;
+    state.quizScore = 0;
+    state.quizResults = {};
+    $("quiz-stage").hidden = false;
+    $("quiz-result").hidden = true;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const items = state.quizItems;
+    if (state.quizIndex >= items.length) {
+      finishQuiz();
+      return;
+    }
+    const q = items[state.quizIndex];
+    $("quiz-progress-text").textContent = `문제 ${state.quizIndex + 1} / ${items.length}`;
+    $("quiz-priority-reason").textContent = q.priority_reason;
+    $("quiz-score-text").textContent = `점수: ${state.quizScore}`;
+    $("quiz-progress-bar").max = items.length;
+    $("quiz-progress-bar").value = state.quizIndex + 1;
+    $("quiz-word").textContent = q.word;
+    $("quiz-phonetic").textContent = q.phonetic || "";
+    $("quiz-feedback").hidden = true;
+
+    const optsBox = $("quiz-options");
+    optsBox.innerHTML = "";
+    q.options.forEach((optText) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-opt";
+      btn.textContent = optText;
+      btn.addEventListener("click", () => handleQuizAnswer(btn, optText, q));
+      optsBox.appendChild(btn);
+    });
+
+    const token = ++state.runToken;
+    playTts(q.word, state.settings.speed, state, "runToken", token);
+  }
+
+  function handleQuizAnswer(clickedBtn, chosen, q) {
+    const isCorrect = chosen === q.correct_meaning;
+    state.quizResults[String(q.id)] = isCorrect;
+    if (isCorrect) state.quizScore++;
+
+    document.querySelectorAll("#quiz-options .quiz-opt").forEach((b) => {
+      b.disabled = true;
+      if (b.textContent === q.correct_meaning) b.classList.add("correct");
+      else if (b === clickedBtn && !isCorrect) b.classList.add("wrong");
+    });
+
+    $("quiz-score-text").textContent = `점수: ${state.quizScore}`;
+    $("quiz-feedback-text").textContent = isCorrect
+      ? `정답입니다! (${q.correct_meaning})`
+      : `오답입니다. 정답: ${q.correct_meaning}`;
+    $("quiz-feedback").hidden = false;
+  }
+
+  async function finishQuiz() {
+    $("quiz-stage").hidden = true;
+    $("quiz-result").hidden = false;
+    $("quiz-final-score").textContent = `${state.quizScore} / ${state.quizItems.length}점`;
+
+    const res = await fetch("/api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ quiz_result: state.quizResults }),
+    });
+    state.progress = await res.json();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // ---------------- Event Wiring ----------------
+  $("brand-home").addEventListener("click", () => showView("home"));
+  $("btn-study-back").addEventListener("click", () => showView("home"));
+  $("btn-review-back").addEventListener("click", () => showView("home"));
+
+  $("btn-continue-next").addEventListener("click", () => {
+    openDay(getNextUncompletedDay());
+  });
+
+  $("btn-play-pause").addEventListener("click", togglePlayPause);
+
+  $("btn-replay-step").addEventListener("click", () => {
+    const token = ++state.runToken;
+    state.isPlaying = false;
+    updatePlayButton();
+    const step = state.steps[state.stepIndex];
+    if (step) playTts(step.text, state.settings.speed, state, "runToken", token);
+  });
+
+  $("btn-next-step").addEventListener("click", () => {
+    const wasPlaying = state.isPlaying;
+    state.runToken++;
+    stopCurrentAudio();
+    $("countdown-badge").hidden = true;
+    if (state.stepIndex < state.steps.length - 1) {
+      state.stepIndex++;
+      renderCurrentStepUI();
+      if (wasPlaying) runStudyLoop();
+    } else if (state.wordIndex < state.currentDay.words.length - 1) {
+      loadWordIntoStudy(state.wordIndex + 1);
+      if (wasPlaying) runStudyLoop();
+    }
+  });
+
+  $("btn-prev-word").addEventListener("click", () => {
+    stopAllPlayback();
+    loadWordIntoStudy(state.wordIndex - 1);
+  });
+
+  $("btn-next-word").addEventListener("click", () => {
+    stopAllPlayback();
+    if (state.wordIndex < state.currentDay.words.length - 1) {
+      loadWordIntoStudy(state.wordIndex + 1);
+    } else {
+      markDayCompleted(state.currentDay.day);
+      showView("home");
+    }
+  });
+
+  $("btn-toggle-blind").addEventListener("click", (e) => {
+    state.blindMode = !state.blindMode;
+    e.currentTarget.setAttribute("aria-pressed", String(state.blindMode));
+    document.querySelector(".study-card").classList.toggle("blind-active", state.blindMode);
+  });
+
+  $("btn-toggle-star").addEventListener("click", toggleStarCurrentWord);
+  $("btn-record").addEventListener("click", toggleRecording);
+  $("btn-play-mine").addEventListener("click", handlePlayMineClick);
+  $("btn-compare-native").addEventListener("click", compareWithNative);
+
+  // Review events
+  $("tab-quick-listen").addEventListener("click", () => switchReviewTab("quick"));
+  $("tab-priority-quiz").addEventListener("click", () => switchReviewTab("quiz"));
+  $("btn-quick-play").addEventListener("click", () => {
+    if (state.quickPlaying) {
+      state.quickToken++;
+      state.quickPlaying = false;
+      stopCurrentAudio();
+      updateQuickPlayButton();
+    } else {
+      if (state.quickIndex >= state.currentDay.words.length) state.quickIndex = 0;
+      runQuickListenLoop();
+    }
+  });
+
+  $("btn-quiz-audio").addEventListener("click", () => {
+    const q = state.quizItems[state.quizIndex];
+    if (q) {
+      const token = ++state.runToken;
+      playTts(q.word, state.settings.speed, state, "runToken", token);
+    }
+  });
+
+  $("btn-quiz-next").addEventListener("click", () => {
+    state.quizIndex++;
+    renderQuizQuestion();
+  });
+
+  $("btn-quiz-restart").addEventListener("click", () => {
+    initQuiz(state.quizItems);
+  });
+
+  $("btn-complete-review").addEventListener("click", async () => {
+    await markDayCompleted(state.currentDay.day);
+    showView("home");
+  });
+
+  // Settings dialog
+  const dialog = $("settings-dialog");
+  $("btn-open-settings").addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("close", () => {
+    if (dialog.returnValue === "save") {
+      state.settings.voice = $("setting-voice").value;
+      state.settings.speed = parseFloat($("setting-speed").value);
+      state.settings.pauseSeconds = parseInt($("setting-pause").value, 10);
+      localStorage.setItem("voca_voice", state.settings.voice);
+      localStorage.setItem("voca_speed", String(state.settings.speed));
+      localStorage.setItem("voca_pause", String(state.settings.pauseSeconds));
+    }
+  });
+
+  // Init
+  loadCurriculum();
+})();

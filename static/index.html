@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Words Day by Day — 매일 영어 단어 &amp; 표현 복습</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <span class="brand-icon" aria-hidden="true">🎧</span>
+        <div>
+          <h1>Words Day by Day</h1>
+          <p class="brand-sub">매일 10단어 · 5회 듣기 · 따라하기 · 11일차 누적 복습</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="overall-progress" aria-label="전체 학습 진도">
+          <span id="overall-progress-text">0 / 0일 완료</span>
+          <progress id="overall-progress-bar" value="0" max="100"></progress>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-open-settings" aria-label="음성 및 속도 설정">
+          ⚙️ 설정
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Curriculum / Day Selector View -->
+    <section id="view-home" class="view active" aria-label="학습 일정">
+      <div class="home-hero">
+        <div>
+          <h2>오늘의 학습을 선택하세요</h2>
+          <p id="home-summary">불러오는 중...</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-continue-next">
+          ▶ 다음 학습 바로 시작
+        </button>
+      </div>
+      <div id="day-grid" class="day-grid"></div>
+    </section>
+
+    <!-- 2. Daily 10-Word Study View -->
+    <section id="view-study" class="view" hidden aria-label="일일 단어 학습">
+      <div class="study-topbar">
+        <button type="button" class="btn btn-ghost" id="btn-study-back">← 목록</button>
+        <div class="study-title-group">
+          <h2 id="study-day-title">Day 1</h2>
+          <span id="study-word-counter" class="badge">1 / 10</span>
+        </div>
+        <div class="study-toggles">
+          <button type="button" class="btn btn-outline" id="btn-toggle-blind" aria-pressed="false">
+            👁️ 뜻 가리기
+          </button>
+          <button type="button" class="btn btn-outline" id="btn-toggle-star" aria-pressed="false">
+            ☆ 중요 표시
+          </button>
+        </div>
+      </div>
+
+      <div class="study-progress-wrap">
+        <progress id="study-progress-bar" value="1" max="10"></progress>
+      </div>
+
+      <article class="study-card">
+        <div class="phase-banner" id="phase-banner">
+          <span class="phase-pill" id="phase-pill">준비됨</span>
+          <span class="phase-detail" id="phase-detail">재생 버튼을 누르면 자동 학습이 시작됩니다.</span>
+        </div>
+
+        <div class="word-hero">
+          <div class="word-main-row">
+            <h3 id="study-word" class="word-text">—</h3>
+            <span id="study-phonetic" class="phonetic"></span>
+          </div>
+          <p id="study-meaning" class="meaning-text">—</p>
+        </div>
+
+        <!-- Shadowing & Voice Recording Box -->
+        <div class="recorder-box" id="recorder-box">
+          <div class="recorder-info">
+            <span id="countdown-badge" class="countdown-badge" hidden>3</span>
+            <span id="recorder-status">따라하기 녹음으로 내 발음을 원어민과 비교해 보세요.</span>
+          </div>
+          <div class="recorder-controls">
+            <button type="button" class="btn btn-record" id="btn-record">🎙️ 내 발음 녹음</button>
+            <button type="button" class="btn btn-outline" id="btn-play-mine" disabled>🔊 내 녹음 듣기</button>
+            <button type="button" class="btn btn-outline" id="btn-compare-native" disabled>🔁 원어민→내 발음 비교</button>
+          </div>
+        </div>
+
+        <!-- Expressions List -->
+        <div class="expressions-section">
+          <h4>연관 표현문 (3회 듣기 · 3회 따라하기)</h4>
+          <ul id="expressions-list" class="expressions-list"></ul>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="transport-bar">
+          <button type="button" class="btn btn-ghost" id="btn-prev-word">⏮ 이전 단어</button>
+          <div class="transport-center">
+            <button type="button" class="btn btn-outline" id="btn-replay-step">↺ 현재 단계</button>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-play-pause">▶ 자동 학습 시작</button>
+            <button type="button" class="btn btn-outline" id="btn-next-step">다음 단계 ⏭</button>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btn-next-word">다음 단어 ⏭</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Review Day View (Day 11, 22, 33...) -->
+    <section id="view-review" class="view" hidden aria-label="누적 복습">
+      <div class="study-topbar">
+        <button type="button" class="btn btn-ghost" id="btn-review-back">← 목록</button>
+        <div class="study-title-group">
+          <h2 id="review-day-title">Day 11 · 누적 복습</h2>
+          <span id="review-pool-badge" class="badge badge-gold">100단어</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-complete-review">✓ 복습 완료 체크</button>
+      </div>
+
+      <div class="review-tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-quick-listen" role="tab" aria-selected="true">
+          ⚡ 100개 빠르게 듣기
+        </button>
+        <button type="button" class="tab-btn" id="tab-priority-quiz" role="tab" aria-selected="false">
+          🎯 중요도 20단어 퀴즈
+        </button>
+      </div>
+
+      <!-- Tab 1: Quick Listen 100 -->
+      <div id="panel-quick-listen" class="review-panel">
+        <div class="quick-controls">
+          <div class="quick-left">
+            <button type="button" class="btn btn-primary" id="btn-quick-play">▶ 빠르게 듣기 시작</button>
+            <label class="inline-select">
+              모드
+              <select id="quick-mode">
+                <option value="word-only">단어만 빠르게 (5분 컷)</option>
+                <option value="word-expr">단어 + 대표 표현 1개</option>
+              </select>
+            </label>
+            <label class="inline-select">
+              속도
+              <select id="quick-speed">
+                <option value="1.0">1.0x</option>
+                <option value="1.2" selected>1.2x (추천)</option>
+                <option value="1.4">1.4x</option>
+              </select>
+            </label>
+          </div>
+          <span id="quick-counter" class="badge">0 / 100</span>
+        </div>
+
+        <div class="quick-now-playing" id="quick-now-playing">
+          <div class="quick-word" id="quick-current-word">준비됨</div>
+          <div class="quick-meaning" id="quick-current-meaning">재생을 누르면 100개 단어가 순서대로 빠르게 재생됩니다.</div>
+        </div>
+
+        <div id="quick-word-list" class="quick-word-list"></div>
+      </div>
+
+      <!-- Tab 2: Priority 20 Quiz -->
+      <div id="panel-priority-quiz" class="review-panel" hidden>
+        <div id="quiz-stage" class="quiz-stage">
+          <div class="quiz-header">
+            <span id="quiz-progress-text" class="badge">문제 1 / 20</span>
+            <span id="quiz-priority-reason" class="badge badge-gold">중요 표시</span>
+            <span id="quiz-score-text" class="badge">점수: 0</span>
+          </div>
+          <progress id="quiz-progress-bar" value="1" max="20"></progress>
+
+          <div class="quiz-question-box">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-quiz-audio">🔊 발음 듣기</button>
+            <h3 id="quiz-word" class="quiz-word">—</h3>
+            <span id="quiz-phonetic" class="phonetic"></span>
+          </div>
+
+          <div id="quiz-options" class="quiz-options"></div>
+
+          <div id="quiz-feedback" class="quiz-feedback" hidden>
+            <p id="quiz-feedback-text"></p>
+            <button type="button" class="btn btn-primary" id="btn-quiz-next">다음 문제 →</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="quiz-result" hidden>
+          <h3>🎉 20단어 중요도 퀴즈 완료!</h3>
+          <p id="quiz-final-score" class="quiz-final-score"></p>
+          <p class="quiz-result-note">틀린 단어는 중요도가 올라가 다음 복습에 우선 출제됩니다.</p>
+          <button type="button" class="btn btn-primary" id="btn-quiz-restart">다시 풀기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Modal Dialog for Settings -->
+  <dialog id="settings-dialog" class="settings-dialog" closedby="any">
+    <form method="dialog" class="settings-form">
+      <div class="dialog-header">
+        <h3>음성 및 학습 설정</h3>
+        <button type="submit" class="btn btn-ghost" value="close" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label for="setting-voice">원어민 음성 (미국식 우선)</label>
+        <select id="setting-voice"></select>
+      </div>
+
+      <div class="form-group">
+        <label for="setting-speed">기본 재생 속도</label>
+        <select id="setting-speed">
+          <option value="0.8">0.8x (천천히)</option>
+          <option value="0.9">0.9x</option>
+          <option value="1.0" selected>1.0x (기본)</option>
+          <option value="1.1">1.1x</option>
+          <option value="1.2">1.2x (빠르게)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="setting-pause">따라하기 대기 시간 (초)</label>
+        <select id="setting-pause">
+          <option value="2">2초 (빠른 템포)</option>
+          <option value="3" selected>3초 (기본)</option>
+          <option value="4">4초 (여유있게)</option>
+          <option value="5">5초 (긴 문장용)</option>
+        </select>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="submit" class="btn btn-primary" value="save">저장하고 닫기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Resume Session Dialog -->
+  <dialog id="resume-dialog" class="settings-dialog" closedby="any">
+    <form method="dialog" class="settings-form">
+      <div class="dialog-header">
+        <h3>학습 이어하기</h3>
+        <button type="submit" class="btn btn-ghost" value="dismiss" aria-label="닫기">✕</button>
+      </div>
+      <p id="resume-message" style="margin:0;color:var(--text-muted);font-size:0.95rem;"></p>
+      <div class="dialog-footer" style="gap:0.5rem;flex-wrap:wrap;">
+        <button type="submit" class="btn btn-outline" value="restart">처음부터 시작 (1번 단어)</button>
+        <button type="submit" class="btn btn-primary" value="resume">마지막 학습 단어부터 이어하기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
