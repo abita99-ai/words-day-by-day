@@ -361,6 +361,7 @@
     showView("study");
     state.wordIndex = initialIdx;
     loadWordIntoStudy(initialIdx);
+    runStudyLoop();
   }
 
   function loadWordIntoStudy(index) {
@@ -788,12 +789,18 @@
     $("quiz-result").hidden = false;
     $("quiz-final-score").textContent = `${state.quizScore} / ${state.quizItems.length}점`;
 
-    const res = await fetch("/api/progress", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ quiz_result: state.quizResults }),
-    });
-    state.progress = await res.json();
+    try {
+      const res = await fetch("/api/progress", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ quiz_result: state.quizResults }),
+      });
+      const serverProg = await res.json();
+      state.progress = mergeProgress(serverProg, state.progress);
+      saveLocalProgress(state.progress);
+    } catch {
+      saveLocalProgress(state.progress);
+    }
   }
 
   function escapeHtml(str) {
@@ -813,40 +820,78 @@
     openDay(getNextUncompletedDay());
   });
 
+  function getPhaseKey(step) {
+    return step ? `${step.kind}:${step.exprIndex}` : "";
+  }
+
+  function findCurrentPhaseStartIndex() {
+    if (!state.steps.length) return 0;
+    const idx = Math.min(state.stepIndex, state.steps.length - 1);
+    const key = getPhaseKey(state.steps[idx]);
+    let start = idx;
+    while (start > 0 && getPhaseKey(state.steps[start - 1]) === key) {
+      start--;
+    }
+    return start;
+  }
+
+  function findNextPhaseStartIndex() {
+    if (!state.steps.length) return 0;
+    const idx = Math.min(state.stepIndex, state.steps.length - 1);
+    const key = getPhaseKey(state.steps[idx]);
+    let next = idx + 1;
+    while (next < state.steps.length && getPhaseKey(state.steps[next]) === key) {
+      next++;
+    }
+    return next;
+  }
+
   $("btn-play-pause").addEventListener("click", togglePlayPause);
 
   $("btn-replay-step").addEventListener("click", () => {
-    const token = ++state.runToken;
-    state.isPlaying = false;
-    updatePlayButton();
-    const step = state.steps[state.stepIndex];
-    if (step) playTts(step.text, state.settings.speed, state, "runToken", token);
-  });
-
-  $("btn-next-step").addEventListener("click", () => {
-    const wasPlaying = state.isPlaying;
+    cancelAutoResume();
     state.runToken++;
     stopCurrentAudio();
     $("countdown-badge").hidden = true;
-    if (state.stepIndex < state.steps.length - 1) {
-      state.stepIndex++;
+    state.stepIndex = findCurrentPhaseStartIndex();
+    renderCurrentStepUI();
+    runStudyLoop();
+  });
+
+  $("btn-next-step").addEventListener("click", () => {
+    cancelAutoResume();
+    state.runToken++;
+    stopCurrentAudio();
+    $("countdown-badge").hidden = true;
+    const nextIdx = findNextPhaseStartIndex();
+    if (nextIdx < state.steps.length) {
+      state.stepIndex = nextIdx;
       renderCurrentStepUI();
-      if (wasPlaying) runStudyLoop();
+      runStudyLoop();
     } else if (state.wordIndex < state.currentDay.words.length - 1) {
       loadWordIntoStudy(state.wordIndex + 1);
-      if (wasPlaying) runStudyLoop();
+      runStudyLoop();
+    } else {
+      markDayCompleted(state.currentDay.day);
+      showView("home");
     }
   });
 
   $("btn-prev-word").addEventListener("click", () => {
     stopAllPlayback();
-    loadWordIntoStudy(state.wordIndex - 1);
+    if (state.wordIndex > 0) {
+      loadWordIntoStudy(state.wordIndex - 1);
+    } else {
+      loadWordIntoStudy(0);
+    }
+    runStudyLoop();
   });
 
   $("btn-next-word").addEventListener("click", () => {
     stopAllPlayback();
     if (state.wordIndex < state.currentDay.words.length - 1) {
       loadWordIntoStudy(state.wordIndex + 1);
+      runStudyLoop();
     } else {
       markDayCompleted(state.currentDay.day);
       showView("home");
