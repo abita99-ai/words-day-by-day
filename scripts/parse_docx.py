@@ -131,7 +131,11 @@ def extract_expressions_from_cell(cell_text: str) -> tuple[str, list[dict[str, s
 
 
 def parse_all_docx() -> list[dict]:
-    files = sorted(glob.glob(str(BASE_DIR / "VOCA Exercise*.docx")))
+    files = [
+        f
+        for f in sorted(glob.glob(str(BASE_DIR / "VOCA Exercise*.docx")))
+        if not Path(f).name.startswith("~$")
+    ]
     items: list[dict] = []
     idx = 1
 

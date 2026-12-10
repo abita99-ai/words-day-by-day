@@ -3,3 +3,4 @@ __pycache__/
 audio_cache/
 data/progress.json
 *.pyc
+~$*

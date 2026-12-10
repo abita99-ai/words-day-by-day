@@ -5844,5 +5844,1049 @@
         "ko": "총중량에서 공차와 트레드를 빼서 상품의 순중량을 계산하는 산술 규칙의 역사적 규칙."
       }
     ]
+  },
+  {
+    "id": 335,
+    "source_file": "VOCA Exercise 2026_Q3 (7).docx",
+    "word": "iron out",
+    "phonetic": "",
+    "meaning_ko": "v. 다림질하다; (길을) 펴다; 원활하게 하다; (오해, 장애물등을) 없애다, 해결[해소]하다.(straighten out, resolve; reconcile.)\n(문제를) 없애다[바로잡다]",
+    "expressions": [
+      {
+        "en": "iron something out",
+        "ko": "(주름을) 다리미질로 펴다[없애다]"
+      },
+      {
+        "en": "iron out the wrinkles",
+        "ko": "남은 문제들을 해결하다"
+      },
+      {
+        "en": "I'm sorry I can't iron out.",
+        "ko": "미안하지만 난 해결 못 하겠어."
+      },
+      {
+        "en": "You should iron out the details.",
+        "ko": "세부적문제를 해결해야 한다"
+      }
+    ]
+  },
+  {
+    "id": 336,
+    "source_file": "VOCA Exercise 2026_Q3 (7).docx",
+    "word": "Ball rolling",
+    "phonetic": "",
+    "meaning_ko": "일을 시작하다",
+    "expressions": [
+      {
+        "en": "get[start, set] the ball rolling",
+        "ko": "일을 시작하다"
+      },
+      {
+        "en": "keep the ball rolling",
+        "ko": "이야기를 잘 이끌어 나아가다, (파티 따위를) 중도에 흥이 식지 않도록 하다, 계속 진행시키다, 하던 대로 계속하다"
+      },
+      {
+        "en": "Once you get the ball rolling, you'll be great.",
+        "ko": "일단 일이 손에 익으면 아주 잘 하실 거예요."
+      },
+      {
+        "en": "We can only hope that his bold proposal will be heard loud and clear enough to get the ball rolling in the direction of a safer, greener future.",
+        "ko": "우리는 그의 용감한 제안이 전 세계가 듣고 받아들여 좀 더 안전하고 환경 친화적인 미래를 만들기 위한 방향으로 끊임없이 나아갈 수 있길 바랄 뿐이다."
+      }
+    ]
+  },
+  {
+    "id": 337,
+    "source_file": "VOCA Exercise 2026_Q3 (7).docx",
+    "word": "bring to the table",
+    "phonetic": "",
+    "meaning_ko": "(상대방/단체)의 이익을/에 제공하다/기여하다. 제시하다, 화두를 꺼내다. bring ~ to the table (party) ~로 기여하다,이익을 가져다주다. If you bring something to the table, you make a contribution or an offer in a discussion or negotiation.\nbring something to the fore ~을 표면화하다[전면에내세우다]\n그리고 정확히 당신은 우리에게 무슨 도움이 될 수 있습니까?",
+    "expressions": [
+      {
+        "en": "And what, exactly, do you bring to the table?",
+        "ko": "(회사에서)"
+      }
+    ]
+  },
+  {
+    "id": 338,
+    "source_file": "VOCA Exercise 2026_Q3 (7).docx",
+    "word": "on the back burner",
+    "phonetic": "",
+    "meaning_ko": "뒤로 제쳐 둔, 계획 등을 연기시킨, 뒤로 미운\nput something on ice[the back burner] …을 일시 보류하다, …을 지연시키거나 연기하다, …을 정지시켜 놓다",
+    "expressions": [
+      {
+        "en": "put on the back burner",
+        "ko": "명사 보류하다"
+      },
+      {
+        "en": "Let's put that plan on the back burner for a while.",
+        "ko": "그 계획은 나중으로 미룹시다."
+      }
+    ]
+  },
+  {
+    "id": 339,
+    "source_file": "VOCA Exercise 2026_Q3 (7).docx",
+    "word": "cut and dry",
+    "phonetic": "",
+    "meaning_ko": "(연설,계획등이) 미리 준비 된 대로의, 무미건조한; 틀에 박힌.",
+    "expressions": [
+      {
+        "en": "The presentation felt a bit too cut and dry.",
+        "ko": "그 발표는 다소 너무 틀에 박히고 무미건조하게 느껴졌다."
+      },
+      {
+        "en": "a cut-and-dry speech",
+        "ko": "미리 준비된 틀에 박힌 연설"
+      }
+    ]
+  },
+  {
+    "id": 340,
+    "source_file": "VOCA Exercise 2026_Q3 (7).docx",
+    "word": "cut and dried",
+    "phonetic": "",
+    "meaning_ko": "이미 결정된, 이미 확정된, 변경 불가능한, 변화의 여지 없는",
+    "expressions": [
+      {
+        "en": "The decision isn't as cut and dried as it seems.",
+        "ko": "그 결정은 겉보기처럼 그렇게 이미 확정된 것이 아니다."
+      },
+      {
+        "en": "a cut-and-dried outcome",
+        "ko": "이미 정해진 결과"
+      }
+    ]
+  },
+  {
+    "id": 341,
+    "source_file": "VOCA Exercise 2026_Q3 (7).docx",
+    "word": "high and dry",
+    "phonetic": "",
+    "meaning_ko": "도움을 받지 못하는 처지에 놓인, 곤경에 처한, 어쩔 도리가 없는 leave someone high and dry ~를 방치하다, ~를 내팽개쳐두다",
+    "expressions": [
+      {
+        "en": "The problem is not that cut and dry.",
+        "ko": "그 문제는 경계나 한계가 명확하지가 않아요."
+      }
+    ]
+  },
+  {
+    "id": 342,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "learn the ropes",
+    "phonetic": "",
+    "meaning_ko": "요령을 배우다, 요령을 터득하다\n(뱃사람이 가장 먼저 밧줄 (ropes) 을 제대로 묶는 법을 배우는 데서 유래한 표현으로 새로운 일/작업을 처음 시작할 때 요령이나 기본기 등을 익히는 것을 가리키는 뜻)",
+    "expressions": [
+      {
+        "en": "I'll have to learn the ropes, so I would appreciate any help you can give me.",
+        "ko": "난 처음부터 차근차근 배워 나가야 할 테니 앞으로도 잘 부탁해. This job is really easy once you learn the ropes. 이 일은 일단 요령만 익히면 정말 쉽다"
+      },
+      {
+        "en": "Eventually, you learn the ropes and become kind of an expert on what you do in your job.",
+        "ko": "결국 너는 요령을 터득하고 네가 하는 일에 있어 일종의 전문가가 된다."
+      }
+    ]
+  },
+  {
+    "id": 343,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "low hanging fruit",
+    "phonetic": "",
+    "meaning_ko": "명사 손쉬운 일((낮게 걸린 과일은 쉽게 딸 수 있는 것에 비유함)), 가장 쉬운 작업이나 가장 쉽게 달성할 수 있는 목표\nIt's time for the BBC to stop picking the low-hanging fruit and reach higher. BBC가 쉽게 성취할 수 있는 목표에서 벗어나 보다 높은 목표에 도달해야 할 때이다.",
+    "expressions": [
+      {
+        "en": "Sorry,I couldn't resist such low hanging fruit.",
+        "ko": "미안해요, 그렇게 쉽게 해결할 수 있는 방법을 거부할 수가 없었어요."
+      }
+    ]
+  },
+  {
+    "id": 344,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "circle back",
+    "phonetic": "",
+    "meaning_ko": "v. (당장 결론이 나지 않아) 다시 논의하다, 나중에 토의하다\nWe're gonna circle back to that.우리 나중에 다시이야기하자.",
+    "expressions": [
+      {
+        "en": "I have another meeting now, so let's circle back to this topic tomorrow.",
+        "ko": "제가 지금 또 다른 미팅이 있거든요. 이 주제에 대해서는 내일 다시 토론하죠."
+      },
+      {
+        "en": "Circle back with me asap to discuss.",
+        "ko": "협의를 위해 내게 빨리 알려주세요. And for today's challenge, we are bringing it back full circle. 오늘의 도전과제를 위해 모든 것을 제자리로 돌립니다."
+      }
+    ]
+  },
+  {
+    "id": 345,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "rouse",
+    "phonetic": "[raʊz]",
+    "meaning_ko": "v. (특히 깊이 잠든 사람을) 깨우다, 분발하게[열의를 갖게] 하다, (어떤 감정을) 불러일으키다[자아내다]",
+    "expressions": [
+      {
+        "en": "His passionate speech roused the crowd to action.",
+        "ko": "그의 열정적인 연설이 군중을 행동으로 분발하게 했다."
+      },
+      {
+        "en": "rouse someone from a deep sleep",
+        "ko": "깊은 잠에서 누군가를 깨우다"
+      }
+    ]
+  },
+  {
+    "id": 346,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "run something by someone",
+    "phonetic": "",
+    "meaning_ko": "~을 ~에게 설명하다. (상대방의 뜻이나 의도 등을) ~에게 보여주다, 상의하다, 의견을 묻다. Would you run your idea by me one more time? 당신의 의견을 저 한테 보여주시겠어요?​",
+    "expressions": [
+      {
+        "en": "Could you run that by me again?",
+        "ko": "다시 한번 더 말씀해 주시겠어요?"
+      }
+    ]
+  },
+  {
+    "id": 347,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "at the end (of the day)",
+    "phonetic": "",
+    "meaning_ko": "구어) 종말에는, 결국에는, 결론적으로, 결국 가장 중요한 것은",
+    "expressions": [
+      {
+        "en": "At the end of the day, he’ll still have to make his own decision.",
+        "ko": "결국 가장 중요한 것은 그가 여전히 스스로 결정을 내려야 한다는 거예요."
+      }
+    ]
+  },
+  {
+    "id": 348,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "play it by ear",
+    "phonetic": "",
+    "meaning_ko": "(사전 계획을 세우기보다) 그때그때 봐서[사정을 봐 가면서] 처리하다. 상황 봐 가면서 하다.\nI don’t know what they’ll want when they arrive—we’ll have to play it by ear. 난 그들이 도착하면 뭘 원할지 몰라요. 우리가 사정을 봐 가면서 일을 처리해야 할 거예요\nI don’t know what they’ll want when they arrive—we’ll have to play it by ear. 난 그들이 도착하면 뭘 원할지 몰라요. 우리가 사정을 봐 가면서 일을 처리해야 할 거예요.",
+    "expressions": [
+      {
+        "en": "We don't have a set schedule, so we'll just have to play it by ear and see how the day goes.",
+        "ko": "정해진 일정이 없기 때문에, 그날 일을 어떻게 처리할지 즉흥적으로 결정해야 할 거야."
+      },
+      {
+        "en": "I'm just gonna play it by ear.",
+        "ko": "걍 대충 하려고"
+      }
+    ]
+  },
+  {
+    "id": 349,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "streamline",
+    "phonetic": "",
+    "meaning_ko": "v. 유선형으로 하다, (시스템·조직 등을) 간소화[능률화]하다",
+    "expressions": [
+      {
+        "en": "The cars all have a new streamlined design.",
+        "ko": "그 자동차들은 모두 새로운 유선형 디자인으로 되어 있다. The production process is to be streamlined. 생산과정이 간소화되어야 한다."
+      },
+      {
+        "en": "streamline a bulky organization",
+        "ko": "비대한 조직을 축소시키다"
+      },
+      {
+        "en": "streamline the management",
+        "ko": "경영을 합리화하다"
+      }
+    ]
+  },
+  {
+    "id": 350,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Cut to the chase",
+    "phonetic": "",
+    "meaning_ko": "본론으로 들어가다. 요점을 말하다. (=skip the small talk and focus on the main issue)",
+    "expressions": [
+      {
+        "en": "Right, let’s cut to the chase. How much is it going to cost?",
+        "ko": "좋아요, 바로 본론으로 들어가죠. 비용이 얼마나 들겠어요? Skip the preliminaries. Let's cut to the chase; we need a decision by Friday. 서두를 생략하고 바로 본론으로 들어갑시다; 우린 금요일까지 결정을 내야해요."
+      },
+      {
+        "en": "Don’t beat around the bush, cut to the chase and tell me what you want.",
+        "ko": ""
+      }
+    ]
+  },
+  {
+    "id": 351,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "red tape",
+    "phonetic": "",
+    "meaning_ko": "명사 못마땅함 (관공서의) 불필요한 요식",
+    "expressions": [
+      {
+        "en": "cut red tape",
+        "ko": "관료적 형식주의를 지양하다"
+      },
+      {
+        "en": "have a red-tape mind",
+        "ko": "규칙만 내세우고 융통성이 없다, 상상력이 없다. Dealing with all the red tape at the government office can be frustrating. 정부 기관의 각종 번거로운 절차와 서류 작업은 짜증나게 하기도 해. There's so much red tape in getting a work visa. 취업 비자를 받기 위한 절차가 너무 복잡하다. Well, there’s a fair amount of red tape. 글쎄요, 형식적인 절차가 아주 많습니다. There's a lot of red tape when you go through U.S customs. 미 세관 통관시 많은 행정 절차가 있다."
+      }
+    ]
+  },
+  {
+    "id": 352,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "stick with somebody/something (stuck with)",
+    "phonetic": "",
+    "meaning_ko": "~의 곁에 머물다, ~을 계속하다",
+    "expressions": [
+      {
+        "en": "stuck with me",
+        "ko": "나에게 와 닿았다"
+      },
+      {
+        "en": "One lesson that’s always stuck with me I learned at the Calgary Inn.",
+        "ko": "캘거리 인에서 얻은 한 가지 교훈은 두고두고 마음 깊이 남아있었습니다. That really stuck with me. 그것은 나에게 깊은 인상을 남겼어요."
+      },
+      {
+        "en": "How did I get stuck with that?",
+        "ko": "어쩌다 내가 그런 일을 떠맡게 된 걸까? I'll be stuck with nothing to wear. 입을 게 없어서 쩔쩔 매게 될 거야. You won't be stuck with a broken typewriter. 고장난 타자기 때문에 쩔쩔매실 필요도 없잖아요."
+      }
+    ]
+  },
+  {
+    "id": 353,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "think on one's feet",
+    "phonetic": "",
+    "meaning_ko": "곧 결단을 내리다, 즉시 대응하다, 신속히 결단을 내리다",
+    "expressions": [
+      {
+        "en": "The making of such connections trains ones mind so that one becomes adept at thinking on one's feet.",
+        "ko": "그러한 연상을 하는 것은 사람의 마음을 훈련시켜 즉각적으로 반응하는데 능숙하게 한다. I am not sure whether he meant grandfathers or grandsons! Thinking quickly on one's feet, one tends to reverse relationships. 그가 할아버지들을 말한 건지 손자들을 말한 건지 잘 모르겠어요! 즉각적으로 생각하다 보면 관계를 뒤집어 버리기 쉽다. You need to think on your feet if you want to make it through this job interview? 이 면접을 통과하고 싶다면 즉각적으로 생각해야 하나요?"
+      }
+    ]
+  },
+  {
+    "id": 354,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "tighten the belt",
+    "phonetic": "",
+    "meaning_ko": "이제는 긴축 정책을 시행하고 허리를 졸라매야 한다.",
+    "expressions": [
+      {
+        "en": "It is time to pull in the horns and tighten the belt.",
+        "ko": "이제는 긴축 정책을 시행하고 허리를 졸라매야 한다."
+      },
+      {
+        "en": "Tighten the belt there a bit.",
+        "ko": "다소 긴축재정을 하다"
+      },
+      {
+        "en": "I need to tighten my belt to save some money.",
+        "ko": "돈을 모으기 위해서 허리띠를 졸라 맬 필요가 있어."
+      }
+    ]
+  },
+  {
+    "id": 355,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "iteration",
+    "phonetic": "",
+    "meaning_ko": "(계산·컴퓨터 처리 절차의) 반복, (컴퓨터 소프트웨어의) 신판",
+    "expressions": [
+      {
+        "en": "iteration trial",
+        "ko": "반복시행 simple iteration method 단순반복법"
+      }
+    ]
+  },
+  {
+    "id": 356,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "iterate",
+    "phonetic": "",
+    "meaning_ko": "v. (계산·컴퓨터 처리 절차를) 반복하다",
+    "expressions": [
+      {
+        "en": "We iterate on the design every week based on user feedback.",
+        "ko": "우리는 사용자 피드백을 바탕으로 매주 디자인을 반복 개선한다."
+      },
+      {
+        "en": "iterate through a list of items",
+        "ko": "항목 목록을 순차적으로 반복 처리하다"
+      }
+    ]
+  },
+  {
+    "id": 357,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "push the envelope",
+    "phonetic": "",
+    "meaning_ko": "한계를 초월하다. Willing to push the envelope? 한계를 넘어설 준비가 됐나요?\n그녀는 자신이 무대에서 새로운 모습을 보여줌으로써 영역을 더 확장할 것이라고 이번 앨범을 통해 말하고 있다.",
+    "expressions": [
+      {
+        "en": "He is a performer who consistently pushes the envelope of TV comedy.",
+        "ko": "그는 끊임없이 TV 코미디의 한계를 초월하는 연예인이다. She says through the album that she will push the envelope further by trying a brand new look on stage."
+      }
+    ]
+  },
+  {
+    "id": 358,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "push the boat out",
+    "phonetic": "",
+    "meaning_ko": "흥청망청 돈을 쓰다[잔치를 벌이다] (=splash out)",
+    "expressions": [
+      {
+        "en": "We need to push the boat out.",
+        "ko": "우리가 돈 좀 써야겠는데."
+      },
+      {
+        "en": "I decided to push the boat out for dessert.",
+        "ko": "나는 디저트에 돈 깨나 쓰기로 결정했다"
+      }
+    ]
+  },
+  {
+    "id": 359,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "drop the ball",
+    "phonetic": "",
+    "meaning_ko": "(책임지고 있는 일을) 실수로 망치다, 일을 그르치다, 책임을 소홀히 하다.",
+    "expressions": [
+      {
+        "en": "Don't drop the ball this time.",
+        "ko": "이번에는 실수하지 마라."
+      },
+      {
+        "en": "They drop the ball, we get the call.",
+        "ko": "그들이 실수를 해서, 우리가 전화를 받는다."
+      }
+    ]
+  },
+  {
+    "id": 360,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "pick someone's brain",
+    "phonetic": "",
+    "meaning_ko": "~로부터 조언을 구하다, 남의 지혜를 빌리다.",
+    "expressions": [
+      {
+        "en": "I want to pick your brain about wine.",
+        "ko": "나는 와인에 대하여 너의 조언을 구하고 싶다."
+      }
+    ]
+  },
+  {
+    "id": 361,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "cut somebody some slack",
+    "phonetic": "",
+    "meaning_ko": "~을 덜 몰아붙이다, 관대하게 봐주다. 편의를 봐주다. 비난하지 않고 봐주다.  give[cut]",
+    "expressions": [
+      {
+        "en": "some slack",
+        "ko": "에 이해를 나타내다, 기회[여유]를 주다. ~를 좀 봐주다."
+      },
+      {
+        "en": "Hey, cut him some slack! He’s doing his best!",
+        "ko": "이봐요, 그 앨 그만 좀 몰아 붙여요! 걔도 최선을 다하고 있는 거라고요! Cut me some slack, please. 사정 좀 봐줘요."
+      },
+      {
+        "en": "Hang on. - We won't cut some slack again.",
+        "ko": "잠깐만 - 2번은 안 봐드립니다."
+      }
+    ]
+  },
+  {
+    "id": 362,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "all ears",
+    "phonetic": "",
+    "meaning_ko": "귀를 기울이고 있는, 귀를 쫑긋 세우고 듣는",
+    "expressions": [
+      {
+        "en": "I'm all ears",
+        "ko": "들을 준비가 됐어. Please be all ears. 지금부터 귀 쫑긋 세우고 들어주시기 바랍니다."
+      },
+      {
+        "en": "People around the world are all ears and eyes to see which team wins.",
+        "ko": "어느 팀이 우승할지에 전 세계인의 눈과 귀가 쏠리고 있다. I have something important to tell you.- I am all ears. 긴히 드릴 말씀이 있어요―어서 말해 봐"
+      }
+    ]
+  },
+  {
+    "id": 363,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "poke the bear",
+    "phonetic": "",
+    "meaning_ko": "v. (위험하거나 권력이 있는 인물을) 일부러 자극하다.\n~를 고의로 짜증나게 하다, ~를 일부러 건드려 괴롭히다",
+    "expressions": [
+      {
+        "en": "Don't poke the bear; just let them be.",
+        "ko": "일부러 자극하지 말고, 내버려 둬. don't poke the bear 곰을 찌르지 말라((부정적인 반응을 일으킬 수 있는 행동을 하지 말라고 경고할 때 사용하는 표현))"
+      }
+    ]
+  },
+  {
+    "id": 364,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "errand",
+    "phonetic": "[ˈerənd]",
+    "meaning_ko": "심부름, (다른 사람을 대신해서 해 주는) 일 (→fool’s errand)\nRun (an) errand. 심부름을 하다. He often runs errands for his grandmother. 그는 할머니 심부름을 자주 한다.",
+    "expressions": [
+      {
+        "en": "Her boss sent her on an errand into town.",
+        "ko": "그녀의 상사가 그녀를 시내로 일을 보러 보냈다."
+      },
+      {
+        "en": "have an errand to run",
+        "ko": "처리할 일이 있다"
+      }
+    ]
+  },
+  {
+    "id": 365,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "fool's errand",
+    "phonetic": "",
+    "meaning_ko": "명사 헛걸음, 헛고생",
+    "expressions": [
+      {
+        "en": "Trying to change his mind is a fool's errand.",
+        "ko": "그의 마음을 바꾸려고 하는 것은 헛고생이다."
+      },
+      {
+        "en": "send someone on a fool's errand",
+        "ko": "누군가에게 헛걸음을 시키다"
+      }
+    ]
+  },
+  {
+    "id": 366,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "chore",
+    "phonetic": "",
+    "meaning_ko": "(정기적으로 하는) 일, 집안일, 허드렛일\nsave someone the chore of ...가 귀찮은 수고를 안하게 하다.",
+    "expressions": [
+      {
+        "en": "doing the household/domestic chores",
+        "ko": "집안일을 하는, 하기 싫은[따분한] 일,  chore boy 명사 잔심부름하는 아이."
+      },
+      {
+        "en": "Shopping’s a real chore for me.",
+        "ko": "쇼핑이 정말 따분한 일이다."
+      },
+      {
+        "en": "Thank you for saving me the chore of listening his tedious speech.",
+        "ko": "내가 그의 지루한 연설을 듣지 않을 수 있게 해줘서 고마워요."
+      }
+    ]
+  },
+  {
+    "id": 367,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Frisbee",
+    "phonetic": "",
+    "meaning_ko": "프리스비(던지기를 하고 놀 때 쓰는 플라스틱 원반)",
+    "expressions": [
+      {
+        "en": "We played, passing around a Frisbee.",
+        "ko": "우리는 원반을 주고받으며 놀았다"
+      }
+    ]
+  },
+  {
+    "id": 368,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "stray",
+    "phonetic": "",
+    "meaning_ko": "v. (자기도 모르게) 제 위치[길]를 벗어나다\n(생각·논의 등이) 옆길로 새다[(딴 생각·이야기로) 벗어나다]\na. 길을 잃은, 주인이 없는\nn. 길을 잃은 [주인이 없는] 동물 (→waif)",
+    "expressions": [
+      {
+        "en": "He strayed into the path of an oncoming car.",
+        "ko": "그가 길을 벗어나 마주 달려오는 자동차의 진로로 들어갔다."
+      },
+      {
+        "en": "stray from the right path",
+        "ko": "옳은 길에서 벗어나다, 정도에서"
+      },
+      {
+        "en": "My mind kept straying back to our last talk together.",
+        "ko": "내 마음은 계속 옆길로 새어 우리가 마지막으로 함께 나눴던 이야기가 자꾸 생각났다."
+      },
+      {
+        "en": "stray dogs",
+        "ko": "길[주인] 잃은 개들"
+      }
+    ]
+  },
+  {
+    "id": 369,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "recline",
+    "phonetic": "",
+    "meaning_ko": "v. (편안하게) 비스듬히 기대다[눕다]\n(편히 앉게 의자 등받이가[를]) 뒤로 넘어가다[넘기다]",
+    "expressions": [
+      {
+        "en": "She was reclining on a sofa.",
+        "ko": "그녀는 소파에 비스듬히 기대 앉아 있었다."
+      },
+      {
+        "en": "a reclining chair",
+        "ko": "등받이가 뒤로 넘어가는 의자"
+      },
+      {
+        "en": "May I recline my seat?",
+        "ko": "의자를 뒤로 젖혀도 되겠습니까?"
+      },
+      {
+        "en": "recline comfortably on a sofa reading a newspaper",
+        "ko": "신문을 읽으며 편안하게 소파에 기대다."
+      }
+    ]
+  },
+  {
+    "id": 370,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "sting",
+    "phonetic": "",
+    "meaning_ko": "v. 쏘다, 찌르다, 따끔거리다[따갑다, 쓰리다]; 따끔거리게 하다\nn. (곤충 따위의) 침[가시]",
+    "expressions": [
+      {
+        "en": "I was stung on the arm by a wasp.",
+        "ko": "나는 장수말벌에게 팔을 쏘였다. I put some antiseptic on the cut and it stung for a moment. 베인 상처에 소독약을 좀 발랐더니 잠시 따끔했다."
+      },
+      {
+        "en": "the sting of a bee",
+        "ko": "벌의 침"
+      },
+      {
+        "en": "the sting of salt in a wound",
+        "ko": "상처에 소금이 닿는 따가운느낌"
+      },
+      {
+        "en": "The scorpion has a sting in its tail.",
+        "ko": "전갈은 꼬리에 (독)침이 있다."
+      }
+    ]
+  },
+  {
+    "id": 371,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "acute respiratory insufficiency",
+    "phonetic": "",
+    "meaning_ko": "급성 호흡 부전\n(an)",
+    "expressions": [
+      {
+        "en": "Severe acute respiratory syndrome (SARS) is a contagious and sometimes fatal respiratory illness.",
+        "ko": "중증 급성 호흡기 증후군 (사스)은 전염성이 있고 때때로 치명적인 호흡기 질환이다."
+      },
+      {
+        "en": "acute illness",
+        "ko": "급성 질환"
+      }
+    ]
+  },
+  {
+    "id": 372,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "acute respiratory illness",
+    "phonetic": "",
+    "meaning_ko": "급성 호흡기 질환",
+    "expressions": [
+      {
+        "en": "have respiratory disease[illness]",
+        "ko": "호흡기 질환을 앓다"
+      }
+    ]
+  },
+  {
+    "id": 373,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "blunder",
+    "phonetic": "",
+    "meaning_ko": "n. (어리석은) 실수 (단순 실수 mistake 와 차이)\nv. (어리석게) 실수하다",
+    "expressions": [
+      {
+        "en": "to make a terrible blunder",
+        "ko": "끔찍한 실수를 저지르다"
+      },
+      {
+        "en": "The government had blundered in its handling of the affair.",
+        "ko": "정부가 그 문제 처리에서 어리석게 실수를 했었다"
+      },
+      {
+        "en": "blunder on",
+        "ko": "(조심성 없이 또는 바보같이) 계속 더듬더듬하다"
+      },
+      {
+        "en": "Grief is the agony of an instant, the indulgence of grief the blunder of a life.",
+        "ko": "(Benjamin Disraeli) 슬픔은 찰나의 고뇌이며, 슬픔에 빠지면 인생을 망친다. (벤자민 디즈라엘리, 명언)"
+      }
+    ]
+  },
+  {
+    "id": 374,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Retract",
+    "phonetic": "",
+    "meaning_ko": "v. (전에 한 말을) 철회[취소]하다\nv. (합의·약속 등을) 철회[취소]하다\nv. (몸통·껍질 등의 속으로) 들어가다[움츠리다], (일부분을) 집어넣다[오므리다]\n[고민][번복?] - 그래 - 마지막 한 번만?",
+    "expressions": [
+      {
+        "en": "He made a false confession which he later retracted.",
+        "ko": "그는 나중에 철회하게 되는 거짓 자백을 했다."
+      },
+      {
+        "en": "to retract an offer",
+        "ko": "제의를 철회하다"
+      },
+      {
+        "en": "They tried to persuade me to retract my words.",
+        "ko": "그들은 내가 한 말을 취소하도록 나를 설득하려 했다."
+      },
+      {
+        "en": "The animal retracted into its shell.",
+        "ko": "그 동물이 (몸을 오므려) 껍질 속으로 들어가 버렸다."
+      }
+    ]
+  },
+  {
+    "id": 375,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Indestructible",
+    "phonetic": "",
+    "meaning_ko": "(쉽게) 파괴할 수 없는, impossible to break, destory",
+    "expressions": [
+      {
+        "en": "plastic containers that are virtually indestructible",
+        "ko": "사실상 부서지지 않는 플라스틱 용기"
+      },
+      {
+        "en": "an indestructible bond of friendship",
+        "ko": "깰 수 없는 우정의 끈"
+      },
+      {
+        "en": "an indestructible faith in the possibility of progress",
+        "ko": "진보의 가능성에 대한 확고한 신념"
+      }
+    ]
+  },
+  {
+    "id": 376,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "prospector",
+    "phonetic": "",
+    "meaning_ko": "n. (금·광물 등을 찾는) 탐사[탐광]자 gold-finder",
+    "expressions": [
+      {
+        "en": "He had many unique experiences, including stints as a printer, a steamboat pilot, a gold prospector, a journalist in Nevada and San Francisco, and a renowned lecturer.",
+        "ko": "그는 인쇄공, 증기선 조종사, 금광 채굴자, 네바다주와 샌프란시스코 주에서의 기자, 그리고 유명한 강연자 등의 특이한 경험들을 많이 했다."
+      }
+    ]
+  },
+  {
+    "id": 377,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "inaugural",
+    "phonetic": "",
+    "meaning_ko": "a. 취임(식)의, 개회의, 첫\nn. the presidential inaugural in January 1월에 있을 대통령 취임식",
+    "expressions": [
+      {
+        "en": "the President’s inaugural address",
+        "ko": "대통령 취임 연설"
+      },
+      {
+        "en": "inaugural meeting",
+        "ko": "첫 미팅, 첫 모임 the inaugural flight of the space shuttle 그 우주선의 첫 비행 hold an inaugural meeting of a conference 학회 창립총회를 열다"
+      }
+    ]
+  },
+  {
+    "id": 378,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "depopulate",
+    "phonetic": "",
+    "meaning_ko": "v. (어떤 장소의) 인구[주민] 수를 줄이다",
+    "expressions": [
+      {
+        "en": "Whole stretches of land were laid waste and depopulated.",
+        "ko": "광활한 땅 전체가 이용되지 않은 채 내버려지고 주민의 수는 줄어 갔다. Employment has grown in Cornwall since 1999, although, interestingly enough, it is a depopulating area, and many of the traditional jobs have gone. 콘월의 고용률은 1999년 이후로 증가했지만, 흥미롭게도 인구 감소 지역이기도 하며 전통적인 일자리들이 많이 사라졌습니다."
+      }
+    ]
+  },
+  {
+    "id": 379,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "collectible",
+    "phonetic": "",
+    "meaning_ko": "a. 모을 수 있는, 징수할 수 있는 (=collectable)\nn. [보통 pl.] 수집할 가치가 있는 것, 수집 대상물",
+    "expressions": [
+      {
+        "en": "Roderick MacArthur, The Bradford Exchange paved the way for the present day collectibles market.",
+        "ko": "로더릭 맥아더, 브래드포드 익스체인지는 오늘날 수집품 시장의 길을 열었습니다."
+      }
+    ]
+  },
+  {
+    "id": 380,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "bush fire",
+    "phonetic": "",
+    "meaning_ko": "들불, (야산에 난) 산불, 호주 잡목림 지대의 산불",
+    "expressions": [
+      {
+        "en": "A bush fire spread across the valley.",
+        "ko": "들불이 골짜기를 가로질러 번졌다."
+      }
+    ]
+  },
+  {
+    "id": 381,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "postliterate",
+    "phonetic": "",
+    "meaning_ko": "a. 전통적인 문학을 거부[무시]하는; 문자[언어]에 의존하지 않는.\n활자 문화 이후의; 전자 매체(도입 이후)의.",
+    "expressions": [
+      {
+        "en": "Some media critics argue we are entering a postliterate society.",
+        "ko": "일부 미디어 비평가들은 우리가 문자에 의존하지 않는 탈문자 사회로 진입하고 있다고 주장한다."
+      }
+    ]
+  },
+  {
+    "id": 382,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "slopaganda",
+    "phonetic": "",
+    "meaning_ko": "n. 슬로파간다((AI가 대량 생성한 저품질 콘텐츠를 이용해 여론을 조작하거나 선전하는 행위)).",
+    "expressions": [
+      {
+        "en": "Social feeds are increasingly flooded with AI-generated slopaganda.",
+        "ko": "소셜 피드가 AI가 대량 생성한 저품질 선전물(슬로파간다)로 점점 넘쳐나고 있다."
+      }
+    ]
+  },
+  {
+    "id": 383,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "AI Slop",
+    "phonetic": "",
+    "meaning_ko": "저품질 AI콘텐츠(대량생성 조잡,가치 낮은 AI 결과물)",
+    "expressions": [
+      {
+        "en": "The campaign was accused of spreading slopaganda on social media.",
+        "ko": "그 캠페인은 소셜미디어에 슬로파간다를 퍼뜨렸다는 비판을 받았다."
+      }
+    ]
+  },
+  {
+    "id": 384,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "doomerism",
+    "phonetic": "",
+    "meaning_ko": "파국론((인공지능이나 기후 변화 같은 위협으로 인류가 입을 피해가 이미 돌이킬 수 없다고 보는 극단적 비관))",
+    "expressions": [
+      {
+        "en": "Climate doomerism can discourage people from taking practical action.",
+        "ko": "기후 파국론은 사람들이 실질적인 행동을 취하는 것을 오히려 위축시킬 수 있다."
+      }
+    ]
+  },
+  {
+    "id": 385,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Better not to use",
+    "phonetic": "",
+    "meaning_ko": "(뜻 참고)",
+    "expressions": [
+      {
+        "en": "Better to use",
+        "ko": ""
+      }
+    ]
+  },
+  {
+    "id": 386,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Straight",
+    "phonetic": "",
+    "meaning_ko": "이성애자(bisexual, homosexual)",
+    "expressions": [
+      {
+        "en": "heterosexual [hetərəˈsekʃuəl]",
+        "ko": "이성애자(bisexual, homosexual)"
+      },
+      {
+        "en": "a heterosexual relationship",
+        "ko": "이성애 관계"
+      }
+    ]
+  },
+  {
+    "id": 387,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "White paper",
+    "phonetic": "",
+    "meaning_ko": "정부보고서",
+    "expressions": [
+      {
+        "en": "Position paper",
+        "ko": "정부보고서"
+      }
+    ]
+  },
+  {
+    "id": 388,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Homeless people",
+    "phonetic": "",
+    "meaning_ko": "(뜻 참고)",
+    "expressions": [
+      {
+        "en": "Person w/o housing",
+        "ko": ""
+      }
+    ]
+  },
+  {
+    "id": 389,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Disabled person",
+    "phonetic": "",
+    "meaning_ko": "(뜻 참고)",
+    "expressions": [
+      {
+        "en": "Person w/o disability",
+        "ko": ""
+      }
+    ]
+  },
+  {
+    "id": 390,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Normal person",
+    "phonetic": "",
+    "meaning_ko": "(뜻 참고)",
+    "expressions": [
+      {
+        "en": "Ordinary person",
+        "ko": ""
+      }
+    ]
+  },
+  {
+    "id": 391,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "African American",
+    "phonetic": "",
+    "meaning_ko": "(뜻 참고)",
+    "expressions": [
+      {
+        "en": "Black people",
+        "ko": ""
+      }
+    ]
+  },
+  {
+    "id": 392,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "You guys~",
+    "phonetic": "",
+    "meaning_ko": "(뜻 참고)",
+    "expressions": [
+      {
+        "en": "Everyone, folks, people",
+        "ko": ""
+      }
+    ]
+  },
+  {
+    "id": 393,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Manpower",
+    "phonetic": "",
+    "meaning_ko": "(뜻 참고)",
+    "expressions": [
+      {
+        "en": "Workforce",
+        "ko": ""
+      }
+    ]
+  },
+  {
+    "id": 394,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "Pull the trigger",
+    "phonetic": "",
+    "meaning_ko": "(뜻 참고)",
+    "expressions": [
+      {
+        "en": "Give it a try, Give it a go",
+        "ko": ""
+      }
+    ]
+  },
+  {
+    "id": 395,
+    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
+    "word": "War room",
+    "phonetic": "",
+    "meaning_ko": "(뜻 참고)",
+    "expressions": [
+      {
+        "en": "Situation room",
+        "ko": ""
+      }
+    ]
+  },
+  {
+    "id": 396,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "Microdrama",
+    "phonetic": "",
+    "meaning_ko": "micro-(아주 작은)+drama(드라마)\n마이크로드라마 ((1~2분 안팎의 짧은 회차를 세로 화면으로 이어 보는 드라마. 전개가 빠르고 자극적인 것이 특징이다))",
+    "expressions": [
+      {
+        "en": "Vertical microdramas have become hugely popular on mobile apps.",
+        "ko": "세로형 초단편 마이크로드라마가 모바일 앱에서 엄청난 인기를 얻고 있다."
+      }
+    ]
+  },
+  {
+    "id": 397,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "meterological",
+    "phonetic": "",
+    "meaning_ko": "a. 형용사 기상의, 기상학상의.",
+    "expressions": [
+      {
+        "en": "meterological precipitation",
+        "ko": "농업 기상학적 강수량"
+      },
+      {
+        "en": "meteorology n.",
+        "ko": "기상학"
+      },
+      {
+        "en": "The meteorological agency issued an orange alert for heavy rain.",
+        "ko": "기상청이 폭우에 관한 오렌지색 경보를 내렸다."
+      }
+    ]
+  },
+  {
+    "id": 398,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "Precipitation",
+    "phonetic": "",
+    "meaning_ko": "(전문 용어) 강수, 강수량, (화학작용에 의한) 침전, 석출",
+    "expressions": [
+      {
+        "en": "an increase in annual precipitation",
+        "ko": "연간 강수량의 증가"
+      }
+    ]
   }
 ]
