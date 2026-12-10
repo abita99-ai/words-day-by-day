@@ -1898,16 +1898,20 @@
     "id": 108,
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "exothermic",
-    "phonetic": "[ˌeksoʊˈθɜːrmɪk]",
-    "meaning_ko": "n. (정치·사회적 현상이) corruption, 혼탁\na. (물·공기 등이) murky; (공기가) stale; (액체가) cloudy, (formal) turbid 격식 탁한, 흐린 (=muddy), depraved\nv. 혼탁하다 混濁/渾濁/溷濁하다",
+    "phonetic": "[eksoʊˈθɜːrmɪk]",
+    "meaning_ko": "a. 화학 발열성의 (→endothermic)",
     "expressions": [
       {
-        "en": "turbid water",
-        "ko": "탁한 물."
+        "en": "Burning is an exothermic reaction.",
+        "ko": "연소는 발열 반응이다."
       },
       {
-        "en": "It is milky white, turbid, and has a relatively low alcohol content.",
-        "ko": "빛깔이 희뿌옇고 탁하며 알코올 성분이 상대적으로 적다. The river has been contaminated and became cloudy. 강이 오염되어 혼탁해졌다"
+        "en": "exothermic reaction",
+        "ko": "물리학 발열 반응(發熱反應)"
+      },
+      {
+        "en": "This is an exothermic process under these conditions.",
+        "ko": "이런 환경에서 이 과정은 발열반응이다."
       }
     ]
   },
