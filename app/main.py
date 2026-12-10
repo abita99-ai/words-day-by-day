@@ -38,6 +38,7 @@ INDIAN_VOICES = {
     "en-IN-NeerjaNeural": "인도식 여성 (Neerja)",
 }
 DEFAULT_INDIAN_VOICE = "en-IN-PrabhatNeural"
+_UNAVAILABLE_VOICES: set[str] = set()
 
 app = FastAPI(title="Words Day by Day")
 
@@ -301,28 +302,32 @@ async def get_tts(
     mp3_path = CACHE_DIR / f"{key}.mp3"
 
     if not mp3_path.exists() or mp3_path.stat().st_size == 0:
-        last_exc: Exception | None = None
-        for _ in range(2):
+        if voice in _UNAVAILABLE_VOICES and voice.startswith("en-IN-"):
+            try:
+                communicate = edge_tts.Communicate(clean_text, "en-IN-NeerjaNeural", pitch="-22Hz")
+                await communicate.save(str(mp3_path))
+            except Exception as exc:
+                if mp3_path.exists():
+                    mp3_path.unlink(missing_ok=True)
+                raise HTTPException(status_code=502, detail=f"TTS generation failed: {exc}")
+        else:
             try:
                 communicate = edge_tts.Communicate(clean_text, voice)
                 await communicate.save(str(mp3_path))
-                last_exc = None
-                break
             except Exception as exc:
-                last_exc = exc
                 if mp3_path.exists():
                     mp3_path.unlink(missing_ok=True)
-        if last_exc is not None:
-            if voice.startswith("en-IN-") and voice != "en-IN-NeerjaNeural":
-                try:
-                    communicate = edge_tts.Communicate(clean_text, "en-IN-NeerjaNeural", pitch="-22Hz")
-                    await communicate.save(str(mp3_path))
-                except Exception as exc2:
-                    if mp3_path.exists():
-                        mp3_path.unlink(missing_ok=True)
-                    raise HTTPException(status_code=502, detail=f"TTS generation failed: {exc2}")
-            else:
-                raise HTTPException(status_code=502, detail=f"TTS generation failed: {last_exc}")
+                if voice.startswith("en-IN-") and voice != "en-IN-NeerjaNeural":
+                    _UNAVAILABLE_VOICES.add(voice)
+                    try:
+                        communicate = edge_tts.Communicate(clean_text, "en-IN-NeerjaNeural", pitch="-22Hz")
+                        await communicate.save(str(mp3_path))
+                    except Exception as exc2:
+                        if mp3_path.exists():
+                            mp3_path.unlink(missing_ok=True)
+                        raise HTTPException(status_code=502, detail=f"TTS generation failed: {exc2}")
+                else:
+                    raise HTTPException(status_code=502, detail=f"TTS generation failed: {exc}")
 
     return FileResponse(
         path=mp3_path,

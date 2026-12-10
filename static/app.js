@@ -108,16 +108,52 @@
     });
   }
 
-  function playTts(text, speed = state.settings.speed, tokenObj = state, tokenKey = "runToken", expectedToken = state.runToken, voiceOverride = null) {
+  const ttsBlobCache = new Map();
+
+  function buildTtsUrl(text, voice) {
+    return `/api/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(voice)}`;
+  }
+
+  function getCachedAudioUrl(text, voice) {
+    const url = buildTtsUrl(text, voice);
+    if (ttsBlobCache.has(url)) {
+      return ttsBlobCache.get(url);
+    }
+    const promise = fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error("TTS fetch failed");
+        return res.blob();
+      })
+      .then((blob) => URL.createObjectURL(blob))
+      .catch(() => {
+        ttsBlobCache.delete(url);
+        return url;
+      });
+    ttsBlobCache.set(url, promise);
+    return promise;
+  }
+
+  function prefetchWordAudio(word) {
+    if (!word) return;
+    const primary = state.settings.voice;
+    const indian = state.settings.indianVoice;
+    getCachedAudioUrl(word.word, primary);
+    getCachedAudioUrl(word.word, indian);
+    (word.expressions || []).forEach((expr) => {
+      getCachedAudioUrl(expr.en, primary);
+      getCachedAudioUrl(expr.en, indian);
+    });
+  }
+
+  async function playTts(text, speed = state.settings.speed, tokenObj = state, tokenKey = "runToken", expectedToken = state.runToken, voiceOverride = null) {
+    if (tokenObj[tokenKey] !== expectedToken) return false;
+    const targetVoice = voiceOverride || state.settings.voice;
+    const audioSrc = await getCachedAudioUrl(text, targetVoice);
+    if (tokenObj[tokenKey] !== expectedToken) return false;
+
     return new Promise((resolve) => {
-      if (tokenObj[tokenKey] !== expectedToken) {
-        resolve(false);
-        return;
-      }
       stopCurrentAudio();
-      const targetVoice = voiceOverride || state.settings.voice;
-      const url = `/api/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(targetVoice)}`;
-      const audio = new Audio(url);
+      const audio = new Audio(audioSrc);
       audio.playbackRate = speed;
       state.currentAudio = audio;
 
@@ -405,6 +441,10 @@
     state.stepIndex = 0;
     clearRecording();
     saveLastSession(state.currentDay.day, state.wordIndex, word.word);
+    prefetchWordAudio(word);
+    if (state.wordIndex + 1 < words.length) {
+      prefetchWordAudio(words[state.wordIndex + 1]);
+    }
 
     $("study-day-title").textContent = state.currentDay.title;
     $("study-word-counter").textContent = `${state.wordIndex + 1} / ${words.length}`;
