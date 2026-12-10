@@ -220,7 +220,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (1).docx",
     "word": "siege",
     "phonetic": "[siːdʒ]",
-    "meaning_ko": "(군사적) 포위 작전\n(경찰에 의한 건물의) 포위[출입 차단] (→besiege)",
+    "meaning_ko": "(군사적) 포위 작전\n(경찰에 의한 건물의) 포위[출입 차단] (→besiege)\nlay siege to something (군대가 도시·건물 등을) 포위하다, (경찰이 건물을) 에워싸다",
     "expressions": [
       {
         "en": "the siege of Troy",
@@ -229,10 +229,6 @@
       {
         "en": "state of siege",
         "ko": "계엄상태 siege mentality 피포위 심리(항상 적들에게 둘러싸여 있다고 믿는 강박 관념)"
-      },
-      {
-        "en": "lay siege to something",
-        "ko": "(군대가 도시·건물 등을) 포위하다, (경찰이 건물을) 에워싸다"
       }
     ]
   },
@@ -283,11 +279,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (1).docx",
     "word": "white dwarf",
     "phonetic": "",
-    "meaning_ko": "(천문) 백색 왜성(밀도가 높고 흰빛을 내는 작은 별)",
+    "meaning_ko": "A small faint very dense star (천문) 백색 왜성(밀도가 높고 흰빛을 내는 작은 별)",
     "expressions": [
       {
-        "en": "A small faint very dense star",
-        "ko": "(천문) 백색 왜성(밀도가 높고 흰빛을 내는 작은 별)"
+        "en": "A white dwarf is the dense remnant of a low-mass star.",
+        "ko": "백색 왜성은 질량이 작은 별의 고밀도 잔해이다."
       }
     ]
   },
@@ -397,12 +393,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (1).docx",
     "word": "boggling",
     "phonetic": "",
-    "meaning_ko": "아연케하는, 놀랄만한\n제가 봤을 때는 그냥 놀라워요.",
+    "meaning_ko": "아연케하는, 놀랄만한\nmind-boggling (형용사) 상상도 안 되는, 도저히 이해할 수 없는, 너무나 놀라운 (→boggle)\n제가 봤을 때는 그냥 놀라워요.",
     "expressions": [
-      {
-        "en": "mind-boggling",
-        "ko": "(형용사) 상상도 안 되는, 도저히 이해할 수 없는, 너무나 놀라운 (→boggle)"
-      },
       {
         "en": "a problem of mind-boggling complexity",
         "ko": "도저히 이해할 수 없을 정도로 복잡한 문제 Here’s another mind boggling question. 또 다른 놀랄만한 의문점이 있다. I think it's mind-boggling."
@@ -523,7 +515,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (1).docx",
     "word": "deterrent",
     "phonetic": "",
-    "meaning_ko": "명사) 제지하는 것\ndeter from ~하는 것을 단념하게 하다",
+    "meaning_ko": "명사) 제지하는 것\nthe credible deterrent (적에게 보여주는) 믿을 만한 억제력\ndeter from ~하는 것을 단념하게 하다",
     "expressions": [
       {
         "en": "a deterrent effect",
@@ -532,10 +524,6 @@
       {
         "en": "the nuclear deterrent",
         "ko": "핵 억제력"
-      },
-      {
-        "en": "the credible deterrent",
-        "ko": "(적에게 보여주는) 믿을 만한 억제력"
       },
       {
         "en": "deter crime",
@@ -710,12 +698,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (1).docx",
     "word": "satiate",
     "phonetic": "[ˈseɪʃieɪt]",
-    "meaning_ko": "명사) satiation (satisfy의 명사형) non-satiation 경제 비포화형",
+    "meaning_ko": "to satisfy(a need, desires, etc) fully (식욕·성욕 등을) 실컷 만족시키다, 물릴[질릴] 정도로 주다\n명사) satiation (satisfy의 명사형) non-satiation 경제 비포화형",
     "expressions": [
-      {
-        "en": "to satisfy(a need, desires, etc) fully",
-        "ko": "(식욕·성욕 등을) 실컷 만족시키다, 물릴[질릴] 정도로 주다"
-      },
       {
         "en": "Satiation isn’t entirely felt in the stomach.",
         "ko": "포만감이 위 전체에서 느껴지는 것은 아닙니다."
@@ -828,7 +812,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (1).docx",
     "word": "fetch",
     "phonetic": "",
-    "meaning_ko": "동사) (어디를 가서) 가지고[데리고/불러] 오다\n(특정 가격에) 팔리다 (=sell for)\n형용사) 신조어 최신 유행의, 멋진, 근사한, 매력적인\n(英) That's so fetch! (slang) 그거 진짜 예쁘다/힙하다!",
+    "meaning_ko": "동사) (어디를 가서) 가지고[데리고/불러] 오다\n(특정 가격에) 팔리다 (=sell for)\nA dog that will fetch a bone will carry a bone. (어디선가) 뼈를 물고 온 개는 (어디론가) 뼈를 물고 갈 것이다. (당신에게 와서 남의 험담하는 사람은 다른 사람에게 가면 또 당신 험담을 한다는 의미.\n형용사) 신조어 최신 유행의, 멋진, 근사한, 매력적인\n(英)\nfetch up (계획하지 않던 곳에) 도착하다",
     "expressions": [
       {
         "en": "to fetch help / a doctor",
@@ -870,11 +854,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (1).docx",
     "word": "drag somebody/something down (to something) ~을",
     "phonetic": "[몰락시키다]",
-    "meaning_ko": "(to something) ~을 (~로) 끌어내리다[몰락시키다] drag somebody down ~를 맥 빠지게 만들다 drag down flag 깃발을 끌어내리다",
+    "meaning_ko": "drag somebody/something down (to something) ~을 (~로) 끌어내리다[몰락시키다] drag somebody down ~를 맥 빠지게 만들다",
     "expressions": [
       {
-        "en": "drag somebody/something down",
-        "ko": "(to something) ~을 (~로) 끌어내리다[몰락시키다] drag somebody down ~를 맥 빠지게 만들다 drag down flag 깃발을 끌어내리다"
+        "en": "drag down flag",
+        "ko": "깃발을 끌어내리다"
       }
     ]
   },
@@ -1086,7 +1070,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (2).docx",
     "word": "furnace",
     "phonetic": "",
-    "meaning_ko": "용광로, 보일러 (= boiler)\n금속류 고체를 녹여 액체 상태로 만드는 가마.",
+    "meaning_ko": "용광로, 보일러 (= boiler)\nex) blast furnace (제철소의) 용광로. melting furnace 용해로.\n금속류 고체를 녹여 액체 상태로 만드는 가마.",
     "expressions": [
       {
         "en": "furnace room",
@@ -1095,10 +1079,6 @@
       {
         "en": "It's like a furnace in here.",
         "ko": "이 안은 마치 용광로(찜질방) 같군."
-      },
-      {
-        "en": "ex) blast furnace",
-        "ko": "(제철소의) 용광로. melting furnace 용해로."
       }
     ]
   },
@@ -1193,15 +1173,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (2).docx",
     "word": "desiccate",
     "phonetic": "",
-    "meaning_ko": "건조시키다. (식품을) 물기를 빼서 건조(가루)로 보관하다. 건조·탈수,, 생기를 잃게 하다, 무기력하게 하다. 마르다, 건조하다, 무기력하게 하다, 생기를 잃다.",
+    "meaning_ko": "건조시키다. (식품을) 물기를 빼서 건조(가루)로 보관하다. 건조·탈수,, 생기를 잃게 하다, 무기력하게 하다. 마르다, 건조하다, 무기력하게 하다, 생기를 잃다.\nvacuum desiccator (명사) 약제학 진공 건조기",
     "expressions": [
       {
         "en": "desiccator",
         "ko": "건조기"
-      },
-      {
-        "en": "vacuum desiccator",
-        "ko": "(명사) 약제학 진공 건조기"
       }
     ]
   },
@@ -1283,7 +1259,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (2).docx",
     "word": "caster",
     "phonetic": "",
-    "meaning_ko": "명사 (이동의 편리를 위해 가구 밑에 단) 바퀴\ncaster sugar(castor sugar) 英 정제당(입자가 고운 흰설탕)",
+    "meaning_ko": "명사 (이동의 편리를 위해 가구 밑에 단) 바퀴\nweather caster (라디오·TV의) 일기 예보 담당 아나운서\ncaster sugar(castor sugar) 英 정제당(입자가 고운 흰설탕)",
     "expressions": [
       {
         "en": "The chair has casters for easy movement.",
@@ -1292,10 +1268,6 @@
       {
         "en": "traffic-caster",
         "ko": "도로 교통정보 아나운서"
-      },
-      {
-        "en": "weather caster",
-        "ko": "(라디오·TV의) 일기 예보 담당 아나운서"
       }
     ]
   },
@@ -1751,12 +1723,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (2).docx",
     "word": "litter",
     "phonetic": "[ˈlɪtə(r)]",
-    "meaning_ko": "2. 어질러져 있는 것들\n동사) 흐트러져[흩어져] 어지럽히다[어수선하게 만들다]",
+    "meaning_ko": "n. 1. 쓰레기 (공공장소에 버려진 휴지·깡통·병 같은 것들)\n2. 어질러져 있는 것들\n동사) 흐트러져[흩어져] 어지럽히다[어수선하게 만들다]",
     "expressions": [
-      {
-        "en": "n. 1.",
-        "ko": "쓰레기 (공공장소에 버려진 휴지·깡통·병 같은 것들)"
-      },
       {
         "en": "There will be fines for people who drop litter.",
         "ko": "쓰레기를 버리는 사람들에게는 벌금을 물린다."
@@ -1768,6 +1736,10 @@
       {
         "en": "The new anti-littering bill has no teeth.",
         "ko": "새 쓰레기 규제법은 강제력이 없다"
+      },
+      {
+        "en": "The floor was covered with a litter of newspapers, clothes and empty cups.",
+        "ko": "바닥에는 온통 신문, 옷가지들, 빈 컵들이 어질러져 있었다."
       }
     ]
   },
@@ -1793,19 +1765,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "siphon",
     "phonetic": "[ˈsaɪfn]",
-    "meaning_ko": "n. 사이펀, 빨아올리는 관, 빨대 2.사이펀 병, 탄산수병\nv. 사이펀으로 빨아올리다[옮기다], 빨대로 빨아올리다 (from, off, out)\n사이펀으로 탱크에서 휘발유를 빨아올리다\n<이익 등을> 흡수하다, 빨아들이다 ((off));\n<자금 등을> 유용(流用)하다 ((off))\nv. 사이펀을 통과하다[지나가다], 사이펀에서(처럼) 흘러나오다\n가늘고 잔 분무(噴霧)가 구멍에서 흘러나온다.",
+    "meaning_ko": "n. 사이펀, 빨아올리는 관, 빨대 2.사이펀 병, 탄산수병\nv. 사이펀으로 빨아올리다[옮기다], 빨대로 빨아올리다 (from, off, out) siphon gasoline from a tank\n사이펀으로 탱크에서 휘발유를 빨아올리다\n<이익 등을> 흡수하다, 빨아들이다 ((off));\n<자금 등을> 유용(流用)하다 ((off))\nv. 사이펀을 통과하다[지나가다], 사이펀에서(처럼) 흘러나오다 A fine spray siphons from the hole.\n가늘고 잔 분무(噴霧)가 구멍에서 흘러나온다.",
     "expressions": [
-      {
-        "en": "siphon gasoline from a tank",
-        "ko": ""
-      },
       {
         "en": "Heavy taxes siphon off the huge profits.",
         "ko": "무거운 세금이 막대한 이익을 빨아들인다."
-      },
-      {
-        "en": "A fine spray siphons from the hole.",
-        "ko": ""
       }
     ]
   },
@@ -1848,12 +1812,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "unyielding",
     "phonetic": "[ʌnˈjiːldɪŋ]",
-    "meaning_ko": "a. 유연성[탄력성]이 없는; 굳은, 단단한, 완고한, 단호한",
+    "meaning_ko": "a. 유연성[탄력성]이 없는; 굳은, 단단한, 완고한, 단호한 not changing or stopping, not flexible or soft",
     "expressions": [
-      {
-        "en": "not changing or stopping, not flexible or soft",
-        "ko": ""
-      },
       {
         "en": "He is a man of unyielding[unbending] spirit.",
         "ko": "그는 기개가 있는 사람이다"
@@ -1869,12 +1829,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "turbid",
     "phonetic": "",
-    "meaning_ko": "n. (정치·사회적 현상이) corruption, 혼탁\na. (물·공기 등이) murky; (공기가) stale; (액체가) cloudy, (formal) turbid 격식 탁한, 흐린 (=muddy), depraved\nv. 혼탁하다 混濁/渾濁/溷濁하다",
+    "meaning_ko": "n. (정치·사회적 현상이) corruption, 혼탁\na. (물·공기 등이) murky; (공기가) stale; (액체가) cloudy, (formal) turbid 격식 탁한, 흐린 (=muddy), depraved\nv. 혼탁하다 混濁/渾濁/溷濁하다 turbid water 탁한 물.",
     "expressions": [
-      {
-        "en": "turbid water",
-        "ko": "탁한 물."
-      },
       {
         "en": "It is milky white, turbid, and has a relatively low alcohol content.",
         "ko": "빛깔이 희뿌옇고 탁하며 알코올 성분이 상대적으로 적다. The river has been contaminated and became cloudy. 강이 오염되어 혼탁해졌다"
@@ -1889,8 +1845,12 @@
     "meaning_ko": "명사) 골무(재봉용), 씌움고리, 씌움고리[통]",
     "expressions": [
       {
-        "en": "She wore a metal thimble to protect her finger while sewing.",
-        "ko": "그녀는 바느질할 때 손가락을 보호하려고 금속 골무를 끼었다."
+        "en": "put a thimble on one's finger",
+        "ko": "골무를 끼우다."
+      },
+      {
+        "en": "While the thimble and boot have been replaced by rollerblades and a mobile phone.",
+        "ko": "한편 골무와 장화는 롤러블레이드와 휴대폰으로 대체되었습니다."
       }
     ]
   },
@@ -1933,12 +1893,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "seize",
     "phonetic": "",
-    "meaning_ko": "2. (흔히 폭력을 써서) 장악하다, 점령하다\n3. 체포하다, 붙잡다",
+    "meaning_ko": "v. 1. 와락[꽉] 붙잡다[움켜잡다] (=grab)\n2. (흔히 폭력을 써서) 장악하다, 점령하다\n3. 체포하다, 붙잡다",
     "expressions": [
-      {
-        "en": "v. 1.",
-        "ko": "와락[꽉] 붙잡다[움켜잡다] (=grab)"
-      },
       {
         "en": "She tried to seize the gun from him.",
         "ko": "그녀가 그에게서 그 총을 와락 빼앗으려고 했다. seize an opportunity 기회를 포착하다. Carpe diem! Seize the day! 카르페디엠! 현재를 잡아라!"
@@ -1950,6 +1906,10 @@
       {
         "en": "The men were seized as they left the building.",
         "ko": "그 남자들은 그 건물을 떠나려다가 붙잡혔다."
+      },
+      {
+        "en": "to seize/lose the initiative",
+        "ko": "주도권을 잡다/잃다"
       }
     ]
   },
@@ -1958,11 +1918,19 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "Stockpile",
     "phonetic": "[|stɑːkpaɪl]",
-    "meaning_ko": "명사) 1. (많은) 비축량\n동사) 2. (대량으로) 비축하다, 저장하다",
+    "meaning_ko": "(많은) 비축량\n(대량으로) 비축하다",
     "expressions": [
+      {
+        "en": "stockpile weapons",
+        "ko": "무기를 비축하다."
+      },
       {
         "en": "the world’s stockpile of nuclear weapons",
         "ko": "세계 핵무기 비축량"
+      },
+      {
+        "en": "All countries who sign the treaty agree not to use, produce, transfer, or stockpile any cluster munitions.",
+        "ko": "조약에 서명한 모든 국가들은 어떠한 집속탄이라도 사용, 생산, 이동, 혹은 비축하지 않는다는 데 동의했다"
       }
     ]
   },
@@ -1971,12 +1939,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "erupt",
     "phonetic": "",
-    "meaning_ko": "2. (갑자기 폭력적으로) 분출되다[터지다] (=break out)\n3. (강한 감정을, 특히 고함과 함께) 터뜨리다[폭발하다]",
+    "meaning_ko": "v. 1. (화산이) 분출하다, (용암 등이[을]) 분출하다[시키다]\n2. (갑자기 폭력적으로) 분출되다[터지다] (=break out)\n3. (강한 감정을, 특히 고함과 함께) 터뜨리다[폭발하다]",
     "expressions": [
-      {
-        "en": "v. 1.",
-        "ko": "(화산이) 분출하다, (용암 등이[을]) 분출하다[시키다]"
-      },
       {
         "en": "eruption;",
         "ko": "뾰루지 (병·알레르기로 인한) rash; (여드름) pimple, (informal)"
@@ -1988,12 +1952,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "nip",
     "phonetic": "",
-    "meaning_ko": "2. 할퀴고 가다[해치다]",
+    "meaning_ko": "v. 1. (재빨리) 꼬집다[물다]\n2. 할퀴고 가다[해치다]\nn. 3. (재빨리 작게) 물기[꼬집기]\nnip something in the bud (문제가 될 소지가 있으므로) ~의 싹을 없애다",
     "expressions": [
-      {
-        "en": "v. 1.",
-        "ko": "(재빨리) 꼬집다[물다]"
-      },
       {
         "en": "He winced as the dog nipped his ankle.",
         "ko": "개가 그의 발목을 물자 그가 움찔했다."
@@ -2003,8 +1963,8 @@
         "ko": "얼음같이 찬 바람이 우리 얼굴을 할퀴며 불어 댔다."
       },
       {
-        "en": "n. 3.",
-        "ko": "(재빨리 작게) 물기[꼬집기]"
+        "en": "nip it in the bud",
+        "ko": "싹을 자르다 꽃봉오리일 때 따다, 미연에 방지하다"
       }
     ]
   },
@@ -2013,19 +1973,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "pest",
     "phonetic": "",
-    "meaning_ko": "n. 해충, 유해 동물\nn. 성가신 사람[것]",
+    "meaning_ko": "n. 해충, 유해 동물 pest control 해충 구제(驅除)\nn. 성가신 사람[것]   That child is being a real pest. 저 아이는 진짜 성가신 녀석이다.",
     "expressions": [
-      {
-        "en": "pest control",
-        "ko": "해충 구제(驅除)"
-      },
       {
         "en": "Prevalence of pests forced people to make innovative pest control system.",
         "ko": "해충의 창궐로 인하여 사람들은 혁신적인 해충 관리 체제를 만들지 않으면 안 되었다."
-      },
-      {
-        "en": "That child is being a real pest.",
-        "ko": "저 아이는 진짜 성가신 녀석이다."
       }
     ]
   },
@@ -2034,15 +1986,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "infest",
     "phonetic": "[ɪnˈfest]",
-    "meaning_ko": "v. 들끓다, 우글거리다\n(표준)(해충)침입, 습격, 창궐, 들끓음, (기생충) 감염.",
+    "meaning_ko": "v. 들끓다, 우글거리다\n(표준)(해충)침입, 습격, 창궐, 들끓음, (기생충) 감염.\ninfester n. 괴롭히는 사람[것].",
     "expressions": [
       {
-        "en": "n. infestation beetle infestation",
+        "en": "infestation beetle infestation",
         "ko": "벌레의 습격"
-      },
-      {
-        "en": "infester n.",
-        "ko": "괴롭히는 사람[것]."
       },
       {
         "en": "This year, the crop of rice has failed because of infestation.",
@@ -2071,8 +2019,8 @@
     "meaning_ko": "미국·속어 (헤로인을) 잘게 나누다",
     "expressions": [
       {
-        "en": "deck out",
-        "ko": "( decked out ) 갑판을 대다, 치장하다"
+        "en": "deck out ( decked out )",
+        "ko": "갑판을 대다, 치장하다"
       },
       {
         "en": "decked out in their best",
@@ -2098,12 +2046,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "imminent",
     "phonetic": "[ˈɪmɪnənt]",
-    "meaning_ko": "a. 금방이라도 닥칠 듯한, 목전의, 임박한",
+    "meaning_ko": "a. 금방이라도 닥칠 듯한, 목전의, 임박한 urgent, pressing   be imminent 눈앞에 닥치다",
     "expressions": [
-      {
-        "en": "urgent, pressing   be imminent",
-        "ko": "눈앞에 닥치다"
-      },
       {
         "en": "the imminent threat of invasion",
         "ko": "목전의 침략 위협"
@@ -2115,6 +2059,10 @@
       {
         "en": "An announcement about his resignation is imminent.",
         "ko": "그의 사임발표가 임박했다."
+      },
+      {
+        "en": "in case of imminent danger",
+        "ko": "위험한 경우에"
       }
     ]
   },
@@ -2140,12 +2088,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "discard",
     "phonetic": "",
-    "meaning_ko": "2. (필요 없는 카드를) 버리다",
+    "meaning_ko": "v. 1. (불필요한 것을) 버리다, 폐기하다\n2. (필요 없는 카드를) 버리다\nn. 3. (특히 카드 게임에서) 버린 패, 버린 것[사람]",
     "expressions": [
-      {
-        "en": "v. 1.",
-        "ko": "(불필요한 것을) 버리다, 폐기하다"
-      },
       {
         "en": "The room was littered with discarded newspapers.",
         "ko": "그 방에는 헌 신문지들이 흩어져 있었다."
@@ -2227,8 +2171,8 @@
         "ko": "매우 인기가 있는"
       },
       {
-        "en": "seek after",
-        "ko": "(sought after ) 을 찾다, 구하다"
+        "en": "seek after (sought after )",
+        "ko": "을 찾다, 구하다"
       },
       {
         "en": "Downey is now one of the most sought-after actors in Hollywood.",
@@ -2309,11 +2253,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "flushing",
     "phonetic": "[flʌ́ʃiŋ]",
-    "meaning_ko": "v. <얼굴·볼이> 확 붉어지다, 홍조를 띠다, <사람이> 얼굴을 붉히다 ((up)); <피가> 상기하다, 달아오르다; <색·빛이> 빛나기 시작하다, <하늘이> 장밋빛이 되다\n<물이> 왈칵[쏴] 흘러나오다, 쏟아져 나오다\nv. [종종 수동형으로] <얼굴 등을> 붉히다 ((with)) (→flushed) be flushed with anger[shame] 노여움[수치심]으로 새빨개지다\nv.<물·액체를>왈칵흘리다, 쏟아내리다;(하수도·거리등)\n물로 씻어 내리다\nn. (볼 등의) 홍조, 붉힘, 달아오름, 상기\n(갑작스러운) 증수(增水); 물을 왈칵 쏟음; 물로 씻어 냄; (사람·주문등의) 쇄도, 급증",
+    "meaning_ko": "n.a.) 수세식(의)\nv. <얼굴·볼이> 확 붉어지다, 홍조를 띠다, <사람이> 얼굴을 붉히다 ((up)); <피가> 상기하다, 달아오르다; <색·빛이> 빛나기 시작하다, <하늘이> 장밋빛이 되다\n<물이> 왈칵[쏴] 흘러나오다, 쏟아져 나오다\nv. [종종 수동형으로] <얼굴 등을> 붉히다 ((with)) (→flushed) be flushed with anger[shame] 노여움[수치심]으로 새빨개지다\nv.<물·액체를>왈칵흘리다, 쏟아내리다;(하수도·거리등)\n물로 씻어 내리다\nn. (볼 등의) 홍조, 붉힘, 달아오름, 상기\n(갑작스러운) 증수(增水); 물을 왈칵 쏟음; 물로 씻어 냄; (사람·주문등의) 쇄도, 급증",
     "expressions": [
       {
-        "en": "n.a.)",
-        "ko": "수세식(의) a flushing tank 수세용탱크 (화장실의)"
+        "en": "a flushing tank",
+        "ko": "수세용탱크 (화장실의)"
       },
       {
         "en": "Pull the chain, and the water flushes.",
@@ -2390,10 +2334,10 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "warp",
     "phonetic": "",
-    "meaning_ko": "n. 전문 용어 (베틀의) 날실 (→weft, time warp)",
+    "meaning_ko": "make abnormal or strange, distort (행동 등을) 비뚤어지게[뒤틀리게] 만들다\nn. 전문 용어 (베틀의) 날실 (→weft, time warp)",
     "expressions": [
       {
-        "en": "v. make or become bent or twisted out of shape, typically as a result of the effects of heat or damp",
+        "en": "make or become bent or twisted out of shape, typically as a result of the effects of heat or damp",
         "ko": "(원래의 모습을 잃고) 휘다[틀어지다], 휘게[틀어지게] 만들다. warps or corrodes 뒤틀리거나 부식되다"
       },
       {
@@ -2401,12 +2345,12 @@
         "ko": "창틀이 틀어지기 시작하고 있었다."
       },
       {
-        "en": "make abnormal or strange, distort",
-        "ko": "(행동 등을) 비뚤어지게[뒤틀리게] 만들다"
-      },
-      {
         "en": "His judgement was warped by prejudice.",
         "ko": "그의 판단은 편견 때문에 비뚤어졌다."
+      },
+      {
+        "en": "a twist or distortion in the shape of something",
+        "ko": ""
       }
     ]
   },
@@ -2415,7 +2359,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "sham",
     "phonetic": "[ʃæm]",
-    "meaning_ko": "n. 가짜, 엉터리 사기꾼, 허풍선이\na. 허위의 (=FALSE)\nv. ---인 체하다",
+    "meaning_ko": "n. 가짜, 엉터리 사기꾼, 허풍선이\na. 허위의 (=FALSE) a sham marriage 위장 결혼\nv. ---인 체하다",
     "expressions": [
       {
         "en": "The latest crime figures are a complete sham.",
@@ -2426,12 +2370,12 @@
         "ko": "그러나 사실 그들은 가짜 바늘로 자극 받은 것이었다."
       },
       {
-        "en": "a sham marriage",
-        "ko": "위장 결혼"
-      },
-      {
         "en": "sham dead",
         "ko": "죽은 체하다 as a sham 가짜로, 허위로"
+      },
+      {
+        "en": "Is he really sick or is he just shamming?",
+        "ko": "그가 진짜 아픈 거야 아님 그냥 그런 척하는 거야?"
       }
     ]
   },
@@ -2461,23 +2405,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (3).docx",
     "word": "erupt",
     "phonetic": "[ɪˈrʌpt]",
-    "meaning_ko": "v. (화산이) 분출하다, (용암 등이[을]) 분출하다[시키다]\n(갑자기 폭력적으로) 분출되다[터지다] (=break out)\n(강한 감정을, 특히 고함과 함께) 터뜨리다[폭발하다]",
+    "meaning_ko": "v. 1. (화산이) 분출하다, (용암 등이[을]) 분출하다[시키다]\n2. (갑자기 폭력적으로) 분출되다[터지다] (=break out)\n3. (강한 감정을, 특히 고함과 함께) 터뜨리다[폭발하다]",
     "expressions": [
       {
-        "en": "The volcano could erupt at any time.",
-        "ko": "그 화산은 언제든지 분출할 수 있을 것이다."
-      },
-      {
-        "en": "Violence erupted outside the embassy gates.",
-        "ko": "대사관 정문 밖에서 폭력 사태가 터졌다."
-      },
-      {
-        "en": "My father just erupted into fury.",
-        "ko": "우리 아버지께서는 그저 노발대발하셨다. A rash had erupted all over his chest. 그의 가슴에 온통 발진이 돋아 있었다."
-      },
-      {
-        "en": "a major volcanic eruption",
-        "ko": "거대한 화산 분출"
+        "en": "eruption;",
+        "ko": "뾰루지 (병·알레르기로 인한) rash; (여드름) pimple, (informal)"
       }
     ]
   },
@@ -2837,15 +2769,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (4).docx",
     "word": "rap",
     "phonetic": "",
-    "meaning_ko": "명사 (재빨리 날카롭게) 톡[쾅] 때리기[두드리기], 랩 (음악)\n명사 협의, 처벌\n동사 (재빨리) 톡톡[쾅쾅] 두드리다[치다]\n동사 (갑자기 화를 내며 큰 소리로 빠르게) 지껄이다[떠들다]",
+    "meaning_ko": "명사 (재빨리 날카롭게) 톡[쾅] 때리기[두드리기], 랩 (음악)\n명사 협의, 처벌\ntake the rap (for somebody/something) (특히 자기 잘못이 아닌 일에 대해) 비난[벌]을 받다 (=take the blame)\n동사 (재빨리) 톡톡[쾅쾅] 두드리다[치다]\n동사 (갑자기 화를 내며 큰 소리로 빠르게) 지껄이다[떠들다]",
     "expressions": [
       {
         "en": "get a bum rap",
         "ko": "부당대우를 받다, 누명을 쓰다"
-      },
-      {
-        "en": "take the rap",
-        "ko": "(for somebody/something) (특히 자기 잘못이 아닌 일에 대해) 비난[벌]을 받다 (=take the blame)"
       }
     ]
   },
@@ -3039,11 +2967,15 @@
     "source_file": "VOCA Exercise 2026_Q3 (4).docx",
     "word": "Slammed",
     "phonetic": "",
-    "meaning_ko": "엄청 바쁜 be slammed with~",
+    "meaning_ko": "엄청 바쁜 be slammed with~\nslamm (탕 소리 내며 문을) 닫다, 세게 치다; 혹평, 쾅(하는 소리)",
     "expressions": [
       {
-        "en": "slamm",
-        "ko": "(탕 소리 내며 문을) 닫다, 세게 치다; 혹평, 쾅(하는 소리)"
+        "en": "She slammed the door in frustration.",
+        "ko": "그녀는 좌절감에 문을 쾅 닫았다."
+      },
+      {
+        "en": "Critics slammed the new policy.",
+        "ko": "비평가들이 새 정책을 강하게 혹평했다."
       }
     ]
   },
@@ -3192,8 +3124,8 @@
         "ko": "흠잡을 데 없는 경력"
       },
       {
-        "en": "start",
-        "ko": "(off) with a clean slate 새출발하다; 다시 시작하다; 새롭게 시작하다; 과거를 잊고 다시 시작하다"
+        "en": "start (off) with a clean slate",
+        "ko": "새출발하다; 다시 시작하다; 새롭게 시작하다; 과거를 잊고 다시 시작하다"
       },
       {
         "en": "She got the promotion because of her clean slate.",
@@ -3595,23 +3527,23 @@
     "source_file": "VOCA Exercise 2026_Q3 (5).docx",
     "word": "Fetch",
     "phonetic": "",
-    "meaning_ko": "동사 특히 英 (어디를 가서) 가지고[데리고/불러] 오다\n동사 (특정 가격에) 팔리다 (=sell for)",
+    "meaning_ko": "동사) (어디를 가서) 가지고[데리고/불러] 오다\n(특정 가격에) 팔리다 (=sell for)\nA dog that will fetch a bone will carry a bone. (어디선가) 뼈를 물고 온 개는 (어디론가) 뼈를 물고 갈 것이다. (당신에게 와서 남의 험담하는 사람은 다른 사람에게 가면 또 당신 험담을 한다는 의미.\n형용사) 신조어 최신 유행의, 멋진, 근사한, 매력적인\n(英)\nfetch up (계획하지 않던 곳에) 도착하다",
     "expressions": [
       {
-        "en": "How come you're fetching it?",
-        "ko": "웬일? 네가, 던지는데 가지러 가고?"
+        "en": "to fetch help / a doctor",
+        "ko": "도와줄 사람/의사를 데리고 오다"
       },
       {
-        "en": "Okay, then... Fetch!",
-        "ko": "자, 그러면... 가져와!"
+        "en": "She’s gone to fetch the kids from school.",
+        "ko": "그녀는 학교에 아이들을 데리러 갔다."
       },
       {
-        "en": "dynamic fetching unit",
-        "ko": "동적 페칭 유닛"
+        "en": "Could you fetch me my bag?",
+        "ko": "내 가방 좀 갖다 주겠니?"
       },
       {
-        "en": "Pre-fetching reduces the wait time for users to open large files.",
-        "ko": "프리패칭으로 사용자가 큰 파일을 열 때 기다리는 시간이 줄었다."
+        "en": "The painting is expected to fetch $10,000 at auction.",
+        "ko": "그 그림은 경매에서 1만 달러에 팔릴 것으로 예상된다."
       }
     ]
   },
@@ -3666,11 +3598,15 @@
     "source_file": "VOCA Exercise 2026_Q3 (5).docx",
     "word": "wipe out",
     "phonetic": "",
-    "meaning_ko": "특히 스키·서핑 등을 하다가) 넘어지다[나자빠지다\nwiped somebody out ~를 녹초로[기진맥진하게] 만들다\nwipe somebody/something out ~을 완전히 파괴하다[없애 버리다]",
+    "meaning_ko": "특히 스키·서핑 등을 하다가) 넘어지다[나자빠지다\nwipe ~ down (젖은 걸레·행주로) ~을 말끔히[구석구석] 닦다\nwiped somebody out ~를 녹초로[기진맥진하게] 만들다\nwipe somebody/something out ~을 완전히 파괴하다[없애 버리다]",
     "expressions": [
       {
-        "en": "wipe ~ down",
-        "ko": "(젖은 걸레·행주로) ~을 말끔히[구석구석] 닦다"
+        "en": "The storm wiped out power across the entire town.",
+        "ko": "폭풍이 마을 전체의 전력을 완전히 끊어 놓았다."
+      },
+      {
+        "en": "wipe out a debt",
+        "ko": "빚을 완전히 청산하다"
       }
     ]
   },
@@ -3679,7 +3615,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (5).docx",
     "word": "evade",
     "phonetic": "",
-    "meaning_ko": "(동사) (어떤 일이나 사람을) 피하다[모면하다]\nFor two weeks they evaded the press. 2주 동안 언론을 피했다.\n(특히 법적·도덕적 의무를) 회피하다, (취급·논의를) 피하다[회피하다]\n뚫다 (포위망 등을) evade, slip (past)/(구멍·터널 등을) dig, bore; (드릴로) drill; (날카로운 물건으로) pierce / (어둠·장애물 등을)\n[명사] evasion\n[동사] evade, avoid, dodge, (informal) sidestep; (의무·책임 등을) shirk, (formal) abdicate",
+    "meaning_ko": "(동사) (어떤 일이나 사람을) 피하다[모면하다]\nFor two weeks they evaded the press. 2주 동안 언론을 피했다.\n(특히 법적·도덕적 의무를) 회피하다, (취급·논의를) 피하다[회피하다]\n뚫다 (포위망 등을) evade, slip (past)/(구멍·터널 등을) dig, bore; (드릴로) drill; (날카로운 물건으로) pierce / (어둠·장애물 등을)\n[명사] evasion\n[동사] evade, avoid, dodge, (informal) sidestep; (의무·책임 등을)",
     "expressions": [
       {
         "en": "to evade payment of taxes",
@@ -3692,6 +3628,10 @@
       {
         "en": "evade one’s pursuer",
         "ko": "추적자를 따돌리다"
+      },
+      {
+        "en": "shirk, (formal) abdicate",
+        "ko": ""
       }
     ]
   },
@@ -3793,12 +3733,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (5).docx",
     "word": "Staggered",
     "phonetic": "",
-    "meaning_ko": "(형용사) 깜짝 놀란, 충격을 받은 (=amazed)\n시차를 둔",
+    "meaning_ko": "시차를 두다, 시차를 둔",
     "expressions": [
-      {
-        "en": "I was staggered at the amount of money the ring cost.",
-        "ko": "나는 그 반지 가격의 액수에 깜짝 놀랐다."
-      },
       {
         "en": "staggered working hours",
         "ko": "근무 시간 시차제"
@@ -3806,10 +3742,6 @@
       {
         "en": "staggered payment system",
         "ko": "분할 납부 제도"
-      },
-      {
-        "en": "staggered shift",
-        "ko": "일부러 직원들의 출퇴근 시간을 조금씩 다르게 하여 직원들끼리 겹치는 시간을 두는 것. 출퇴근 시간 혼잡을 피하기 위해서도 사용된다. 점진적인 변화."
       }
     ]
   },
@@ -3818,23 +3750,23 @@
     "source_file": "VOCA Exercise 2026_Q3 (5).docx",
     "word": "stagger",
     "phonetic": "",
-    "meaning_ko": "(동사) 비틀[휘청]거리다, 비틀[휘청]거리며 가다 (=totter)\n큰 충격을 주다, 깜짝 놀라게 하다 (=amaze)\n(진행되는 일에) 시차를 두다",
+    "meaning_ko": "동사) 비틀[휘청]거리다, 비틀[휘청]거리며 가다 (=totter)\n큰 충격을 주다, 깜짝 놀라게 하다 (=amaze)\n명사)",
     "expressions": [
       {
-        "en": "He staggered home, drunk.",
-        "ko": "그는 술이 취해 비틀거리며 집에 갔다."
+        "en": "The injured woman staggered to her feet.",
+        "ko": "부상을 입은 그 여자가 비틀거리며 일어섰다."
       },
       {
-        "en": "Staggered Winding",
-        "ko": "지그재그권취"
+        "en": "stagger away",
+        "ko": "비틀거리면서/휘청거리면서 가다/오다"
       },
       {
         "en": "Her remarks staggered me.",
         "ko": "그녀의 발언에 나는 깜짝 놀랐다."
       },
       {
-        "en": "staggered working hours",
-        "ko": "근무 시간 시차제"
+        "en": "to walk with a stagger",
+        "ko": "비틀거리며 걷다"
       }
     ]
   },
@@ -4093,11 +4025,19 @@
     "source_file": "VOCA Exercise 2026_Q3 (5).docx",
     "word": "compromise",
     "phonetic": "",
-    "meaning_ko": "명사) 훼손, 손상, 타협, 절충, 표준에서는 주로 '훼손'을 사용함\n동사) 굽히다 (생각·주장 등을) yield (to), change, compromise\n(몸·허리 등을) bend, (상체를) stoop (down)\n과거분사형 has been compromised ‘억지로 타협을 당했다’ = 새어 나갔다, leak",
+    "meaning_ko": "명사) 훼손, 손상, 타협, 절충, 표준에서는 주로 '훼손'을 사용함\n동사) 굽히다 (생각·주장 등을)\n(몸·허리 등을) bend, (상체를)\n과거분사형 has been compromised ‘억지로 타협을 당했다’ = 새어 나갔다, leak",
     "expressions": [
       {
         "en": "Compromise is an inevitable part of life.",
         "ko": "타협은 삶의 불가피한 요소이다. There is no prospect of compromise in sight. 타협의 가능성이 보이지 않는다."
+      },
+      {
+        "en": "yield (to), change, compromise",
+        "ko": ""
+      },
+      {
+        "en": "stoop (down)",
+        "ko": ""
       }
     ]
   },
@@ -4144,12 +4084,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (5).docx",
     "word": "shell",
     "phonetic": "",
-    "meaning_ko": "조개껍질, 조개, 포탄; 껍질을 벗기다, 껍데기로 싸다, 포격하다\n(알을 부화하다) hatch (out), (금액을 제하다) deduct (sth from sth)",
+    "meaning_ko": "조개껍질, 조개, 포탄; 껍질을 벗기다, 껍데기로 싸다, 포격하다\nshell out (껍질을 벗기다) (귤·감자·마늘 등을) peel, (콩 등을) hull, (견과류·콩 등을) shell, (옥수수 껍질 등을) husk\n(알을 부화하다) hatch (out), (금액을 제하다)",
     "expressions": [
-      {
-        "en": "shell out",
-        "ko": "(껍질을 벗기다) (귤·감자·마늘 등을) peel, (콩 등을) hull, (견과류·콩 등을) shell, (옥수수 껍질 등을) husk"
-      },
       {
         "en": "scoop out shell",
         "ko": "껍질을 도려내다."
@@ -4161,6 +4097,10 @@
       {
         "en": "I'll help you break out of your shell.",
         "ko": "내가 오늘 그걸 깨줄게."
+      },
+      {
+        "en": "deduct (sth from sth)",
+        "ko": ""
       }
     ]
   },
@@ -4223,8 +4163,8 @@
     "meaning_ko": "경매대",
     "expressions": [
       {
-        "en": "put on the",
-        "ko": "(auction) block 경매에 내놓다, 최고입찰자에게 경매하다"
+        "en": "put on the (auction) block",
+        "ko": "경매에 내놓다, 최고입찰자에게 경매하다"
       }
     ]
   },
@@ -4233,11 +4173,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (5).docx",
     "word": "Crater",
     "phonetic": "",
-    "meaning_ko": "분화구,(폭탄 등에 의해 땅이 패여 생긴) 큰 구멍\ncrater face여드름 난 얼굴, crater-lake화산호, stock crater주가폭락",
+    "meaning_ko": "분화구,(폭탄 등에 의해 땅이 패여 생긴) 큰 구멍\nA meteorite crater (운석이 떨어져 생긴) 큰 구멍\ncrater face여드름 난 얼굴, crater-lake화산호, stock crater주가폭락",
     "expressions": [
       {
-        "en": "A meteorite crater",
-        "ko": "(운석이 떨어져 생긴) 큰 구멍"
+        "en": "Meteorites left deep craters on the moon.",
+        "ko": "운석들이 달에 깊은 분화구(크레이터)를 남겼다."
       }
     ]
   },
@@ -4341,19 +4281,15 @@
     "source_file": "VOCA Exercise 2026_Q3 (6).docx",
     "word": "backlash",
     "phonetic": "",
-    "meaning_ko": "1. (사회 변화 등에 대한 대중의) 반발 역풍 逆風 (비유적)",
+    "meaning_ko": "1. (사회 변화 등에 대한 대중의) 반발 역풍 逆風 (비유적)\nbacklash (against/from) …에 대한 반발/(맞바람) headwind",
     "expressions": [
-      {
-        "en": "backlash",
-        "ko": "(against/from) …에 대한 반발/(맞바람) headwind"
-      },
       {
         "en": "spark a backlash",
         "ko": "반발을 촉발하다, 저항을 유발하다"
       },
       {
-        "en": "provoke",
-        "ko": "(a) backlash 반발을 불러 일으키다."
+        "en": "provoke (a) backlash",
+        "ko": "반발을 불러 일으키다."
       },
       {
         "en": "The government is facing an angry backlash from voters over the new tax.",
@@ -4366,15 +4302,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (6).docx",
     "word": "pencil in",
     "phonetic": "",
-    "meaning_ko": "나중에 변경될 수도 있는 비공식 일정/계획을 잠정적으로 정하다\nv. 예정하다, 구두로 약속하다",
+    "meaning_ko": "나중에 변경될 수도 있는 비공식 일정/계획을 잠정적으로 정하다\nv. 예정하다, 구두로 약속하다\npencil something/somebody in (나중에 바뀔지도 모르지만) 일단은 ~을 예정해 놓다",
     "expressions": [
       {
         "en": "pencil ~ in",
         "ko": "잠정적으로 계획하다, 가예약하다, 가볍게 메모해두다"
-      },
-      {
-        "en": "pencil something/somebody in",
-        "ko": "(나중에 바뀔지도 모르지만) 일단은 ~을 예정해 놓다"
       },
       {
         "en": "Let's pencil in a meeting for now, but please keep in mind that the schedule may change.",
@@ -4387,8 +4319,12 @@
     "source_file": "VOCA Exercise 2026_Q3 (6).docx",
     "word": "lock in",
     "phonetic": "",
-    "meaning_ko": "~을 가두다. 확정하다(lock that in~). (반대의 의미로 pencil in)\n은퇴자들 사이의 자산 잠김은 광범위한 소비 시장에서 유동성과 역동성을 크게 떨어뜨릴 수 있다.",
+    "meaning_ko": "~을 가두다. 확정하다(lock that in~). (반대의 의미로\n은퇴자들 사이의 자산 잠김은 광범위한 소비 시장에서 유동성과 역동성을 크게 떨어뜨릴 수 있다.",
     "expressions": [
+      {
+        "en": "pencil in)",
+        "ko": ""
+      },
       {
         "en": "lock in a profit",
         "ko": "수익을 유지하다, 수익을(유출되지 않게)가두어 두다 / Lock-in effect 자물쇠 효과"
@@ -4556,23 +4492,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (6).docx",
     "word": "amid",
     "phonetic": "",
-    "meaning_ko": "전치사)(흥분·공포심이 느껴지는) 가운데[중]에\n그는 엄청난 박수가 쏟아지는 가운데 연설을 마쳤다.\n2. …으로 에워싸인 surrounding\n3. at a time of ~하는 동안, ~떄(시기)",
+    "meaning_ko": "전치사) (특히 흥분,공포심이 느껴지는) 가운데(중)에, ~으로 에워싸인",
     "expressions": [
       {
-        "en": "in the middle of  He finished his speech amid tremendous applause.",
-        "ko": ""
-      },
-      {
-        "en": "the jeep was concealed amid pine trees.",
-        "ko": "그 지프는 소나무 사이에 숨겨져 있었다. The hotel was in a beautiful position amid lemon groves. 호텔은 레몬나무숲으로 둘러싸인 아름다운 곳에 있었다."
-      },
-      {
-        "en": "the truce collapsed amid fears of an army revolt.",
-        "ko": "휴전은 군대의 봉기에 대한 두려움이 한창일 때 무너졌다."
-      },
-      {
-        "en": "amid wild applause",
-        "ko": "열광적인 박수갈채리에. amid tears  눈물을 흘리면서"
+        "en": "amid tears",
+        "ko": "눈물을 흘리다, amid shouts of dissents 반대의 아우성 소리를 들으며, amid wild applause 열광적인 박수갈채속에"
       }
     ]
   },
@@ -4914,7 +4838,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (6).docx",
     "word": "proliferate",
     "phonetic": "[prəˈlɪfəreɪt]",
-    "meaning_ko": "동사) (분아(分芽)·세포 분열 등으로) 증식[번식]하다[시키다]\n급격히 증가하다[시키다]\n형용사) (=PROLIFEROUS)",
+    "meaning_ko": "동사) (분아(分芽)·세포 분열 등으로) 증식[번식]하다[시키다], 급격히 증가하다[시키다] 형용사) =PROLIFEROUS",
     "expressions": [
       {
         "en": "Coffee shops have proliferated across the neighborhood.",
@@ -4972,7 +4896,7 @@
         "ko": ""
       },
       {
-        "en": "v. settle as sediment. (of a liquid) deposit a sediment",
+        "en": "settle as sediment. (of a liquid) deposit a sediment",
         "ko": ""
       }
     ]
@@ -4985,8 +4909,8 @@
     "meaning_ko": "n. 수산학 해저(海底), 해저면(海底面), 해양의 바닥으로서 물과 물밑 토석의 경계면을 의미한다.",
     "expressions": [
       {
-        "en": "waste dredged",
-        "ko": "(up) from the seabed 해저에서 건져 올린 쓰레기 Seabed Authority 해사 국제 해저(海底) 기구"
+        "en": "waste dredged (up) from the seabed",
+        "ko": "해저에서 건져 올린 쓰레기 Seabed Authority 해사 국제 해저(海底) 기구"
       }
     ]
   },
@@ -5025,12 +4949,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (6).docx",
     "word": "agitation",
     "phonetic": "[ædʒɪˈteɪʃn]",
-    "meaning_ko": "1. 명사\n2. 명사\n3. 명사",
+    "meaning_ko": "n. 1. 뒤흔들기, 휘저어 뒤섞기, 교반(攪拌) /2. (인심의) 동요, 흥분/3. 선동, 선동적 유세, 여론 환기 운동\n1. 명사\n2. 명사\n3. 명사",
     "expressions": [
-      {
-        "en": "n. 1.",
-        "ko": "뒤흔들기, 휘저어 뒤섞기, 교반(攪拌) /2. (인심의) 동요, 흥분/3. 선동, 선동적 유세, 여론 환기 운동"
-      },
       {
         "en": "a state of anxiety or nervous excitement",
         "ko": ""
@@ -5042,6 +4962,10 @@
       {
         "en": "the arousing of public concern about an issue and pressing for action on it",
         "ko": ""
+      },
+      {
+        "en": "- widespread agitation for social reform",
+        "ko": "사회 개혁을 요구하는 광범위한 시위"
       }
     ]
   },
@@ -5050,10 +4974,18 @@
     "source_file": "VOCA Exercise 2026_Q3 (6).docx",
     "word": "agitate",
     "phonetic": "",
-    "meaning_ko": "동사 to disturb, excite, or anger (someone)\n동사\n동사 technical to move or stir up (a liquid)",
+    "meaning_ko": "동사\n동사\n동사",
     "expressions": [
       {
+        "en": "to disturb, excite, or anger (someone)",
+        "ko": ""
+      },
+      {
         "en": "to try to get people to support or oppose sth-ing",
+        "ko": ""
+      },
+      {
+        "en": "technical to move or stir up (a liquid)",
         "ko": ""
       }
     ]
@@ -5153,11 +5085,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (7).docx",
     "word": "pulverize",
     "phonetic": "[pʌlvəraɪz]",
-    "meaning_ko": "가루로 만들다, 부수다; <액체를> 안개(상태)로 만들다, <주장·의견 등을> 분쇄[격파]하다, 타도하다, 가루가 되다, 부서지다",
+    "meaning_ko": "v. 1. 가루로 만들다, 부수다; <액체를> 안개(상태)로 만들다, <주장·의견 등을> 분쇄[격파]하다, 타도하다, 가루가 되다, 부서지다",
     "expressions": [
       {
-        "en": "v. 1.",
-        "ko": "가루로 만들다, 부수다; <액체를> 안개(상태)로 만들다, <주장·의견 등을> 분쇄[격파]하다, 타도하다, 가루가 되다, 부서지다"
+        "en": "The machine pulverizes the rocks into fine powder.",
+        "ko": "그 기계는 바위를 고운 가루로 분쇄한다."
       }
     ]
   },
@@ -5276,23 +5208,15 @@
     "source_file": "VOCA Exercise 2026_Q3 (7).docx",
     "word": "Stagnant",
     "phonetic": "[ˈstæɡnənt]",
-    "meaning_ko": "(물·공기가) 고여 있는 침체된 (=static) (=Sluggish, dull)",
+    "meaning_ko": "1.물·공기 등이)흐르지 않는, 괴어 있는; 정체된; 썩은\n2.활기 없는, 침체해 있는, 불경기의 3. 발달[진보,성장]없는",
     "expressions": [
       {
-        "en": "a stagnant economy",
-        "ko": "침체된 경제 stagnant water 흐린 물"
-      },
-      {
-        "en": "revive a stagnant economy",
-        "ko": "침체된 경제를 되살리다"
-      },
-      {
-        "en": "market is extremely dull[stagnant].",
-        "ko": "시장 거래가 아주 불활발하다 But, don't be stagnant while you wait...그렇다고 가만히 기다리지는 말고요."
+        "en": "Few fish survive in the stagnant waters of the lake.",
+        "ko": "호숫가의 정체된 물에는 물고기가 거의 살지 못한다."
       },
       {
         "en": "I think that this person is going through a stagnant phase.",
-        "ko": "나는 지금 이 사람이 잠깐 정체기가 온 거라고 생각을 해요."
+        "ko": "지금 잠깐 정체기가 온 거라고 생각을 해요."
       }
     ]
   },
@@ -5325,8 +5249,8 @@
         "ko": "소구경의 권총"
       },
       {
-        "en": "a man of",
-        "ko": "(an) excellent caliber 수완가 books of this caliber 이 정도의 책"
+        "en": "a man of (an) excellent caliber",
+        "ko": "수완가 books of this caliber 이 정도의 책"
       },
       {
         "en": "He is a high-caliber manager.",
@@ -5403,7 +5327,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (7).docx",
     "word": "harrowing",
     "phonetic": "[|hæroʊɪŋ]",
-    "meaning_ko": "a. 끔찍한, 참혹한",
+    "meaning_ko": "a. 끔찍한, 참혹한\n(a. harrowing) (n. harrower harrowing harrowment )",
     "expressions": [
       {
         "en": "The survivor recounted the harrowing accident.",
@@ -5416,10 +5340,6 @@
       {
         "en": "harrowing video footage",
         "ko": "참혹한 영상 자료"
-      },
-      {
-        "en": "(a. harrowing) (n. harrower harrowing harrowment )",
-        "ko": ""
       }
     ]
   },
@@ -5635,12 +5555,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (7).docx",
     "word": "bona fide",
     "phonetic": "[boʊnə ˈfaɪdi]",
-    "meaning_ko": "a. 진실된, 진짜의\nbonafide n.진실한, 성실한, 선의로[의]",
+    "meaning_ko": "a. 진실된, 진짜의 a bona fide reason 진짜 이유\nbonafide n.진실한, 성실한, 선의로[의]",
     "expressions": [
-      {
-        "en": "a bona fide reason",
-        "ko": "진짜 이유"
-      },
       {
         "en": "Is it a bona fide, reputable organization?",
         "ko": "그곳이 진실되고 평판이 좋은 조직인가?"
@@ -5690,7 +5606,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (7).docx",
     "word": "crust",
     "phonetic": "[krʌst]",
-    "meaning_ko": "n. (빵) 껍질\nn. (특히 파이의) 윗부분[껍질]\nn. (파이) 윗부분이 노릇노릇해질 때까지 구워라.\n(특히 속이 부드럽거나 액체가 든 것의) 딱딱한 층[표면] (→the upper crust)",
+    "meaning_ko": "n. (빵) 껍질\nn. (특히 파이의) 윗부분[껍질]\n(특히 속이 부드럽거나 액체가 든 것의) 딱딱한 층[표면] (→the upper crust)\nearn a/your crust  (돈을) 먹고 살 만큼 벌다",
     "expressions": [
       {
         "en": "sandwiches with the crusts cut off",
@@ -5698,7 +5614,7 @@
       },
       {
         "en": "Bake until the crust is golden.",
-        "ko": ""
+        "ko": "n. (파이) 윗부분이 노릇노릇해질 때까지 구워라."
       },
       {
         "en": "a thin crust of ice",
@@ -5736,12 +5652,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (7).docx",
     "word": "just shy of the~",
     "phonetic": "",
-    "meaning_ko": "~보다 아주 조금 못 미치는(보통 숫자와 함께)",
+    "meaning_ko": "~보다 아주 조금 못 미치는(보통 숫자와 함께)\nshy a. (필요한 양이) 못 되는, 부족한",
     "expressions": [
-      {
-        "en": "shy a.",
-        "ko": "(필요한 양이) 못 되는, 부족한"
-      },
       {
         "en": "He died before Christmas, only a month shy of his 90th birthday.",
         "ko": "그는 크리스마스 전에, 90회 생일을 겨우 한 달 앞두고 죽었다."
@@ -5812,12 +5724,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (7).docx",
     "word": "hallmark",
     "phonetic": "[│hɔːlmɑːrk]",
-    "meaning_ko": "2.(사람·사물의) 성질[품질] 우량 증명, 보증\nv. .…에 각인[인증]을 찍다, …의 품질을 보증하다",
+    "meaning_ko": "n. 1. (금은의) 순분 인증 각인(純分認證刻印)(platemark)\n2.(사람·사물의) 성질[품질] 우량 증명, 보증\nv. .…에 각인[인증]을 찍다, …의 품질을 보증하다",
     "expressions": [
-      {
-        "en": "n. 1.",
-        "ko": "(금은의) 순분 인증 각인(純分認證刻印)(platemark)"
-      },
       {
         "en": "A diploma is the hallmark of capacity.",
         "ko": "졸업 증명서는 능력을 증명하는 보증서이다."
@@ -5832,7 +5740,7 @@
     "meaning_ko": "포장중량 包裝重量 gross weight, 포장(재) [경제,산업]packing",
     "expressions": [
       {
-        "en": "n. an allowance made for the weight of the packaging in order to determine the net weight of goods.",
+        "en": "an allowance made for the weight of the packaging in order to determine the net weight of goods.",
         "ko": ""
       },
       {
@@ -5844,7 +5752,7 @@
         "ko": "영점과 영점"
       },
       {
-        "en": "n. historical the arithmetical rule used for calculating the net weight of goods by subtracting the tare and the tret from the gross weight.",
+        "en": "historical the arithmetical rule used for calculating the net weight of goods by subtracting the tare and the tret from the gross weight.",
         "ko": "총중량에서 공차와 트레드를 빼서 상품의 순중량을 계산하는 산술 규칙의 역사적 규칙."
       }
     ]
@@ -5854,12 +5762,8 @@
     "source_file": "VOCA Exercise 2026_Q3 (7).docx",
     "word": "iron out",
     "phonetic": "",
-    "meaning_ko": "v. 다림질하다; (길을) 펴다; 원활하게 하다; (오해, 장애물등을) 없애다, 해결[해소]하다.(straighten out, resolve; reconcile.)\n(문제를) 없애다[바로잡다]",
+    "meaning_ko": "v. 다림질하다; (길을) 펴다; 원활하게 하다; (오해, 장애물등을) 없애다, 해결[해소]하다.(straighten out, resolve; reconcile.)\niron something out  (주름을) 다리미질로 펴다[없애다]\n(문제를) 없애다[바로잡다]",
     "expressions": [
-      {
-        "en": "iron something out",
-        "ko": "(주름을) 다리미질로 펴다[없애다]"
-      },
       {
         "en": "iron out the wrinkles",
         "ko": "남은 문제들을 해결하다"
@@ -5904,11 +5808,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (7).docx",
     "word": "bring to the table",
     "phonetic": "",
-    "meaning_ko": "(상대방/단체)의 이익을/에 제공하다/기여하다. 제시하다, 화두를 꺼내다. bring ~ to the table (party) ~로 기여하다,이익을 가져다주다. If you bring something to the table, you make a contribution or an offer in a discussion or negotiation.\nbring something to the fore ~을 표면화하다[전면에내세우다]\n그리고 정확히 당신은 우리에게 무슨 도움이 될 수 있습니까?",
+    "meaning_ko": "(상대방/단체)의 이익을/에 제공하다/기여하다. 제시하다, 화두를 꺼내다. bring ~ to the table (party) ~로 기여하다,이익을 가져다주다. If you bring something to the table, you make a contribution or an offer in a discussion or negotiation.\nbring something to the fore ~을 표면화하다[전면에내세우다]\nAnd what, exactly, do you bring to the table? (회사에서)\n그리고 정확히 당신은 우리에게 무슨 도움이 될 수 있습니까?",
     "expressions": [
       {
-        "en": "And what, exactly, do you bring to the table?",
-        "ko": "(회사에서)"
+        "en": "Each team member brings unique skills to the table.",
+        "ko": "각 팀원은 저마다의 고유한 역량을 테이블에 가져온다(기여한다)."
       }
     ]
   },
@@ -6339,8 +6243,12 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "errand",
     "phonetic": "[ˈerənd]",
-    "meaning_ko": "심부름, (다른 사람을 대신해서 해 주는) 일 (→fool’s errand)\nRun (an) errand. 심부름을 하다. He often runs errands for his grandmother. 그는 할머니 심부름을 자주 한다.",
+    "meaning_ko": "심부름, (다른 사람을 대신해서 해 주는) 일 (→fool’s errand)",
     "expressions": [
+      {
+        "en": "Run (an) errand.",
+        "ko": "심부름을 하다. He often runs errands for his grandmother. 그는 할머니 심부름을 자주 한다."
+      },
       {
         "en": "Her boss sent her on an errand into town.",
         "ko": "그녀의 상사가 그녀를 시내로 일을 보러 보냈다."
@@ -6407,7 +6315,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "stray",
     "phonetic": "",
-    "meaning_ko": "v. (자기도 모르게) 제 위치[길]를 벗어나다\n(생각·논의 등이) 옆길로 새다[(딴 생각·이야기로) 벗어나다]\na. 길을 잃은, 주인이 없는\nn. 길을 잃은 [주인이 없는] 동물 (→waif)",
+    "meaning_ko": "v. (자기도 모르게) 제 위치[길]를 벗어나다\n(생각·논의 등이) 옆길로 새다[(딴 생각·이야기로) 벗어나다]\na. 길을 잃은, 주인이 없는 stray dogs 길[주인] 잃은 개들\nn. 길을 잃은 [주인이 없는] 동물 (→waif)",
     "expressions": [
       {
         "en": "He strayed into the path of an oncoming car.",
@@ -6422,8 +6330,8 @@
         "ko": "내 마음은 계속 옆길로 새어 우리가 마지막으로 함께 나눴던 이야기가 자꾸 생각났다."
       },
       {
-        "en": "stray dogs",
-        "ko": "길[주인] 잃은 개들"
+        "en": "a stray bullet",
+        "ko": "유탄(流彈) a stray sheep 길 잃은 양"
       }
     ]
   },
@@ -6457,15 +6365,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "sting",
     "phonetic": "",
-    "meaning_ko": "v. 쏘다, 찌르다, 따끔거리다[따갑다, 쓰리다]; 따끔거리게 하다\nn. (곤충 따위의) 침[가시]",
+    "meaning_ko": "v. 쏘다, 찌르다, 따끔거리다[따갑다, 쓰리다]; 따끔거리게 하다\nn. (곤충 따위의) 침[가시] the sting of a bee 벌의 침",
     "expressions": [
       {
         "en": "I was stung on the arm by a wasp.",
         "ko": "나는 장수말벌에게 팔을 쏘였다. I put some antiseptic on the cut and it stung for a moment. 베인 상처에 소독약을 좀 발랐더니 잠시 따끔했다."
-      },
-      {
-        "en": "the sting of a bee",
-        "ko": "벌의 침"
       },
       {
         "en": "the sting of salt in a wound",
@@ -6512,7 +6416,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "blunder",
     "phonetic": "",
-    "meaning_ko": "n. (어리석은) 실수 (단순 실수 mistake 와 차이)\nv. (어리석게) 실수하다",
+    "meaning_ko": "n. (어리석은) 실수 (단순 실수 mistake 와 차이)\nv. (어리석게) 실수하다\nblunder on (조심성 없이 또는 바보같이) 계속 더듬더듬하다",
     "expressions": [
       {
         "en": "to make a terrible blunder",
@@ -6523,12 +6427,12 @@
         "ko": "정부가 그 문제 처리에서 어리석게 실수를 했었다"
       },
       {
-        "en": "blunder on",
-        "ko": "(조심성 없이 또는 바보같이) 계속 더듬더듬하다"
+        "en": "Grief is the agony of an instant, the indulgence of grief the blunder of a life. (Benjamin Disraeli)",
+        "ko": "슬픔은 찰나의 고뇌이며, 슬픔에 빠지면 인생을 망친다. (벤자민 디즈라엘리, 명언)"
       },
       {
-        "en": "Grief is the agony of an instant, the indulgence of grief the blunder of a life.",
-        "ko": "(Benjamin Disraeli) 슬픔은 찰나의 고뇌이며, 슬픔에 빠지면 인생을 망친다. (벤자민 디즈라엘리, 명언)"
+        "en": "Her response to his behavior was an apparent blunder.",
+        "ko": "그의 행동에 대해 그녀가 보인 반응은 명백한 실수였다."
       }
     ]
   },
@@ -6537,7 +6441,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "Retract",
     "phonetic": "",
-    "meaning_ko": "v. (전에 한 말을) 철회[취소]하다\nv. (합의·약속 등을) 철회[취소]하다\nv. (몸통·껍질 등의 속으로) 들어가다[움츠리다], (일부분을) 집어넣다[오므리다]\n[고민][번복?] - 그래 - 마지막 한 번만?",
+    "meaning_ko": "v. (전에 한 말을) 철회[취소]하다\nv. (합의·약속 등을) 철회[취소]하다\nv. (몸통·껍질 등의 속으로) 들어가다[움츠리다], (일부분을) 집어넣다[오므리다] The animal retracted into its shell. 그 동물이 (몸을 오므려) 껍질 속으로 들어가 버렸다.\n[고민][번복?] - 그래 - 마지막 한 번만?",
     "expressions": [
       {
         "en": "He made a false confession which he later retracted.",
@@ -6552,8 +6456,8 @@
         "ko": "그들은 내가 한 말을 취소하도록 나를 설득하려 했다."
       },
       {
-        "en": "The animal retracted into its shell.",
-        "ko": "그 동물이 (몸을 오므려) 껍질 속으로 들어가 버렸다."
+        "en": "Flip it and retract",
+        "ko": "뒤집어서 당겨. Retract it like this. 당겨 이렇게. [Thinking] [Retracting?] - Yeah. - Last chance?"
       }
     ]
   },
@@ -6864,15 +6768,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (9).docx",
     "word": "meterological",
     "phonetic": "",
-    "meaning_ko": "a. 형용사 기상의, 기상학상의.",
+    "meaning_ko": "a. 형용사 기상의, 기상학상의.\nmeteorology n. 기상학",
     "expressions": [
       {
         "en": "meterological precipitation",
         "ko": "농업 기상학적 강수량"
-      },
-      {
-        "en": "meteorology n.",
-        "ko": "기상학"
       },
       {
         "en": "The meteorological agency issued an orange alert for heavy rain.",

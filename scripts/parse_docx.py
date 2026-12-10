@@ -11,24 +11,49 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_RAW = DATA_DIR / "vocab_raw.json"
 
+POS_TAG_RE = re.compile(
+    r"^(?:"
+    r"(?:[nvap]|adj|adv|vi|vt|prep|conj|pron|pl|sg|cf|opp|fig|usu|esp)\.?"
+    r"(?:\s*[nvap]\.?)?"
+    r"(?:\s*\d+\.?)?"
+    r"|\d+\.?"
+    r"|[nva]\.?\)?"
+    r"|[a-z]+\s+[nvap]\.?"
+    r")$",
+    re.IGNORECASE,
+)
+
+
+def is_pos_or_grammar_tag(s: str) -> bool:
+    """Return True if string is a part-of-speech tag, numbering, or grammar note, not an English expression."""
+    t = s.strip()
+    if not t:
+        return True
+    if POS_TAG_RE.match(t):
+        return True
+    # Pure parenthetical grammar/note like "(a. harrowing) (n. ...)" or "(비교급: ...)"
+    if re.match(r"^\([^)]*\)(?:\s*\([^)]*\))*$", t):
+        return True
+    # Single word shorter than 3 letters or lacking >=2 consecutive ASCII letters
+    if not re.search(r"[A-Za-z]{2,}", t):
+        return True
+    return False
+
 
 def clean_headword(raw: str) -> tuple[str, str]:
     """Extract clean English word/phrase and optional phonetic transcription."""
     text = raw.replace("\xa0", " ").strip()
     phonetic = ""
 
-    # Extract [phonetic] if present
     m_phon = re.search(r"\[([^\]]+)\]", text)
     if m_phon:
         phonetic = f"[{m_phon.group(1).strip()}]"
         text = text[: m_phon.start()] + text[m_phon.end() :]
 
-    # Remove parenthetical Korean notes like (비교급: crisper)
     text = re.sub(r"\([^)]*[가-힣][^)]*\)", "", text)
 
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     word = lines[0] if lines else text.strip()
-    # If Korean text is mixed into the headword (e.g. "PCR 폴리머레이스 ..."), keep the leading English part
     m_ko = re.search(r"\s+[가-힣]", word)
     if m_ko:
         word = word[: m_ko.start()].strip()
@@ -52,49 +77,53 @@ def extract_expressions_from_cell(cell_text: str) -> tuple[str, list[dict[str, s
     expressions: list[dict[str, str]] = []
     seen_en: set[str] = set()
 
-    # Pattern to split an English phrase/sentence followed by Korean translation on the same line
-    # e.g. "vigilant soldier 불침번 병(감시하는, 자지 않고 지키는)"
-    # or "The storm showed no signs of abating. 폭풍이 수그러들 기미가 보이지 않았다."
+    # Split ONLY when an English phrase/sentence is followed by a Korean character (never split on '(')
     inline_split_re = re.compile(
-        r"^([A-Za-z][A-Za-z0-9\s,'’\"\-./~?!:;()\[\]]+?)\s+([가-힣(].*)$"
+        r"^([A-Za-z][A-Za-z0-9\s,'’\"\-./~?!:;()\[\]]+?)\s+([가-힣].*)$"
     )
 
     i = 0
     while i < len(lines):
         line = lines[i]
 
-        # Skip pure synonym/grammar notes like "(=alter, watchful) 바짝 경계하는..."
-        if line.startswith("(=") or line.startswith("*"):
+        # Skip synonym/grammar notes or POS-prefixed meaning lines like "v. 1. ..." or "n. 3. ..."
+        if (
+            line.startswith("(=")
+            or line.startswith("*")
+            or re.match(r"^(?:[nvap]|adj|adv|vi|vt)\.?\s*(?:\d+\.?)?\s*[가-힣(]", line, re.I)
+            or re.match(r"^[nva]\)\s*[가-힣(<]", line, re.I)
+        ):
             meaning_lines.append(line)
             i += 1
             continue
 
         # Case 1: Pure English line followed by a Korean translation line
-        if is_mostly_english(line) and not re.match(r"^[nv]\.\s*$", line.lower()):
+        if is_mostly_english(line) and not is_pos_or_grammar_tag(line):
             en_part = re.sub(r"\s+", " ", line).strip()
             ko_part = ""
-            if i + 1 < len(lines) and re.search(r"[가-힣]", lines[i + 1]) and not inline_split_re.match(lines[i + 1]):
+            if (
+                i + 1 < len(lines)
+                and re.search(r"[가-힣]", lines[i + 1])
+                and not inline_split_re.match(lines[i + 1])
+            ):
                 ko_part = lines[i + 1].strip()
                 i += 2
             else:
                 i += 1
 
-            # Filter out tiny artifacts like "n." or "(from, off, out)"
-            if len(en_part) >= 3 and re.search(r"[A-Za-z]{2,}", en_part):
+            if len(en_part) >= 3 and not is_pos_or_grammar_tag(en_part):
                 key = en_part.lower()
                 if key not in seen_en:
                     seen_en.add(key)
                     expressions.append({"en": en_part, "ko": ko_part})
             continue
 
-        # Case 2: Mixed line starting with Korean (e.g., "명사) ... social unrest 사회적불안")
-        # Check if there is an English+Korean tail after Korean
+        # Case 2: English phrase/sentence followed by Korean on the same line
         m_inline = inline_split_re.match(line)
         if m_inline:
             en_part = m_inline.group(1).strip()
             ko_part = m_inline.group(2).strip()
-            # Ensure en_part isn't just a part-of-speech tag like "n." or "v." or "a)"
-            if len(en_part) >= 4 and not re.match(r"^[nva]\.?\)?$", en_part.lower()):
+            if len(en_part) >= 4 and not is_pos_or_grammar_tag(en_part):
                 key = en_part.lower()
                 if key not in seen_en:
                     seen_en.add(key)
@@ -102,29 +131,30 @@ def extract_expressions_from_cell(cell_text: str) -> tuple[str, list[dict[str, s
                 i += 1
                 continue
 
-        # Otherwise treat as Korean meaning line, but check if English phrase+Korean or English sentence is embedded mid-line
-        # e.g., "대기만성형 Great talents mature late." or "노안 presbyopia correction 노안교정"
+        # Case 3: Korean meaning line with an embedded English phrase/sentence at the end
         m_mid = re.search(
-            r"(?:^|[가-힣\])]\s+)([A-Za-z][A-Za-z0-9\s,'’\"\-?!]{4,}[.?!]?)(?:\s+([가-힣].*))?$",
+            r"(?:^|[가-힣\])]\s+)([A-Za-z][A-Za-z0-9\s,'’\"\-?!()]{4,}[.?!]?)(?:\s+([가-힣].*))?$",
             line,
         )
         if m_mid and len(m_mid.group(1).strip().split()) >= 2:
             en_part = m_mid.group(1).strip()
             ko_part = (m_mid.group(2) or "").strip()
-            prefix = line[: m_mid.start(1)].strip()
-            if prefix:
-                meaning_lines.append(prefix)
-            key = en_part.lower()
-            if key not in seen_en and not re.match(r"^[nva]\.?\)?$", key):
-                seen_en.add(key)
-                expressions.append({"en": en_part, "ko": ko_part})
-        else:
-            meaning_lines.append(line)
+            if not is_pos_or_grammar_tag(en_part):
+                prefix = line[: m_mid.start(1)].strip()
+                if prefix:
+                    meaning_lines.append(prefix)
+                key = en_part.lower()
+                if key not in seen_en:
+                    seen_en.add(key)
+                    expressions.append({"en": en_part, "ko": ko_part})
+                i += 1
+                continue
+
+        meaning_lines.append(line)
         i += 1
 
     meaning_ko = "\n".join(meaning_lines).strip()
     if not meaning_ko and expressions:
-        # Fallback: use first expression's Korean if meaning ended up empty
         meaning_ko = expressions[0]["ko"] or "(뜻 참고)"
 
     return meaning_ko, expressions
