@@ -29,8 +29,15 @@ ALLOWED_VOICES = {
     "en-US-AriaNeural": "미국식 여성 (Aria)",
     "en-US-AndrewNeural": "미국식 남성 (Andrew)",
     "en-GB-SoniaNeural": "영국식 여성 (Sonia)",
+    "en-IN-NeerjaNeural": "인도식 여성 (Neerja)",
+    "en-IN-PrabhatNeural": "인도식 남성 (Prabhat)",
 }
 DEFAULT_VOICE = "en-US-JennyNeural"
+INDIAN_VOICES = {
+    "en-IN-NeerjaNeural": "인도식 여성 (Neerja)",
+    "en-IN-PrabhatNeural": "인도식 남성 (Prabhat)",
+}
+DEFAULT_INDIAN_VOICE = "en-IN-NeerjaNeural"
 
 app = FastAPI(title="Words Day by Day")
 
@@ -212,6 +219,8 @@ def get_curriculum() -> dict[str, Any]:
         "total_days": len(curriculum),
         "voices": ALLOWED_VOICES,
         "default_voice": DEFAULT_VOICE,
+        "indian_voices": INDIAN_VOICES,
+        "default_indian_voice": DEFAULT_INDIAN_VOICE,
         "days": curriculum,
         "progress": progress,
     }
@@ -298,7 +307,16 @@ async def get_tts(
         except Exception as exc:
             if mp3_path.exists():
                 mp3_path.unlink(missing_ok=True)
-            raise HTTPException(status_code=502, detail=f"TTS generation failed: {exc}")
+            if voice.startswith("en-IN-") and voice != DEFAULT_INDIAN_VOICE:
+                try:
+                    communicate = edge_tts.Communicate(clean_text, DEFAULT_INDIAN_VOICE)
+                    await communicate.save(str(mp3_path))
+                except Exception as exc2:
+                    if mp3_path.exists():
+                        mp3_path.unlink(missing_ok=True)
+                    raise HTTPException(status_code=502, detail=f"TTS generation failed: {exc2}")
+            else:
+                raise HTTPException(status_code=502, detail=f"TTS generation failed: {exc}")
 
     return FileResponse(
         path=mp3_path,

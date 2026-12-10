@@ -7,6 +7,7 @@
     progress: { completed_days: [], starred_ids: [], mistakes: {} },
     settings: {
       voice: localStorage.getItem("voca_voice") || "en-US-JennyNeural",
+      indianVoice: localStorage.getItem("voca_indian_voice") || "en-IN-NeerjaNeural",
       speed: parseFloat(localStorage.getItem("voca_speed") || "1.0"),
       pauseSeconds: parseInt(localStorage.getItem("voca_pause") || "3", 10),
     },
@@ -107,14 +108,15 @@
     });
   }
 
-  function playTts(text, speed = state.settings.speed, tokenObj = state, tokenKey = "runToken", expectedToken = state.runToken) {
+  function playTts(text, speed = state.settings.speed, tokenObj = state, tokenKey = "runToken", expectedToken = state.runToken, voiceOverride = null) {
     return new Promise((resolve) => {
       if (tokenObj[tokenKey] !== expectedToken) {
         resolve(false);
         return;
       }
       stopCurrentAudio();
-      const url = `/api/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(state.settings.voice)}`;
+      const targetVoice = voiceOverride || state.settings.voice;
+      const url = `/api/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(targetVoice)}`;
       const audio = new Audio(url);
       audio.playbackRate = speed;
       state.currentAudio = audio;
@@ -220,7 +222,7 @@
     state.curriculum = data;
     state.progress = mergeProgress(data.progress, loadLocalProgress());
     saveLocalProgress(state.progress);
-    populateVoiceSelect(data.voices);
+    populateVoiceSelect(data.voices, data.indian_voices);
     if (state.isMobile) {
       $("recorder-box").hidden = true;
     }
@@ -237,15 +239,25 @@
     }
   }
 
-  function populateVoiceSelect(voices) {
+  function populateVoiceSelect(voices, indianVoices) {
     const sel = $("setting-voice");
     sel.innerHTML = "";
     Object.entries(voices).forEach(([id, label]) => {
+      if (id.startsWith("en-IN-")) return;
       const opt = document.createElement("option");
       opt.value = id;
       opt.textContent = label;
       if (id === state.settings.voice) opt.selected = true;
       sel.appendChild(opt);
+    });
+    const indSel = $("setting-indian-voice");
+    indSel.innerHTML = "";
+    Object.entries(indianVoices || { "en-IN-NeerjaNeural": "인도식 여성 (Neerja)" }).forEach(([id, label]) => {
+      const opt = document.createElement("option");
+      opt.value = id;
+      opt.textContent = label;
+      if (id === state.settings.indianVoice) opt.selected = true;
+      indSel.appendChild(opt);
     });
     $("setting-speed").value = String(state.settings.speed);
     $("setting-pause").value = String(state.settings.pauseSeconds);
@@ -316,11 +328,22 @@
   // ---------------- Daily 10-Word Study View ----------------
   function buildWordSteps(word) {
     const steps = [];
-    for (let r = 1; r <= 5; r++) {
+    for (let r = 1; r <= 3; r++) {
       steps.push({
         kind: "word_listen",
-        label: `단어 원어민 듣기 (${r} / 5)`,
-        detail: "원어민 발음을 집중해서 들어보세요.",
+        voiceType: "primary",
+        label: `단어 기본 원어민 듣기 (${r} / 3 · 총 ${r}/5)`,
+        detail: "기본 원어민 발음을 집중해서 들어보세요.",
+        text: word.word,
+        exprIndex: -1,
+      });
+    }
+    for (let r = 1; r <= 2; r++) {
+      steps.push({
+        kind: "word_listen",
+        voiceType: "indian",
+        label: `단어 인도식 발음 듣기 (${r} / 2 · 총 ${r + 3}/5)`,
+        detail: "인도인 스타일 영어 발음을 듣고 귀를 익혀보세요.",
         text: word.word,
         exprIndex: -1,
       });
@@ -334,15 +357,24 @@
     });
 
     (word.expressions || []).forEach((expr, idx) => {
-      for (let r = 1; r <= 3; r++) {
+      for (let r = 1; r <= 2; r++) {
         steps.push({
           kind: "expr_listen",
-          label: `표현문 ${idx + 1} 듣기 (${r} / 3)`,
-          detail: "표현문의 억양과 리듬을 들어보세요.",
+          voiceType: "primary",
+          label: `표현문 ${idx + 1} 기본 듣기 (${r} / 2 · 총 ${r}/3)`,
+          detail: "기본 원어민 표현문의 억양과 리듬을 들어보세요.",
           text: expr.en,
           exprIndex: idx,
         });
       }
+      steps.push({
+        kind: "expr_listen",
+        voiceType: "indian",
+        label: `표현문 ${idx + 1} 인도식 듣기 (1 / 1 · 총 3/3)`,
+        detail: "인도인 스타일 발음으로 표현문을 들어보세요.",
+        text: expr.en,
+        exprIndex: idx,
+      });
       for (let r = 1; r <= 3; r++) {
         steps.push({
           kind: "expr_shadow",
@@ -469,7 +501,8 @@
       const step = state.steps[state.stepIndex];
 
       if (step.kind === "word_listen" || step.kind === "expr_listen") {
-        const ok = await playTts(step.text, state.settings.speed, state, "runToken", token);
+        const voiceOverride = step.voiceType === "indian" ? state.settings.indianVoice : null;
+        const ok = await playTts(step.text, state.settings.speed, state, "runToken", token, voiceOverride);
         if (!ok) break;
         const gapMs = step.kind === "expr_listen" ? 220 : 450;
         const paused = await sleep(gapMs, state, "runToken", token);
@@ -952,9 +985,11 @@
   dialog.addEventListener("close", () => {
     if (dialog.returnValue === "save") {
       state.settings.voice = $("setting-voice").value;
+      state.settings.indianVoice = $("setting-indian-voice").value;
       state.settings.speed = parseFloat($("setting-speed").value);
       state.settings.pauseSeconds = parseInt($("setting-pause").value, 10);
       localStorage.setItem("voca_voice", state.settings.voice);
+      localStorage.setItem("voca_indian_voice", state.settings.indianVoice);
       localStorage.setItem("voca_speed", String(state.settings.speed));
       localStorage.setItem("voca_pause", String(state.settings.pauseSeconds));
     }
