@@ -7,7 +7,7 @@
     progress: { completed_days: [], starred_ids: [], mistakes: {} },
     settings: {
       voice: localStorage.getItem("voca_voice") || "en-US-JennyNeural",
-      indianVoice: localStorage.getItem("voca_indian_voice") || "en-IN-NeerjaNeural",
+      indianVoice: localStorage.getItem("voca_indian_voice") || "en-IN-PrabhatNeural",
       speed: parseFloat(localStorage.getItem("voca_speed") || "1.0"),
       pauseSeconds: parseInt(localStorage.getItem("voca_pause") || "3", 10),
     },
@@ -252,7 +252,7 @@
     });
     const indSel = $("setting-indian-voice");
     indSel.innerHTML = "";
-    Object.entries(indianVoices || { "en-IN-NeerjaNeural": "인도식 여성 (Neerja)" }).forEach(([id, label]) => {
+    Object.entries(indianVoices || { "en-IN-PrabhatNeural": "인도식 남성 (Prabhat)" }).forEach(([id, label]) => {
       const opt = document.createElement("option");
       opt.value = id;
       opt.textContent = label;
