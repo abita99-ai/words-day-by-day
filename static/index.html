@@ -17,6 +17,18 @@
         </div>
       </div>
 
+      <div class="header-search-wrap" id="header-search-wrap">
+        <input
+          type="search"
+          id="vocab-search-input"
+          class="header-search-input"
+          placeholder="🔍 단어 · 뜻 · 표현 검색 (예: nip, 발열, back burner)"
+          autocomplete="off"
+          aria-label="전체 단어 및 표현 검색"
+        >
+        <div id="search-results" class="search-results" hidden role="listbox" aria-label="검색 결과"></div>
+      </div>
+
       <div class="header-actions">
         <div class="overall-progress" aria-label="전체 학습 진도">
           <span id="overall-progress-text">0 / 0일 완료</span>
@@ -47,7 +59,7 @@
     <!-- 2. Daily 10-Word Study View -->
     <section id="view-study" class="view" hidden aria-label="일일 단어 학습">
       <div class="study-topbar">
-        <button type="button" class="btn btn-ghost" id="btn-study-back">← 목록</button>
+        <button type="button" class="btn btn-ghost" id="btn-study-back">← 이전 화면</button>
         <div class="study-title-group">
           <h2 id="study-day-title">Day 1</h2>
           <span id="study-word-counter" class="badge">1 / 10</span>
@@ -115,7 +127,7 @@
     <!-- 3. Review Day View (Day 11, 22, 33...) -->
     <section id="view-review" class="view" hidden aria-label="누적 복습">
       <div class="study-topbar">
-        <button type="button" class="btn btn-ghost" id="btn-review-back">← 목록</button>
+        <button type="button" class="btn btn-ghost" id="btn-review-back">← 이전 화면</button>
         <div class="study-title-group">
           <h2 id="review-day-title">Day 11 · 누적 복습</h2>
           <span id="review-pool-badge" class="badge badge-gold">100단어</span>

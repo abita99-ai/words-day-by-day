@@ -44,13 +44,38 @@
     study: $("view-study"),
     review: $("view-review"),
   };
+  let activeView = "home";
+  const viewHistory = [];
 
-  function showView(name) {
+  function showView(name, pushHistory = true) {
     stopAllPlayback();
+    if (pushHistory && activeView !== name) {
+      viewHistory.push(activeView);
+      try {
+        window.history.pushState({ view: name }, "");
+      } catch {}
+    }
+    activeView = name;
     Object.entries(views).forEach(([k, el]) => {
       el.hidden = k !== name;
     });
+    const searchWrap = $("header-search-wrap");
+    if (searchWrap) {
+      searchWrap.hidden = name !== "home";
+    }
   }
+
+  function goToPreviousView() {
+    const prev = viewHistory.pop() || "home";
+    showView(prev, false);
+  }
+
+  window.addEventListener("popstate", () => {
+    if (activeView !== "home") {
+      const prev = viewHistory.pop() || "home";
+      showView(prev, false);
+    }
+  });
 
   function stopCurrentAudio() {
     if (state.currentAudio) {
@@ -884,10 +909,91 @@
       .replace(/"/g, "&quot;");
   }
 
+  // ---------------- Header Search ----------------
+  function renderSearchResults(query) {
+    const box = $("search-results");
+    const q = query.trim().toLowerCase();
+    if (!q || !state.curriculum || !state.curriculum.search_index) {
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+
+    const index = state.curriculum.search_index;
+    const prefixMatches = [];
+    const otherMatches = [];
+
+    for (const item of index) {
+      const wLower = item.word.toLowerCase();
+      const mLower = (item.meaning || "").toLowerCase();
+      const exprs = item.expressions || [];
+      const matchedExpr = exprs.find((ex) => ex.toLowerCase().includes(q));
+
+      if (wLower.startsWith(q)) {
+        prefixMatches.push({ item, matchedExpr });
+      } else if (wLower.includes(q) || mLower.includes(q) || matchedExpr) {
+        otherMatches.push({ item, matchedExpr });
+      }
+      if (prefixMatches.length + otherMatches.length >= 30) break;
+    }
+
+    const results = [...prefixMatches, ...otherMatches].slice(0, 15);
+    box.innerHTML = "";
+
+    if (results.length === 0) {
+      box.innerHTML = `<div class="search-empty">일치하는 단어 또는 표현이 없습니다.</div>`;
+      box.hidden = false;
+      return;
+    }
+
+    results.forEach(({ item, matchedExpr }) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "search-result-item";
+      btn.setAttribute("role", "option");
+      const firstMeaning = (item.meaning || "").split("\n")[0];
+      const subText = matchedExpr ? `${firstMeaning} · ${matchedExpr}` : firstMeaning;
+      btn.innerHTML = `
+        <div class="search-result-top">
+          <span>${escapeHtml(item.word)}</span>
+          <span class="search-result-day">Day ${item.day} · ${item.word_index + 1}번</span>
+        </div>
+        <div class="search-result-sub">${escapeHtml(subText)}</div>
+      `;
+      btn.addEventListener("click", () => {
+        box.hidden = true;
+        openDay(item.day, item.word_index);
+      });
+      box.appendChild(btn);
+    });
+
+    box.hidden = false;
+  }
+
+  const searchInput = $("vocab-search-input");
+  const searchResultsBox = $("search-results");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => renderSearchResults(e.target.value));
+    searchInput.addEventListener("focus", (e) => {
+      if (e.target.value.trim()) renderSearchResults(e.target.value);
+    });
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        searchResultsBox.hidden = true;
+        searchInput.blur();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!$("header-search-wrap").contains(e.target)) {
+        searchResultsBox.hidden = true;
+      }
+    });
+  }
+
   // ---------------- Event Wiring ----------------
   $("brand-home").addEventListener("click", () => showView("home"));
-  $("btn-study-back").addEventListener("click", () => showView("home"));
-  $("btn-review-back").addEventListener("click", () => showView("home"));
+  $("btn-study-back").addEventListener("click", goToPreviousView);
+  $("btn-review-back").addEventListener("click", goToPreviousView);
 
   $("btn-continue-next").addEventListener("click", () => {
     openDay(getNextUncompletedDay());

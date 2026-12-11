@@ -213,8 +213,32 @@ def select_priority_quiz(
 @app.get("/api/curriculum")
 def get_curriculum() -> dict[str, Any]:
     vocab = load_vocab()
+    vocab_map = {w["id"]: w for w in vocab}
     curriculum = build_curriculum(vocab)
     progress = load_progress()
+
+    search_index = []
+    for d in curriculum:
+        if d["type"] != "study":
+            continue
+        for w_idx, wid in enumerate(d["word_ids"]):
+            w = vocab_map.get(wid)
+            if not w:
+                continue
+            search_index.append(
+                {
+                    "id": wid,
+                    "day": d["day"],
+                    "word_index": w_idx,
+                    "word": w["word"],
+                    "meaning": w["meaning_ko"],
+                    "expressions": [
+                        f"{e.get('en', '')} {e.get('ko', '')}".strip()
+                        for e in w.get("expressions", [])
+                    ],
+                }
+            )
+
     return {
         "total_words": len(vocab),
         "total_days": len(curriculum),
@@ -223,6 +247,7 @@ def get_curriculum() -> dict[str, Any]:
         "indian_voices": INDIAN_VOICES,
         "default_indian_voice": DEFAULT_INDIAN_VOICE,
         "days": curriculum,
+        "search_index": search_index,
         "progress": progress,
     }
 
