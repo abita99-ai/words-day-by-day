@@ -5949,7 +5949,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "run something by someone",
     "phonetic": "",
-    "meaning_ko": "~을 ~에게 설명하다. (상대방의 뜻이나 의도 등을) ~에게 보여주다, 상의하다, 의견을 묻다. Would you run your idea by me one more time? 당신의 의견을 저 한테 보여주시겠어요?​",
+    "meaning_ko": "~을 ~에게 설명하다. (상대방의 뜻이나 의도 등을) ~에게 보여주다, 상의하다, 의견을 묻다. Would you run your idea by me one more time? 당신의 의견을 저 한테 보여주시겠어요?​\nrun someone ragged ~을 피곤하게 만들다",
     "expressions": [
       {
         "en": "Could you run that by me again?",
@@ -6162,7 +6162,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "drop the ball",
     "phonetic": "",
-    "meaning_ko": "(책임지고 있는 일을) 실수로 망치다, 일을 그르치다, 책임을 소홀히 하다.",
+    "meaning_ko": "(책임지고 있는 일을) 실수로 망치다, 일을 그르치다, 책임을 소홀히 하다.\n~에게로 공이 넘어가다[~가 일을 처리해야 할 차례가 되다]",
     "expressions": [
       {
         "en": "Don't drop the ball this time.",
@@ -6171,6 +6171,10 @@
       {
         "en": "They drop the ball, we get the call.",
         "ko": "그들이 실수를 해서, 우리가 전화를 받는다."
+      },
+      {
+        "en": "the ball is in your/somebody's court",
+        "ko": "~에게로 공이 넘어가다[~가 일을 처리해야 할 차례가 되다]"
       }
     ]
   },
@@ -6365,7 +6369,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "sting",
     "phonetic": "",
-    "meaning_ko": "v. 쏘다, 찌르다, 따끔거리다[따갑다, 쓰리다]; 따끔거리게 하다\nn. (곤충 따위의) 침[가시] the sting of a bee 벌의 침",
+    "meaning_ko": "v. 쏘다, 찌르다, 따끔거리다[따갑다, 쓰리다]; 따끔거리게 하다\nn. (곤충 따위의) 침[가시] the sting of a bee 벌의 침\n디트로이트 헤로인 판매책들을 체포하기 위한 함정수사작전",
     "expressions": [
       {
         "en": "I was stung on the arm by a wasp.",
@@ -6378,6 +6382,10 @@
       {
         "en": "The scorpion has a sting in its tail.",
         "ko": "전갈은 꼬리에 (독)침이 있다."
+      },
+      {
+        "en": "sting operation to catch heroin dealers in Detroit",
+        "ko": "디트로이트 헤로인 판매책들을 체포하기 위한 함정수사작전"
       }
     ]
   },
@@ -6500,7 +6508,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "inaugural",
     "phonetic": "",
-    "meaning_ko": "a. 취임(식)의, 개회의, 첫\nn. the presidential inaugural in January 1월에 있을 대통령 취임식",
+    "meaning_ko": "a. 취임(식)의, 개회의, 첫\nn. the presidential inaugural in Jan. 1월의 대통령 취임식",
     "expressions": [
       {
         "en": "the President’s inaugural address",
@@ -6534,7 +6542,7 @@
     "expressions": [
       {
         "en": "Roderick MacArthur, The Bradford Exchange paved the way for the present day collectibles market.",
-        "ko": "로더릭 맥아더, 브래드포드 익스체인지는 오늘날 수집품 시장의 길을 열었습니다."
+        "ko": "로더릭 맥아더, 브래드포드 익스체인지는 오늘날 수집품 시장의 길을 열었다."
       }
     ]
   },
@@ -6556,7 +6564,7 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "postliterate",
     "phonetic": "",
-    "meaning_ko": "a. 전통적인 문학을 거부[무시]하는; 문자[언어]에 의존하지 않는.\n활자 문화 이후의; 전자 매체(도입 이후)의.",
+    "meaning_ko": "a. 전통적인 문학을 거부[무시]하는; 문자[언어]에 의존하지 않는. 활자 문화 이후의; 전자 매체(도입 이후)의.",
     "expressions": [
       {
         "en": "Some media critics argue we are entering a postliterate society.",
@@ -6595,11 +6603,11 @@
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
     "word": "doomerism",
     "phonetic": "",
-    "meaning_ko": "파국론((인공지능이나 기후 변화 같은 위협으로 인류가 입을 피해가 이미 돌이킬 수 없다고 보는 극단적 비관))",
+    "meaning_ko": "n. 파국론((인공지능이나 기후 변화 같은 위협으로 인류가 입을 피해가 이미 돌이킬 수 없다고 보는 극단적 비관))",
     "expressions": [
       {
-        "en": "Climate doomerism can discourage people from taking practical action.",
-        "ko": "기후 파국론은 사람들이 실질적인 행동을 취하는 것을 오히려 위축시킬 수 있다."
+        "en": "Doomerism is a feeling of worry and fear that things won't get better, especially when it comes to climate change.",
+        "ko": "운명론은 특히 기후 변화에 관해서는 상황이 나아지지 않을 것이라는 걱정과 두려움의 감정입니다."
       }
     ]
   },
@@ -6790,6 +6798,424 @@
       {
         "en": "an increase in annual precipitation",
         "ko": "연간 강수량의 증가"
+      }
+    ]
+  },
+  {
+    "id": 399,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "infidelity",
+    "phonetic": "",
+    "meaning_ko": "(배우자,애인에 대한) 부정(不貞), (=unfaithfulness),(↔fidelity)\ninfidelity to …에 대한 배신.",
+    "expressions": [
+      {
+        "en": "marital infidelity",
+        "ko": "배우자에 대한 부정"
+      },
+      {
+        "en": "She could not forgive his infidelities.",
+        "ko": "그녀는 그의 부정행위들을 용서할 수가 없었다."
+      },
+      {
+        "en": "conjugal infidelity",
+        "ko": "부부간의 배신 행위, 간통."
+      },
+      {
+        "en": "While Jolie refuses to confirm any truth to the rumors of Thornton’s infidelity, she doesn’t deny them, either.",
+        "ko": "졸리는 손튼이 바람을 피운다는 소문들을 인정하지도 않았지만 그렇다고 그것들을 부정하지도 않았다."
+      }
+    ]
+  },
+  {
+    "id": 400,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "get a bum rap",
+    "phonetic": "",
+    "meaning_ko": "부당 대우를 받다 , 누명을 쓰다",
+    "expressions": [
+      {
+        "en": "get a bum rap",
+        "ko": "부당한 처우나 대우, get a bad rap 누명을 쓰다 bum: 부랑자, 엉덩이"
+      },
+      {
+        "en": "Is this bum bothering you, miss?",
+        "ko": "이 부랑자 녀석이 당신을 괴롭히나요, 미스?"
+      },
+      {
+        "en": "(give somebody/get) a rap on/over/across the knuckles",
+        "ko": "호된 야단(을 하다/받다), (어린이가 벌로서) 손가락 마디를 얻어맞다. rap somebody's knuckle 꾸짖다"
+      },
+      {
+        "en": "We got a rap over the knuckles for being late.",
+        "ko": "우리는 지각했다고 된통 혼났다. You know, I really got here on a bum rap. 사실 나 진짜 억울하게 여기 왔어..."
+      }
+    ]
+  },
+  {
+    "id": 401,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "immiscible",
+    "phonetic": "",
+    "meaning_ko": "(of liquids)",
+    "expressions": [
+      {
+        "en": "not forming a homogeneous mixture when mixed",
+        "ko": "전문 용어 (액체가) 혼합되지 않는"
+      },
+      {
+        "en": "If no intermolecular bonding occurs, the two substances will be immiscible.",
+        "ko": "만약 두 분자사이에 결합이 일어나지 않으면 두 물질은 혼합되지 않을거야~ Kerosene is immiscible with water. 등유는 물과 섞이지 않아!"
+      }
+    ]
+  },
+  {
+    "id": 402,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "fluorescent",
+    "phonetic": "",
+    "meaning_ko": "형광성의\n화사한, 선명한; 야광의 (→phosphorescent)",
+    "expressions": [
+      {
+        "en": "a fluorescent lamp",
+        "ko": "형광 램프"
+      },
+      {
+        "en": "fluorescent armbands worn by cyclists",
+        "ko": "자전거 이용자들이 팔에 차는 야광 밴드"
+      },
+      {
+        "en": "fluorescent color",
+        "ko": "형광색 (빛을 받으면 밝게 빛나 보이는 선명한 색. 안전조끼·형광펜 등에 쓴다.)"
+      },
+      {
+        "en": "The strap has a fluorescent coating that glows in the dark.",
+        "ko": "그 띠에는 어둠 속에서도 빛이 나는 형광 코팅이 되어 있다."
+      }
+    ]
+  },
+  {
+    "id": 403,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "char",
+    "phonetic": "",
+    "meaning_ko": "v. 숯이 되다, 까맣게 타다; 숯을 만들다, 까맣게 태우다\n(현재분사: charring)\n(→charred)\nv. 구식 英 (가정의) 청소부로 일하다\nn. [영] 잡역부(charwoman); (가정의) 허드렛일, 잡일(chore); (여자의) 시간제 잡일 (=CHARWOMAN)\nv. <여성이> (날품팔이로) 가정의 잡일을 하다, <집안일·잡일 따위를> 하다; …을 수리하다, 고치다, 닦다",
+    "expressions": [
+      {
+        "en": "The car burst into flames, charring the bodies.",
+        "ko": "차는 폭발했고 시체들은 새까맣게 타고 있었다"
+      },
+      {
+        "en": "the potatoes are charring in the fire",
+        "ko": "감자가 불에 타고 있다."
+      },
+      {
+        "en": "I was thinking more in terms of wax, oil or clay or even charring the surface of the timber.",
+        "ko": "저는 왁스, 기름, 점토, 심지어 목재 표면을 그을리는 방법에 대해 더 많이 생각하고 있었습니다."
+      }
+    ]
+  },
+  {
+    "id": 404,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "ditch",
+    "phonetic": "",
+    "meaning_ko": "v. (더 이상 원치 않거나 불필요한 것을) 버리다, (교제하던 사람을) 차 버리다. ditch (someone or something) 버리다, 차 버리다, 누군가를 따돌리다, 또는 (~)을 빼먹다(slang) to get rid of or not continue with something or someone because you no longer like or need them: to abandon or get rid of someone or something.\nn. (들판·도로가의) 배수로",
+    "expressions": [
+      {
+        "en": "an irrigation canal[ditch]",
+        "ko": "관개 수로, 용수로"
+      }
+    ]
+  },
+  {
+    "id": 405,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "last-ditch",
+    "phonetic": "",
+    "meaning_ko": "a. (성공할가망이 많지 않은데) 최후의 시도로 하는, 필사적인",
+    "expressions": [
+      {
+        "en": "a last-ditch effort",
+        "ko": "필사적인 노력"
+      },
+      {
+        "en": "in a last-ditch attempt to ~ ~",
+        "ko": "을 하기위한 최후의 시도로"
+      }
+    ]
+  },
+  {
+    "id": 406,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "shuttered",
+    "phonetic": "",
+    "meaning_ko": "a. 덧문[셔터]이 내려진[달린]",
+    "expressions": [
+      {
+        "en": "Homes have been lost; jobs shed; businesses shuttered.",
+        "ko": "집을 잃고, 일자리가 사라지고, 여러 사업장이 문을 닫다."
+      },
+      {
+        "en": "Tours of a shuttered subway station are conducted several times a year by the New York Transit Museum.",
+        "ko": "뉴욕 교통 박물관에 의해 닫힌 지하철역 관광이 일 년에 몇 차례 진행된다."
+      }
+    ]
+  },
+  {
+    "id": 407,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "hash ( hashing )",
+    "phonetic": "",
+    "meaning_ko": "n.1. (음식) 해시, (특수문자 #) 해시\n2. 고기, 감자를 잘게 다져 만든 음식\n3. 무선 (두 개의 무선국에서 나오는 전파의 주파수가 비슷하여 생기는) 전파의 혼신[간섭]\n4. 컴퓨터 해싱 ((데이터를 찾아내는 한 방법))",
+    "expressions": [
+      {
+        "en": "We had corned beef hash for breakfast.",
+        "ko": "우리는 아침으로 콘드비프 해시를 먹었다."
+      },
+      {
+        "en": "Press the hash key to continue.",
+        "ko": "계속하려면 해시(#) 키를 누르세요."
+      }
+    ]
+  },
+  {
+    "id": 408,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "hashing out",
+    "phonetic": "",
+    "meaning_ko": "충분한 논의를 하다, 시간을 갖고 준비하다",
+    "expressions": [
+      {
+        "en": "Hashing out the details of a $2.4 trillion federal budget is no easy feat.",
+        "ko": "2조 4천억의 연방 예산을 논의해서 해결하는 것은 쉬운 공적이 아니다."
+      },
+      {
+        "en": "I learn a lot from hashing out our differences.",
+        "ko": "우리의 차이점을 논의해 해소함으로써 많은 것을 배운다."
+      }
+    ]
+  },
+  {
+    "id": 409,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "blow past",
+    "phonetic": "",
+    "meaning_ko": "v. to easily overcome or go around a safeguard or limit....을 빠르게 앞서다 (과거분사 형",
+    "expressions": [
+      {
+        "en": "blown past )",
+        "ko": ""
+      },
+      {
+        "en": "I do know that if he didn't stop the cyclist, the cyclist would have blown right past the cop without stopping.",
+        "ko": "그가 자전거 운전자를 멈추게 하지 않았다면, 그 자전거 운전자는 멈추지 않고 경찰을 그냥 지나쳤을 거라는 건 확실히 알고있어요."
+      }
+    ]
+  },
+  {
+    "id": 410,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "right down to",
+    "phonetic": "",
+    "meaning_ko": "이것 저것 생각해 보면, 모든 점을 고려해 볼 때 (when it comes down to it)",
+    "expressions": [
+      {
+        "en": "when it comes right down to it",
+        "ko": "이것 저것 생각해 보면, 모든 점을 고려해 볼 때 (when it comes down to it)"
+      },
+      {
+        "en": "It’s unbelievable how accurate it is and how real it is right down to how the person looks and his facial features.",
+        "ko": "인물의 외모와 이목구비의 세세한 부분에 이르기까지 믿기 어려울 정도로 정확하고 사실적입니다."
+      },
+      {
+        "en": "When it comes right down to it, meditation is nothing more than the practice of quieting your thoughts and focusing on something soothing.",
+        "ko": "노골적으로 말하자면, 명상은 여러분의 생각을 차분하게 하고 마음에 안정을 주는 무언가에 집중하는 것을 연습하는 것일 뿐입니다."
+      }
+    ]
+  },
+  {
+    "id": 411,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "liability",
+    "phonetic": "",
+    "meaning_ko": "n. (~에 대한) 법적책임, 골칫거리, (개인·회사의) 부채 (asset)",
+    "expressions": [
+      {
+        "en": "The company cannot accept liability for any damage caused by natural disasters.",
+        "ko": "본 회사에서는 천재지변으로 인한 손상에 대해서는 어떤 법적 책임도 질 수 없습니다."
+      },
+      {
+        "en": "Since his injury, Jones has become more of a liability than an asset to the team.",
+        "ko": "존스는 부상을 입은 이후로 팀의 자산이 아니라 골칫거리가 되었다."
+      },
+      {
+        "en": "The company is reported to have liabilities of nearly $90,000.",
+        "ko": "그 회사는 거의 9만 달러의 부채를 지고 있는 것으로 보고되고 있다."
+      }
+    ]
+  },
+  {
+    "id": 412,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "plaintiff",
+    "phonetic": "[ˈpleɪntɪf]",
+    "meaning_ko": "n. (=complainant) 법률 (민사 소송의) 원고, 고소인 (→defendant 피고인)",
+    "expressions": [
+      {
+        "en": "decide a case in favor of[against] the plaintiff",
+        "ko": "원고에게 유리[불리]하게 사건을 판결하다"
+      },
+      {
+        "en": "testify for the plaintiff",
+        "ko": "원고에게 유리한 증언을 하다."
+      },
+      {
+        "en": "class action law suit",
+        "ko": "집단소송을 하다."
+      }
+    ]
+  },
+  {
+    "id": 413,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "cement",
+    "phonetic": "",
+    "meaning_ko": "v. A와 B를 접합시키다, A와 B를 결속시키다, A와 B의 관계를 강화하다 (=strengthen)",
+    "expressions": [
+      {
+        "en": "friendship cemented by time",
+        "ko": "시간흐름에 따라 깊어진 우정."
+      },
+      {
+        "en": "The talks became the impetus that cemented relations between the two countries.",
+        "ko": "이번 회담은 양국 관계가 더욱 돈독해지는 계기가 되었다"
+      },
+      {
+        "en": "Later, he cemented his status as a heartthrob by starring as Demi Moore's deceased lover in the romance film 'Ghost' in 1990.",
+        "ko": "이후, 그는 1990년 로맨스 영화 '사랑과 영혼'에서 데미 무어의 고인이 된 애인으로 출연하면서 만인의 연인으로서의 입지를 굳건히 했다."
+      }
+    ]
+  },
+  {
+    "id": 414,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "reign supreme",
+    "phonetic": "",
+    "meaning_ko": "대권을 장악하다 , 대세이다",
+    "expressions": [
+      {
+        "en": "Confusion would reign supreme and precious parliamentary time would be wasted that could be better used for debate and scrutiny of English matters.",
+        "ko": "혼란이 대권을 장악하며, 소중한 의회가 열리는 기간동안이 허비될것인데, 이시간동안 영국인들의 당면 문제에 대한 언쟁과 조사에 대한 논의를 할것이기때문 입니다."
+      }
+    ]
+  },
+  {
+    "id": 415,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "septet",
+    "phonetic": "",
+    "meaning_ko": "n. 7중주[중창]단, 7중주[중창]곡",
+    "expressions": [
+      {
+        "en": "K-POP septet",
+        "ko": "케이팝 7인조 그룹"
+      }
+    ]
+  },
+  {
+    "id": 416,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "GOAT",
+    "phonetic": "",
+    "meaning_ko": "n. 대박, 역대급(약어 greatest of all time) 최고, 레전드abbreviation for Greatest Of All Time: used to refer to or describe the person who has performed better than anyone else ever, especially in a sport.",
+    "expressions": [
+      {
+        "en": "BTS is the GOAT.",
+        "ko": "역대급 BTS!"
+      }
+    ]
+  },
+  {
+    "id": 417,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "rein",
+    "phonetic": "[reɪn]",
+    "meaning_ko": "n. 고삐, (통솔·지휘의) 고삐, 통솔권, 통제력\n아동 보호용 가죽끈(어린 아이와 함께 길을 걷거나 할 때 아이가 멀리 가지 못하게 몸에 둘러 그 한쪽 끝을 어른이 잡음)\nrein somebody/something back  ~의 고삐를 죄다[~을 억제하다] (=check), (말의) 고삐를 당기다 [고삐를 당겨 세우다/속도를 늦추다].\n권력의 고삐를 넘겨주어야 할 때였다. There's no rein. It's out of control. You just have to run. 고삐가 풀려 있어요. 정신없어요. 그냥 달리는 거예요.\ngive/allow somebody/something free/full rein ~에게 완전한 자유를 주다, (어떤 감정에[을]) 완전히 몸을 맡기다[십분 발휘하다]\nto keep a tight rein on somebody/something ~에 대해 고삐를 바짝 죄다[~을 바짝 다잡다]",
+    "expressions": [
+      {
+        "en": "rein in",
+        "ko": "억제하다  속도를 늦추다, 멈추게 하다"
+      },
+      {
+        "en": "She pulled gently on the reins.",
+        "ko": "그녀가 고삐를 부드럽게 당겼다. It was time to hand over the reins of power."
+      },
+      {
+        "en": "rein in one’s temper",
+        "ko": "울화를 억제하다"
+      }
+    ]
+  },
+  {
+    "id": 418,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "stall",
+    "phonetic": "",
+    "meaning_ko": "n. (특히 시장의) 가판대, 좌판 (→bookstall), (=stand)\nv. 멎다, (갑자기) 시동이 꺼지다; 멎게 하다, 시동을 꺼트리다, 시간을 끌다, 교착 상태에 빠지다",
+    "expressions": [
+      {
+        "en": "a market stall",
+        "ko": "시장 가판대 (농장 건물 안의) 마구간[외양간]"
+      },
+      {
+        "en": "restroom stall",
+        "ko": "화장실 칸막이실"
+      },
+      {
+        "en": "stall shower",
+        "ko": "샤워할때 물이 튀지 않게 칸막이를 해 놓은 것"
+      },
+      {
+        "en": "stall for time",
+        "ko": "시간을 끌다, 지연시키다."
+      }
+    ]
+  },
+  {
+    "id": 419,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "Vigil",
+    "phonetic": "[ˈvɪdʒɪl]",
+    "meaning_ko": "n. (밤샘) 간호, (철야) 기도[농성 등]",
+    "expressions": [
+      {
+        "en": "His parents kept a round-the-clock vigil at his bedside.",
+        "ko": "그의 부모는 24시간 그의 병상을 지키며 간호했다."
+      },
+      {
+        "en": "candlelight[candlelit] vigil",
+        "ko": "촛불 시위 silent vigil 침묵시위"
+      },
+      {
+        "en": "keep a night watch[vigil]",
+        "ko": "불침번을 서다"
+      }
+    ]
+  },
+  {
+    "id": 420,
+    "source_file": "VOCA Exercise 2026_Q3 (9).docx",
+    "word": "throw the book at somebody",
+    "phonetic": "",
+    "meaning_ko": "(여기서 Book은 법관이 법전, 법전에 있는 모든 것을 던지다) ~를 엄벌에 처하다[호되게 벌하다]\nslap the book at [범죄자]에게 최고 형벌을 과하다",
+    "expressions": [
+      {
+        "en": "throw the book at a person",
+        "ko": "남에게 가장 중한 벌을 가하다"
+      },
+      {
+        "en": "We will throw the book at you if you are caught, we will throw the book at you.",
+        "ko": "당신이 잡힌다면, 우리는 당신을 엄벌에 처할 것이다. He is going to throw the book at her. 그는 그녀를 혼낼 거야."
       }
     ]
   }

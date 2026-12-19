@@ -42,7 +42,7 @@ def is_pos_or_grammar_tag(s: str) -> bool:
 
 def clean_headword(raw: str) -> tuple[str, str]:
     """Extract clean English word/phrase and optional phonetic transcription."""
-    text = raw.replace("\xa0", " ").strip()
+    text = raw.replace("\xa0", " ").replace("·", "").strip()
     phonetic = ""
 
     m_phon = re.search(r"\[([^\]]+)\]", text)
@@ -79,7 +79,7 @@ def extract_expressions_from_cell(cell_text: str) -> tuple[str, list[dict[str, s
 
     # Split ONLY when an English phrase/sentence is followed by a Korean character (never split on '(')
     inline_split_re = re.compile(
-        r"^([A-Za-z][A-Za-z0-9\s,'’\"\-./~?!:;()\[\]]+?)\s+([가-힣].*)$"
+        r"^([A-Za-z][A-Za-z0-9\s,'’\"\-./~?!:;()\[\]$%]+?)\s+([가-힣].*)$"
     )
 
     i = 0
@@ -174,11 +174,11 @@ def parse_all_docx() -> list[dict]:
         doc = docx.Document(file_path)
         for table in doc.tables:
             for row in table.rows:
-                if len(row.cells) < 2:
+                if len(row.cells) != 2:
                     continue
                 raw_word = row.cells[0].text.strip()
                 raw_body = row.cells[1].text.strip()
-                if not raw_word:
+                if not raw_word or raw_word.isdigit():
                     continue
 
                 word, phonetic = clean_headword(raw_word)
