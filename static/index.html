@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Words Day by Day — 매일 영어 단어 &amp; 표현 복습</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
@@ -42,17 +45,63 @@
   </header>
 
   <main class="container">
-    <!-- 1. Curriculum / Day Selector View -->
+    <!-- 1. Curriculum / Day Selector View (Quiet Luxury + Bento 3-Card) -->
     <section id="view-home" class="view active" aria-label="학습 일정">
-      <div class="home-hero">
-        <div>
-          <h2>오늘의 학습을 선택하세요</h2>
-          <p id="home-summary">불러오는 중...</p>
-        </div>
-        <button type="button" class="btn btn-primary" id="btn-continue-next">
-          ▶ 다음 학습 바로 시작
-        </button>
+      <div class="bento-grid">
+        <!-- Card 1: Personal Profile & Motto -->
+        <article class="bento-card bento-profile">
+          <div class="profile-top">
+            <img
+              src="/static/avatar.jpg"
+              alt="프로필 아바타"
+              width="68"
+              height="68"
+              class="profile-avatar"
+            >
+            <div class="profile-ring-wrap" aria-label="전체 달성률">
+              <svg class="progress-ring" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                <circle class="ring-bg" cx="32" cy="32" r="27"></circle>
+                <circle class="ring-fg" id="bento-ring-fg" cx="32" cy="32" r="27"></circle>
+              </svg>
+              <span class="ring-text" id="bento-progress-pct">0%</span>
+            </div>
+          </div>
+          <p class="bento-motto">“Daily Routine, Just give it away!”</p>
+          <div class="profile-meta">
+            <span id="bento-progress-detail">0 / 47일 완료</span>
+            <span id="home-summary">419단어</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Today's Session Hero -->
+        <article class="bento-card bento-today">
+          <span class="bento-eyebrow">TODAY'S SESSION</span>
+          <h2 id="bento-next-title" class="bento-today-title">Day 1</h2>
+          <p id="bento-next-sub" class="bento-today-sub">불러오는 중...</p>
+          <div class="bento-today-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-continue-next">
+              ▶ 오늘의 학습 시작
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: Quick Access & Curriculum Filter -->
+        <article class="bento-card bento-quick">
+          <div class="bento-quick-top">
+            <div>
+              <span class="bento-eyebrow">CURRICULUM &amp; FOCUS</span>
+              <p class="bento-quick-stat">중요 표시 단어 <strong id="bento-starred-count">0</strong>개 · 비교 표현 <strong id="bento-comp-day">Day 46</strong></p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-jump-comp">비교 표현 바로가기</button>
+          </div>
+          <div class="bento-tabs" role="tablist" aria-label="일정 필터">
+            <button type="button" class="bento-tab active" data-filter="active" role="tab" aria-selected="true">진행 중</button>
+            <button type="button" class="bento-tab" data-filter="review" role="tab" aria-selected="false">누적 복습일</button>
+            <button type="button" class="bento-tab" data-filter="all" role="tab" aria-selected="false">전체 일정</button>
+          </div>
+        </article>
       </div>
+
       <div id="day-grid" class="day-grid"></div>
     </section>
 

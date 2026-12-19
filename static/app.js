@@ -22,6 +22,7 @@
     resumeToken: 0,
     currentAudio: null,
     isMobile: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.matchMedia("(pointer: coarse)").matches,
+    homeFilter: "active",
     // Recorder state
     mediaRecorder: null,
     recordedChunks: [],
@@ -335,16 +336,50 @@
     const { days, total_words, total_days } = state.curriculum;
     const completed = new Set(state.progress.completed_days || []);
     const doneCount = completed.size;
+    const pct = total_days ? Math.round((doneCount / total_days) * 100) : 0;
 
     $("overall-progress-text").textContent = `${doneCount} / ${total_days}일 완료`;
     $("overall-progress-bar").max = Math.max(1, total_days);
     $("overall-progress-bar").value = doneCount;
 
-    $("home-summary").textContent = `총 ${total_words}개 단어 · ${total_days}일 커리큘럼 (매일 10단어 + 11일차 누적 복습)`;
+    $("home-summary").textContent = `총 ${total_words}단어 · ${total_days}일`;
+
+    // Bento Card 1: Profile & Ring
+    $("bento-progress-pct").textContent = `${pct}%`;
+    $("bento-progress-detail").textContent = `${doneCount} / ${total_days}일 완료`;
+    const ring = $("bento-ring-fg");
+    if (ring) {
+      const circumference = 169.65;
+      ring.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+    }
+
+    // Bento Card 2: Today's Session
+    const nextDayNum = getNextUncompletedDay();
+    const nextDay = days.find((d) => d.day === nextDayNum) || days[0];
+    if (nextDay) {
+      $("bento-next-title").textContent = nextDay.title;
+      $("bento-next-sub").textContent = `${nextDay.subtitle} · ${nextDay.count}개`;
+    }
+
+    // Bento Card 3: Quick Stats & Comparison Day
+    $("bento-starred-count").textContent = String((state.progress.starred_ids || []).length);
+    const compDay = days.find((d) => d.title && d.title.includes("비교 표현"));
+    if (compDay) {
+      $("bento-comp-day").textContent = `Day ${compDay.day}`;
+    }
+
+    // Filter Day Grid
+    let visibleDays = days;
+    if (state.homeFilter === "active") {
+      const upcoming = days.filter((d) => !completed.has(d.day));
+      visibleDays = upcoming.length ? upcoming.slice(0, 12) : days.slice(-8);
+    } else if (state.homeFilter === "review") {
+      visibleDays = days.filter((d) => d.type === "review");
+    }
 
     const grid = $("day-grid");
     grid.innerHTML = "";
-    days.forEach((d) => {
+    visibleDays.forEach((d) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "day-card";
@@ -1036,6 +1071,23 @@
 
   $("btn-continue-next").addEventListener("click", () => {
     openDay(getNextUncompletedDay());
+  });
+
+  $("btn-jump-comp").addEventListener("click", () => {
+    const compDay = (state.curriculum?.days || []).find((d) => d.title && d.title.includes("비교 표현"));
+    if (compDay) openDay(compDay.day);
+  });
+
+  document.querySelectorAll(".bento-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      state.homeFilter = tab.dataset.filter || "active";
+      document.querySelectorAll(".bento-tab").forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      renderHome();
+    });
   });
 
   function getPhaseKey(step) {
