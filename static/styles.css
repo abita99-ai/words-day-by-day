@@ -66,11 +66,12 @@ body {
 
 .brand h1 {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--accent);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #fcfaf5;
+  text-shadow: 0 1px 12px rgba(201, 169, 110, 0.35);
 }
 
 .brand-sub {
@@ -366,12 +367,12 @@ progress::-moz-progress-bar {
 }
 
 .profile-avatar {
-  width: 68px;
-  height: 68px;
+  width: 136px;
+  height: 136px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 18px rgba(201, 169, 110, 0.22);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 24px rgba(201, 169, 110, 0.28);
   background: #f5f3ef;
 }
 
