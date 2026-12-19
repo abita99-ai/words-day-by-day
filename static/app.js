@@ -162,8 +162,15 @@
     if (!word) return;
     const primary = state.settings.voice;
     const indian = state.settings.indianVoice;
-    getCachedAudioUrl(word.word, primary);
-    getCachedAudioUrl(word.word, indian);
+    if (word.type === "comparison" && word.comparison) {
+      const { avoid, prefer_tts } = word.comparison;
+      getCachedAudioUrl(`Instead of ${avoid}, say ${prefer_tts}`, primary);
+      getCachedAudioUrl(prefer_tts, primary);
+      getCachedAudioUrl(prefer_tts, indian);
+    } else {
+      getCachedAudioUrl(word.word, primary);
+      getCachedAudioUrl(word.word, indian);
+    }
     (word.expressions || []).forEach((expr) => {
       getCachedAudioUrl(expr.en, primary);
       getCachedAudioUrl(expr.en, indian);
@@ -389,32 +396,47 @@
   // ---------------- Daily 10-Word Study View ----------------
   function buildWordSteps(word) {
     const steps = [];
+    const isComp = word.type === "comparison" && word.comparison;
+    const primaryWordText = isComp ? word.comparison.prefer_tts : word.word;
+    const contrastText = isComp
+      ? `Instead of ${word.comparison.avoid}, say ${word.comparison.prefer_tts}`
+      : word.word;
+
     for (let r = 1; r <= 3; r++) {
       steps.push({
         kind: "word_listen",
         voiceType: "primary",
-        label: `단어 기본 원어민 듣기 (${r} / 3 · 총 ${r}/5)`,
-        detail: "기본 원어민 발음을 집중해서 들어보세요.",
-        text: word.word,
+        label: isComp
+          ? `권장 표현 기본 듣기 (${r} / 3 · 총 ${r}/5)`
+          : `단어 기본 원어민 듣기 (${r} / 3 · 총 ${r}/5)`,
+        detail: isComp
+          ? `"${word.comparison.avoid}" 대신 "${word.comparison.prefer}" 표현을 강조해 들어보세요.`
+          : "기본 원어민 발음을 집중해서 들어보세요.",
+        text: r === 1 ? contrastText : primaryWordText,
         exprIndex: -1,
+        emphasizePrefer: isComp,
       });
     }
     for (let r = 1; r <= 2; r++) {
       steps.push({
         kind: "word_listen",
         voiceType: "indian",
-        label: `단어 인도식 발음 듣기 (${r} / 2 · 총 ${r + 3}/5)`,
+        label: isComp
+          ? `권장 표현 인도식 듣기 (${r} / 2 · 총 ${r + 3}/5)`
+          : `단어 인도식 발음 듣기 (${r} / 2 · 총 ${r + 3}/5)`,
         detail: "인도인 스타일 영어 발음을 듣고 귀를 익혀보세요.",
-        text: word.word,
+        text: primaryWordText,
         exprIndex: -1,
+        emphasizePrefer: isComp,
       });
     }
     steps.push({
       kind: "word_shadow",
-      label: "단어 따라하기 연습",
+      label: isComp ? "권장 표현 따라하기 연습" : "단어 따라하기 연습",
       detail: "큰 소리로 따라 말해보세요. (마이크 녹음으로 비교 가능)",
-      text: word.word,
+      text: primaryWordText,
       exprIndex: -1,
+      emphasizePrefer: isComp,
     });
 
     (word.expressions || []).forEach((expr, idx) => {
@@ -476,8 +498,17 @@
     $("study-progress-bar").max = words.length;
     $("study-progress-bar").value = state.wordIndex + 1;
 
-    $("study-word").textContent = word.word;
-    $("study-phonetic").textContent = word.phonetic || "";
+    if (word.type === "comparison" && word.comparison) {
+      $("word-main-row").hidden = true;
+      $("comparison-hero").hidden = false;
+      $("comp-avoid-word").textContent = word.comparison.avoid;
+      $("comp-prefer-word").textContent = word.comparison.prefer;
+    } else {
+      $("word-main-row").hidden = false;
+      $("comparison-hero").hidden = true;
+      $("study-word").textContent = word.word;
+      $("study-phonetic").textContent = word.phonetic || "";
+    }
     $("study-meaning").textContent = word.meaning_ko || "";
 
     const starBtn = $("btn-toggle-star");
@@ -531,6 +562,10 @@
     document.querySelectorAll("#expressions-list .expr-item").forEach((el) => {
       el.classList.toggle("active-expr", Number(el.dataset.exprIdx) === step.exprIndex);
     });
+    const preferCard = $("comp-prefer-card");
+    if (preferCard) {
+      preferCard.classList.toggle("emphasized", Boolean(step.emphasizePrefer));
+    }
   }
 
   function updatePlayButton() {

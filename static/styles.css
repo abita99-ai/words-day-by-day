@@ -497,6 +497,95 @@ progress::-moz-progress-bar {
   letter-spacing: -0.02em;
 }
 
+.comparison-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+
+.comparison-hero[hidden] {
+  display: none;
+}
+
+.comp-card {
+  flex: 1 1 220px;
+  max-width: 320px;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1.5px solid var(--border);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.comp-avoid {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.comp-avoid .comp-word {
+  text-decoration: line-through;
+  text-decoration-color: rgba(239, 68, 68, 0.75);
+  color: #cbd5e1;
+}
+
+.comp-prefer {
+  border-color: rgba(16, 185, 129, 0.65);
+  background: rgba(16, 185, 129, 0.12);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.comp-prefer.emphasized {
+  transform: scale(1.03);
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+}
+
+.comp-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.comp-prefer .comp-label {
+  color: #6ee7b7;
+}
+
+.comp-word {
+  font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.comp-mark {
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+}
+
+.comp-mark-x {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.comp-mark-o {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.22);
+}
+
+.comp-vs {
+  font-weight: 800;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
 .phonetic {
   font-size: 1rem;
   color: var(--text-muted);

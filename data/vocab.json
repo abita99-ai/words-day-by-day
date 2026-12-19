@@ -6612,151 +6612,194 @@
     ]
   },
   {
-    "id": 385,
-    "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "Better not to use",
-    "phonetic": "",
-    "meaning_ko": "(뜻 참고)",
-    "expressions": [
-      {
-        "en": "Better to use",
-        "ko": ""
-      }
-    ]
-  },
-  {
     "id": 386,
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "Straight",
+    "word": "Straight vs Heterosexual",
     "phonetic": "",
-    "meaning_ko": "이성애자(bisexual, homosexual)",
+    "meaning_ko": "이성애자 (성적 지향에 대한 중립적·공식 표현; bisexual/homosexual과 대비)",
     "expressions": [
       {
-        "en": "heterosexual [hetərəˈsekʃuəl]",
-        "ko": "이성애자(bisexual, homosexual)"
-      },
-      {
-        "en": "a heterosexual relationship",
-        "ko": "이성애 관계"
+        "en": "The survey includes options for heterosexual, gay, and bisexual respondents.",
+        "ko": "그 설문에는 이성애자, 게이, 양성애자 응답자 선택지가 포함되어 있다."
       }
-    ]
+    ],
+    "type": "comparison",
+    "comparison": {
+      "avoid": "Straight",
+      "prefer": "Heterosexual",
+      "prefer_tts": "Heterosexual"
+    }
   },
   {
     "id": 387,
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "White paper",
+    "word": "White paper vs Position paper",
     "phonetic": "",
-    "meaning_ko": "정부보고서",
+    "meaning_ko": "공식 입장서, 정책 성명서 (인종적 함의를 피한 기관·정부의 공식 문서 표현)",
     "expressions": [
       {
-        "en": "Position paper",
-        "ko": "정부보고서"
+        "en": "The committee published a position paper on data privacy.",
+        "ko": "위원회는 데이터 프라이버시에 관한 공식 입장서를 발표했다."
       }
-    ]
+    ],
+    "type": "comparison",
+    "comparison": {
+      "avoid": "White paper",
+      "prefer": "Position paper",
+      "prefer_tts": "Position paper"
+    }
   },
   {
     "id": 388,
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "Homeless people",
+    "word": "Homeless people vs Person w/o housing",
     "phonetic": "",
-    "meaning_ko": "(뜻 참고)",
+    "meaning_ko": "주거지가 없는 사람 (사람을 먼저 두는 Person-first 표현)",
     "expressions": [
       {
-        "en": "Person w/o housing",
-        "ko": ""
+        "en": "The city launched a new shelter program for a person without housing.",
+        "ko": "시는 주거지가 없는 사람을 위한 새로운 쉼터 프로그램을 시작했다."
       }
-    ]
+    ],
+    "type": "comparison",
+    "comparison": {
+      "avoid": "Homeless people",
+      "prefer": "Person w/o housing",
+      "prefer_tts": "Person without housing"
+    }
   },
   {
     "id": 389,
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "Disabled person",
+    "word": "Disabled person vs Person w/o disability",
     "phonetic": "",
-    "meaning_ko": "(뜻 참고)",
+    "meaning_ko": "장애가 있는 사람 (장애보다 사람을 우선시하는 존중 표현)",
     "expressions": [
       {
-        "en": "Person w/o disability",
-        "ko": ""
+        "en": "The building was redesigned to be accessible for everyone, including a person without disability or with mobility needs.",
+        "ko": "그 건물은 장애 여부나 이동 편의 필요와 무관하게 모두가 접근할 수 있도록 재설계되었다."
       }
-    ]
+    ],
+    "type": "comparison",
+    "comparison": {
+      "avoid": "Disabled person",
+      "prefer": "Person w/o disability",
+      "prefer_tts": "Person without disability"
+    }
   },
   {
     "id": 390,
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "Normal person",
+    "word": "Normal person vs Ordinary person",
     "phonetic": "",
-    "meaning_ko": "(뜻 참고)",
+    "meaning_ko": "평범한 사람, 일반인 (normal이 비정상을 암시할 수 있어 ordinary 권장)",
     "expressions": [
       {
-        "en": "Ordinary person",
-        "ko": ""
+        "en": "An ordinary person can easily follow these instructions.",
+        "ko": "일반인도 이 안내를 쉽게 따라 할 수 있다."
       }
-    ]
+    ],
+    "type": "comparison",
+    "comparison": {
+      "avoid": "Normal person",
+      "prefer": "Ordinary person",
+      "prefer_tts": "Ordinary person"
+    }
   },
   {
     "id": 391,
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "African American",
+    "word": "African American vs Black people",
     "phonetic": "",
-    "meaning_ko": "(뜻 참고)",
+    "meaning_ko": "흑인 (국적과 무관하게 포괄적으로 쓰는 현대 표준 표현)",
     "expressions": [
       {
-        "en": "Black people",
-        "ko": ""
+        "en": "The study examined representation of Black people in leadership roles.",
+        "ko": "그 연구는 리더십 직책에서의 흑인 대표성을 조사했다."
       }
-    ]
+    ],
+    "type": "comparison",
+    "comparison": {
+      "avoid": "African American",
+      "prefer": "Black people",
+      "prefer_tts": "Black people"
+    }
   },
   {
     "id": 392,
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "You guys~",
+    "word": "You guys~ vs Everyone / folks / people",
     "phonetic": "",
-    "meaning_ko": "(뜻 참고)",
+    "meaning_ko": "여러분 (성별 중립적 호칭)",
     "expressions": [
       {
-        "en": "Everyone, folks, people",
-        "ko": ""
+        "en": "Hey everyone, let us get started with today’s meeting.",
+        "ko": "여러분, 오늘 회의를 시작하겠습니다."
       }
-    ]
+    ],
+    "type": "comparison",
+    "comparison": {
+      "avoid": "You guys~",
+      "prefer": "Everyone / folks / people",
+      "prefer_tts": "Everyone, folks, or people"
+    }
   },
   {
     "id": 393,
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "Manpower",
+    "word": "Manpower vs Workforce",
     "phonetic": "",
-    "meaning_ko": "(뜻 참고)",
+    "meaning_ko": "인력, 노동력 (성별 중립적 표현)",
     "expressions": [
       {
-        "en": "Workforce",
-        "ko": ""
+        "en": "We need to expand our engineering workforce next quarter.",
+        "ko": "다음 분기에는 엔지니어링 인력을 확충해야 한다."
       }
-    ]
+    ],
+    "type": "comparison",
+    "comparison": {
+      "avoid": "Manpower",
+      "prefer": "Workforce",
+      "prefer_tts": "Workforce"
+    }
   },
   {
     "id": 394,
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "Pull the trigger",
+    "word": "Pull the trigger vs Give it a try / Give it a go",
     "phonetic": "",
-    "meaning_ko": "(뜻 참고)",
+    "meaning_ko": "한번 시도해 보다, 결정하다 (총기·폭력 연상을 피한 표현)",
     "expressions": [
       {
-        "en": "Give it a try, Give it a go",
-        "ko": ""
+        "en": "Let us give it a try and see how customers respond.",
+        "ko": "한번 시도해 보고 고객들의 반응을 살펴봅시다."
       }
-    ]
+    ],
+    "type": "comparison",
+    "comparison": {
+      "avoid": "Pull the trigger",
+      "prefer": "Give it a try / Give it a go",
+      "prefer_tts": "Give it a try, or give it a go"
+    }
   },
   {
     "id": 395,
     "source_file": "VOCA Exercise 2026_Q3 (8).docx",
-    "word": "War room",
+    "word": "War room vs Situation room",
     "phonetic": "",
-    "meaning_ko": "(뜻 참고)",
+    "meaning_ko": "상황실, 대책 본부 (전쟁 연상을 피한 비즈니스 표현)",
     "expressions": [
       {
-        "en": "Situation room",
-        "ko": ""
+        "en": "The incident response team gathered in the situation room.",
+        "ko": "사고 대응팀이 상황실에 모였다."
       }
-    ]
+    ],
+    "type": "comparison",
+    "comparison": {
+      "avoid": "War room",
+      "prefer": "Situation room",
+      "prefer_tts": "Situation room"
+    }
   },
   {
     "id": 396,

@@ -85,9 +85,22 @@
         </div>
 
         <div class="word-hero">
-          <div class="word-main-row">
+          <div class="word-main-row" id="word-main-row">
             <h3 id="study-word" class="word-text">—</h3>
             <span id="study-phonetic" class="phonetic"></span>
+          </div>
+          <div class="comparison-hero" id="comparison-hero" hidden>
+            <div class="comp-card comp-avoid">
+              <span class="comp-label">Better not to use</span>
+              <div class="comp-word" id="comp-avoid-word">—</div>
+              <span class="comp-mark comp-mark-x">(X)</span>
+            </div>
+            <div class="comp-vs" aria-hidden="true">vs</div>
+            <div class="comp-card comp-prefer" id="comp-prefer-card">
+              <span class="comp-label">Better to use · 권장</span>
+              <div class="comp-word" id="comp-prefer-word">—</div>
+              <span class="comp-mark comp-mark-o">(O)</span>
+            </div>
           </div>
           <p id="study-meaning" class="meaning-text">—</p>
         </div>
