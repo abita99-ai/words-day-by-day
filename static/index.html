@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Words Day by Day — 매일 영어 단어 &amp; 표현 복습</title>
+  <meta name="theme-color" content="#111113">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tab it">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -37,6 +44,9 @@
           <span id="overall-progress-text">0 / 0일 완료</span>
           <progress id="overall-progress-bar" value="0" max="100"></progress>
         </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-install-app" hidden>
+          📲 앱 설치
+        </button>
         <button type="button" class="btn btn-ghost" id="btn-open-settings" aria-label="음성 및 속도 설정">
           ⚙️ 설정
         </button>

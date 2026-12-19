@@ -380,6 +380,16 @@ async def get_tts(
     )
 
 
+@app.get("/manifest.json")
+def serve_manifest() -> FileResponse:
+    return FileResponse(STATIC_DIR / "manifest.json", media_type="application/manifest+json")
+
+
+@app.get("/sw.js")
+def serve_sw() -> FileResponse:
+    return FileResponse(STATIC_DIR / "sw.js", media_type="application/javascript")
+
+
 @app.get("/")
 @app.get("/api/index")
 def serve_index() -> FileResponse:
