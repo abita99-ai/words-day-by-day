@@ -84,14 +84,17 @@ def save_progress(progress: dict[str, Any]) -> None:
 
 
 def build_curriculum(vocab: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Build 10-words/day schedule with a Review Day after every 10 study days."""
+    """Build 10-words/day schedule with a Review Day after every 10 study days, keeping comparison cards in one day."""
+    normal_words = [w for w in vocab if w.get("type") != "comparison"]
+    comp_words = [w for w in vocab if w.get("type") == "comparison"]
+
     days: list[dict[str, Any]] = []
     day_num = 1
     study_batch: list[dict[str, Any]] = []
     study_day_range_start = 1
 
-    for i in range(0, len(vocab), 10):
-        chunk = vocab[i : i + 10]
+    for i in range(0, len(normal_words), 10):
+        chunk = normal_words[i : i + 10]
         source_files = sorted({w["source_file"] for w in chunk})
         days.append(
             {
@@ -125,6 +128,22 @@ def build_curriculum(vocab: list[dict[str, Any]]) -> list[dict[str, Any]]:
             day_num += 1
             study_batch = []
             study_day_range_start = day_num
+
+    # Group all comparison cards into one dedicated Day (never split across days)
+    if comp_words:
+        days.append(
+            {
+                "day": day_num,
+                "type": "study",
+                "title": f"Day {day_num} · 비교 표현",
+                "subtitle": f"Better not to use vs Better to use ({len(comp_words)}쌍)",
+                "source_files": sorted({w["source_file"] for w in comp_words}),
+                "word_ids": [w["id"] for w in comp_words],
+                "count": len(comp_words),
+            }
+        )
+        study_batch.extend(comp_words)
+        day_num += 1
 
     # Final review day for remaining words if any
     if study_batch:

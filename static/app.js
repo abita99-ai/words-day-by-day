@@ -500,12 +500,16 @@
 
     if (word.type === "comparison" && word.comparison) {
       $("word-main-row").hidden = true;
+      $("study-word").textContent = "";
+      $("study-phonetic").textContent = "";
       $("comparison-hero").hidden = false;
       $("comp-avoid-word").textContent = word.comparison.avoid;
       $("comp-prefer-word").textContent = word.comparison.prefer;
     } else {
       $("word-main-row").hidden = false;
       $("comparison-hero").hidden = true;
+      $("comp-avoid-word").textContent = "";
+      $("comp-prefer-word").textContent = "";
       $("study-word").textContent = word.word;
       $("study-phonetic").textContent = word.phonetic || "";
     }
