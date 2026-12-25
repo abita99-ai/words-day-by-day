@@ -85,22 +85,43 @@
   const sharedAudio = new Audio();
   sharedAudio.preload = "auto";
   let audioUnlocked = false;
+  let activeAudioCleanup = null;
 
   function unlockAudioPlayer() {
-    if (audioUnlocked) return;
+    if (audioUnlocked || activeAudioCleanup || state.currentAudio || !sharedAudio.paused) return;
     try {
+      sharedAudio.muted = true;
       sharedAudio.src = SILENT_WAV;
       const p = sharedAudio.play();
       if (p && typeof p.then === "function") {
         p.then(() => {
           audioUnlocked = true;
-          sharedAudio.pause();
-        }).catch(() => {});
+          sharedAudio.muted = false;
+          // Only pause the silent unlock clip; never pause if playTts already replaced src.
+          if (sharedAudio.src === SILENT_WAV) {
+            sharedAudio.pause();
+          }
+        }).catch(() => {
+          sharedAudio.muted = false;
+        });
+      } else {
+        audioUnlocked = true;
+        sharedAudio.muted = false;
       }
-    } catch {}
+    } catch {
+      sharedAudio.muted = false;
+    }
   }
 
+  document.addEventListener("pointerdown", unlockAudioPlayer, { capture: true, passive: true });
+  document.addEventListener("keydown", unlockAudioPlayer, { capture: true, passive: true });
+
   function stopCurrentAudio() {
+    if (activeAudioCleanup) {
+      const cleanup = activeAudioCleanup;
+      activeAudioCleanup = null;
+      cleanup();
+    }
     if (state.currentAudio) {
       state.currentAudio.pause();
       state.currentAudio = null;
@@ -166,15 +187,20 @@
     if (ttsBlobCache.has(url)) {
       return ttsBlobCache.get(url);
     }
-    const promise = fetch(url)
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
+    const promise = fetch(url, controller ? { signal: controller.signal } : undefined)
       .then((res) => {
-        if (!res.ok) throw new Error("TTS fetch failed");
+        if (!res.ok) throw new Error(`TTS fetch failed (${res.status})`);
         return res.blob();
       })
       .then((blob) => URL.createObjectURL(blob))
-      .catch(() => {
+      .catch((err) => {
         ttsBlobCache.delete(url);
-        return url;
+        throw err;
+      })
+      .finally(() => {
+        if (timeoutId) clearTimeout(timeoutId);
       });
     ttsBlobCache.set(url, promise);
     return promise;
@@ -203,34 +229,73 @@
     state.lastAudioError = null;
     if (tokenObj[tokenKey] !== expectedToken) return false;
     const targetVoice = voiceOverride || state.settings.voice;
-    const audioSrc = await getCachedAudioUrl(text, targetVoice);
+    let audioSrc;
+    try {
+      audioSrc = await getCachedAudioUrl(text, targetVoice);
+    } catch {
+      if (tokenObj[tokenKey] === expectedToken) {
+        state.lastAudioError = "error";
+      }
+      return false;
+    }
     if (tokenObj[tokenKey] !== expectedToken) return false;
 
     return new Promise((resolve) => {
       stopCurrentAudio();
+      if (tokenObj[tokenKey] !== expectedToken) {
+        resolve(false);
+        return;
+      }
       const audio = sharedAudio;
-      audio.onended = null;
-      audio.onerror = null;
-      audio.src = audioSrc;
-      audio.playbackRate = speed;
-      state.currentAudio = audio;
+      let settled = false;
+      let watchdog = null;
 
       const finish = (ok, errReason = null) => {
+        if (settled) return;
+        settled = true;
+        if (watchdog) clearTimeout(watchdog);
         audio.onended = null;
         audio.onerror = null;
+        audio.onabort = null;
+        audio.onloadedmetadata = null;
+        if (activeAudioCleanup) activeAudioCleanup = null;
         if (state.currentAudio === audio) state.currentAudio = null;
         if (!ok && errReason) state.lastAudioError = errReason;
         resolve(ok && tokenObj[tokenKey] === expectedToken);
       };
 
+      activeAudioCleanup = () => finish(false, null);
+
+      audio.muted = false;
       audio.onended = () => finish(true);
       audio.onerror = () => finish(false, "error");
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch((err) => {
-          const isAutoplay = err && (err.name === "NotAllowedError" || String(err).includes("NotAllowedError"));
-          finish(false, isAutoplay ? "autoplay" : "error");
-        });
+      audio.onabort = () => finish(false, null);
+      audio.onloadedmetadata = () => {
+        audio.playbackRate = speed;
+      };
+      audio.src = audioSrc;
+      audio.playbackRate = speed;
+      state.currentAudio = audio;
+
+      // Safety watchdog in case a browser drops the ended event.
+      watchdog = setTimeout(() => finish(false, "error"), 30000);
+
+      try {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              audioUnlocked = true;
+              audio.playbackRate = speed;
+            })
+            .catch((err) => {
+              const isAutoplay = err && (err.name === "NotAllowedError" || String(err).includes("NotAllowedError"));
+              const isAbort = err && err.name === "AbortError";
+              finish(false, isAutoplay ? "autoplay" : isAbort ? null : "error");
+            });
+        }
+      } catch {
+        finish(false, "error");
       }
     });
   }
@@ -646,8 +711,10 @@
   }
 
   function updatePlayButton() {
-    const btn = $("btn-play-pause");
-    btn.textContent = state.isPlaying ? "⏸ 일시정지" : "▶ 자동 학습 시작";
+    const label = state.isPlaying ? "⏸ 일시정지" : "▶ 자동 학습 시작";
+    $("btn-play-pause").textContent = label;
+    const bannerBtn = $("btn-phase-play");
+    if (bannerBtn) bannerBtn.textContent = label;
   }
 
   async function runStudyLoop() {
@@ -714,6 +781,7 @@
       stopCurrentAudio();
       $("countdown-badge").hidden = true;
       updatePlayButton();
+      $("phase-detail").textContent = "일시정지됨. '▶ 자동 학습 시작'을 누르면 이어서 재생됩니다.";
     } else {
       runStudyLoop();
     }
@@ -739,7 +807,10 @@
     }
 
     // Pause auto loop while recording
-    if (state.isPlaying) togglePlayPause();
+    if (state.isPlaying) {
+      togglePlayPause();
+      $("phase-detail").textContent = "녹음 중이라 자동 학습을 일시정지했습니다. 녹음 후 '▶ 자동 학습 시작'을 눌러 재개하세요.";
+    }
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       $("recorder-status").textContent = "이 브라우저는 마이크 녹음을 지원하지 않습니다.";
@@ -903,6 +974,17 @@
     $("btn-quick-play").textContent = state.quickPlaying ? "⏸ 일시정지" : "▶ 빠르게 듣기 시작";
   }
 
+  function handleQuickPlayFail(token) {
+    if (state.quickToken !== token) return;
+    state.quickPlaying = false;
+    updateQuickPlayButton();
+    if (state.lastAudioError === "autoplay") {
+      $("quick-current-meaning").textContent = "브라우저 자동재생 제한으로 대기 중입니다. '▶ 빠르게 듣기 시작'을 눌러주세요.";
+    } else if (state.lastAudioError === "error") {
+      $("quick-current-meaning").textContent = "음성 재생에 일시적 오류가 발생했습니다. 다시 시작해 주세요.";
+    }
+  }
+
   async function runQuickListenLoop() {
     const words = state.currentDay.words;
     const token = ++state.quickToken;
@@ -925,13 +1007,19 @@
       });
 
       const ok1 = await playTts(w.word, speed, state, "quickToken", token);
-      if (!ok1) break;
+      if (!ok1) {
+        handleQuickPlayFail(token);
+        break;
+      }
 
       if (mode === "word-expr" && w.expressions && w.expressions.length > 0) {
         const paused = await sleep(250, state, "quickToken", token);
         if (!paused) break;
         const ok2 = await playTts(w.expressions[0].en, speed, state, "quickToken", token);
-        if (!ok2) break;
+        if (!ok2) {
+          handleQuickPlayFail(token);
+          break;
+        }
       }
 
       const gap = await sleep(400, state, "quickToken", token);
@@ -1169,6 +1257,9 @@
   }
 
   $("btn-play-pause").addEventListener("click", togglePlayPause);
+  if ($("btn-phase-play")) {
+    $("btn-phase-play").addEventListener("click", togglePlayPause);
+  }
 
   $("btn-replay-step").addEventListener("click", () => {
     unlockAudioPlayer();

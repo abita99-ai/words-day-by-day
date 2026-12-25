@@ -643,6 +643,12 @@ progress::-moz-progress-bar {
 .phase-detail {
   font-size: 0.88rem;
   color: var(--text-muted);
+  flex: 1 1 200px;
+}
+
+.phase-play-btn {
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .word-hero {

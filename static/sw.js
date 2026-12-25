@@ -1,4 +1,4 @@
-const CACHE_NAME = "words-day-by-day-v1";
+const CACHE_NAME = "words-day-by-day-v2";
 const SHELL_ASSETS = [
   "/",
   "/static/styles.css",
