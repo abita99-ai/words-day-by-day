@@ -1,4 +1,4 @@
-const CACHE_NAME = "words-day-by-day-v3";
+const CACHE_NAME = "words-day-by-day-v4";
 const SHELL_ASSETS = [
   "/",
   "/static/styles.css",
@@ -31,7 +31,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-store" })
       .then((res) => {
         if (res && res.status === 200 && url.pathname.startsWith("/static/")) {
           const copy = res.clone();

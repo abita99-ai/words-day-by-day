@@ -8,8 +8,14 @@
     settings: {
       voice: localStorage.getItem("voca_voice") || "en-US-JennyNeural",
       indianVoice: localStorage.getItem("voca_indian_voice") || "en-IN-PrabhatNeural",
-      speed: parseFloat(localStorage.getItem("voca_speed") || "1.0"),
-      pauseSeconds: parseInt(localStorage.getItem("voca_pause") || "3", 10),
+      speed: (() => {
+        const s = parseFloat(localStorage.getItem("voca_speed") || "1.0");
+        return Number.isFinite(s) && s >= 0.5 && s <= 2.5 ? s : 1.0;
+      })(),
+      pauseSeconds: (() => {
+        const p = parseInt(localStorage.getItem("voca_pause") || "3", 10);
+        return Number.isFinite(p) && p >= 1 && p <= 15 ? p : 3;
+      })(),
     },
     // Study view state
     currentDay: null,
@@ -84,11 +90,11 @@
   const SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
   const sharedAudio = new Audio();
   sharedAudio.preload = "auto";
-  let audioUnlocked = false;
+  let audioUnlocked = !state.isMobile;
   let activeAudioCleanup = null;
 
   function unlockAudioPlayer() {
-    if (audioUnlocked || activeAudioCleanup || state.currentAudio || !sharedAudio.paused) return;
+    if (!state.isMobile || audioUnlocked || activeAudioCleanup || state.currentAudio || !sharedAudio.paused) return;
     try {
       sharedAudio.muted = true;
       sharedAudio.src = SILENT_WAV;
@@ -113,8 +119,10 @@
     }
   }
 
-  document.addEventListener("pointerdown", unlockAudioPlayer, { capture: true, passive: true });
-  document.addEventListener("keydown", unlockAudioPlayer, { capture: true, passive: true });
+  if (state.isMobile) {
+    document.addEventListener("pointerdown", unlockAudioPlayer, { capture: true, passive: true });
+    document.addEventListener("keydown", unlockAudioPlayer, { capture: true, passive: true });
+  }
 
   function stopCurrentAudio() {
     if (activeAudioCleanup) {
@@ -229,7 +237,9 @@
   async function playTts(text, speed = state.settings.speed, tokenObj = state, tokenKey = "runToken", expectedToken = state.runToken, voiceOverride = null) {
     state.lastAudioError = null;
     if (tokenObj[tokenKey] !== expectedToken) return false;
+    const safeSpeed = Number.isFinite(speed) && speed >= 0.5 && speed <= 2.5 ? speed : 1.0;
     const targetVoice = voiceOverride || state.settings.voice;
+    const rawUrl = buildTtsUrl(text, targetVoice);
     let audioSrc;
     try {
       audioSrc = await getCachedAudioUrl(text, targetVoice);
@@ -241,51 +251,61 @@
     }
     if (tokenObj[tokenKey] !== expectedToken) return false;
 
-    const attemptPlay = (useFreshAudio) =>
+    const attemptPlay = (srcUrl, useFreshAudio) =>
       new Promise((resolve) => {
         stopCurrentAudio();
         if (tokenObj[tokenKey] !== expectedToken) {
-          resolve({ ok: false, retry: false });
+          resolve({ ok: false, retryFresh: false, retryRaw: false });
           return;
         }
         const audio = useFreshAudio ? new Audio() : sharedAudio;
         let settled = false;
         let watchdog = null;
+        let stallTimer = null;
 
-        const finish = (ok, errReason = null, retry = false) => {
+        const finish = (ok, errReason = null, retryFresh = false, retryRaw = false) => {
           if (settled) return;
           settled = true;
           if (watchdog) clearTimeout(watchdog);
+          if (stallTimer) clearTimeout(stallTimer);
           audio.onended = null;
           audio.onerror = null;
           audio.onloadedmetadata = null;
           if (activeAudioCleanup) activeAudioCleanup = null;
           if (state.currentAudio === audio) state.currentAudio = null;
           if (!ok && errReason) state.lastAudioError = errReason;
-          resolve({ ok: ok && tokenObj[tokenKey] === expectedToken, retry });
+          resolve({ ok: ok && tokenObj[tokenKey] === expectedToken, retryFresh, retryRaw });
         };
 
-        activeAudioCleanup = () => finish(false, null, false);
+        activeAudioCleanup = () => finish(false, null, false, false);
 
-        // Detach old listeners and pause before swapping src so old resource events never fire into this run.
         audio.onended = null;
         audio.onerror = null;
         audio.onloadedmetadata = null;
-        try {
-          audio.pause();
-        } catch {}
+        if (!useFreshAudio) {
+          try {
+            audio.pause();
+          } catch {}
+        }
         audio.muted = false;
-        audio.src = audioSrc;
-        audio.playbackRate = speed;
+        audio.src = srcUrl;
+        audio.playbackRate = safeSpeed;
         audio.onloadedmetadata = () => {
-          audio.playbackRate = speed;
+          audio.playbackRate = safeSpeed;
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            if (watchdog) clearTimeout(watchdog);
+            const expectedMs = Math.ceil((audio.duration * 1000) / safeSpeed) + 5000;
+            watchdog = setTimeout(() => finish(false, "error"), Math.max(8000, expectedMs));
+          }
         };
         audio.onended = () => finish(true);
-        audio.onerror = () => finish(false, "error");
+        audio.onerror = () => {
+          const canRetryRaw = srcUrl !== rawUrl;
+          finish(false, canRetryRaw ? null : "error", false, canRetryRaw);
+        };
         state.currentAudio = audio;
 
-        // Safety watchdog in case a browser drops the ended event.
-        watchdog = setTimeout(() => finish(false, "error"), 30000);
+        watchdog = setTimeout(() => finish(false, "error"), 20000);
 
         try {
           const playPromise = audio.play();
@@ -293,13 +313,18 @@
             playPromise
               .then(() => {
                 audioUnlocked = true;
-                audio.playbackRate = speed;
+                audio.playbackRate = safeSpeed;
+                stallTimer = setTimeout(() => {
+                  if (!settled && audio.currentTime === 0 && !audio.ended) {
+                    finish(false, "error");
+                  }
+                }, 6000);
               })
               .catch((err) => {
                 const isAutoplay = err && (err.name === "NotAllowedError" || String(err).includes("NotAllowedError"));
                 const isAbort = err && err.name === "AbortError";
                 if (isAbort && !useFreshAudio && tokenObj[tokenKey] === expectedToken) {
-                  finish(false, null, true);
+                  finish(false, null, true, false);
                   return;
                 }
                 finish(false, isAutoplay ? "autoplay" : isAbort ? null : "error");
@@ -310,12 +335,15 @@
         }
       });
 
-    const first = await attemptPlay(false);
-    if (first.retry && tokenObj[tokenKey] === expectedToken) {
-      const second = await attemptPlay(true);
-      return second.ok;
+    const preferFresh = !state.isMobile;
+    let result = await attemptPlay(audioSrc, preferFresh);
+    if (result.retryFresh && tokenObj[tokenKey] === expectedToken) {
+      result = await attemptPlay(audioSrc, true);
     }
-    return first.ok;
+    if (result.retryRaw && tokenObj[tokenKey] === expectedToken) {
+      result = await attemptPlay(rawUrl, true);
+    }
+    return result.ok;
   }
 
   async function runCountdown(seconds, tokenObj, tokenKey, expectedToken) {
@@ -1399,7 +1427,12 @@
 
   // PWA Service Worker & Install Prompt
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker
+      .register("/sw.js")
+      .then((reg) => {
+        reg.update().catch(() => {});
+      })
+      .catch(() => {});
   }
   let deferredInstallPrompt = null;
   const installBtn = $("btn-install-app");
