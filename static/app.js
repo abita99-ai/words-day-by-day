@@ -210,18 +210,19 @@
     if (!word) return;
     const primary = state.settings.voice;
     const indian = state.settings.indianVoice;
+    const warm = (t, v) => getCachedAudioUrl(t, v).catch(() => {});
     if (word.type === "comparison" && word.comparison) {
       const { avoid, prefer_tts } = word.comparison;
-      getCachedAudioUrl(`Instead of ${avoid}, say ${prefer_tts}`, primary);
-      getCachedAudioUrl(prefer_tts, primary);
-      getCachedAudioUrl(prefer_tts, indian);
+      warm(`Instead of ${avoid}, say ${prefer_tts}`, primary);
+      warm(prefer_tts, primary);
+      warm(prefer_tts, indian);
     } else {
-      getCachedAudioUrl(word.word, primary);
-      getCachedAudioUrl(word.word, indian);
+      warm(word.word, primary);
+      warm(word.word, indian);
     }
     (word.expressions || []).forEach((expr) => {
-      getCachedAudioUrl(expr.en, primary);
-      getCachedAudioUrl(expr.en, indian);
+      warm(expr.en, primary);
+      warm(expr.en, indian);
     });
   }
 
@@ -240,64 +241,81 @@
     }
     if (tokenObj[tokenKey] !== expectedToken) return false;
 
-    return new Promise((resolve) => {
-      stopCurrentAudio();
-      if (tokenObj[tokenKey] !== expectedToken) {
-        resolve(false);
-        return;
-      }
-      const audio = sharedAudio;
-      let settled = false;
-      let watchdog = null;
+    const attemptPlay = (useFreshAudio) =>
+      new Promise((resolve) => {
+        stopCurrentAudio();
+        if (tokenObj[tokenKey] !== expectedToken) {
+          resolve({ ok: false, retry: false });
+          return;
+        }
+        const audio = useFreshAudio ? new Audio() : sharedAudio;
+        let settled = false;
+        let watchdog = null;
 
-      const finish = (ok, errReason = null) => {
-        if (settled) return;
-        settled = true;
-        if (watchdog) clearTimeout(watchdog);
+        const finish = (ok, errReason = null, retry = false) => {
+          if (settled) return;
+          settled = true;
+          if (watchdog) clearTimeout(watchdog);
+          audio.onended = null;
+          audio.onerror = null;
+          audio.onloadedmetadata = null;
+          if (activeAudioCleanup) activeAudioCleanup = null;
+          if (state.currentAudio === audio) state.currentAudio = null;
+          if (!ok && errReason) state.lastAudioError = errReason;
+          resolve({ ok: ok && tokenObj[tokenKey] === expectedToken, retry });
+        };
+
+        activeAudioCleanup = () => finish(false, null, false);
+
+        // Detach old listeners and pause before swapping src so old resource events never fire into this run.
         audio.onended = null;
         audio.onerror = null;
-        audio.onabort = null;
         audio.onloadedmetadata = null;
-        if (activeAudioCleanup) activeAudioCleanup = null;
-        if (state.currentAudio === audio) state.currentAudio = null;
-        if (!ok && errReason) state.lastAudioError = errReason;
-        resolve(ok && tokenObj[tokenKey] === expectedToken);
-      };
-
-      activeAudioCleanup = () => finish(false, null);
-
-      audio.muted = false;
-      audio.onended = () => finish(true);
-      audio.onerror = () => finish(false, "error");
-      audio.onabort = () => finish(false, null);
-      audio.onloadedmetadata = () => {
+        try {
+          audio.pause();
+        } catch {}
+        audio.muted = false;
+        audio.src = audioSrc;
         audio.playbackRate = speed;
-      };
-      audio.src = audioSrc;
-      audio.playbackRate = speed;
-      state.currentAudio = audio;
+        audio.onloadedmetadata = () => {
+          audio.playbackRate = speed;
+        };
+        audio.onended = () => finish(true);
+        audio.onerror = () => finish(false, "error");
+        state.currentAudio = audio;
 
-      // Safety watchdog in case a browser drops the ended event.
-      watchdog = setTimeout(() => finish(false, "error"), 30000);
+        // Safety watchdog in case a browser drops the ended event.
+        watchdog = setTimeout(() => finish(false, "error"), 30000);
 
-      try {
-        const playPromise = audio.play();
-        if (playPromise && typeof playPromise.then === "function") {
-          playPromise
-            .then(() => {
-              audioUnlocked = true;
-              audio.playbackRate = speed;
-            })
-            .catch((err) => {
-              const isAutoplay = err && (err.name === "NotAllowedError" || String(err).includes("NotAllowedError"));
-              const isAbort = err && err.name === "AbortError";
-              finish(false, isAutoplay ? "autoplay" : isAbort ? null : "error");
-            });
+        try {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(() => {
+                audioUnlocked = true;
+                audio.playbackRate = speed;
+              })
+              .catch((err) => {
+                const isAutoplay = err && (err.name === "NotAllowedError" || String(err).includes("NotAllowedError"));
+                const isAbort = err && err.name === "AbortError";
+                if (isAbort && !useFreshAudio && tokenObj[tokenKey] === expectedToken) {
+                  finish(false, null, true);
+                  return;
+                }
+                finish(false, isAutoplay ? "autoplay" : isAbort ? null : "error");
+              });
+          }
+        } catch {
+          finish(false, "error");
         }
-      } catch {
-        finish(false, "error");
-      }
-    });
+      });
+
+    const first = await attemptPlay(false);
+    if (first.retry && tokenObj[tokenKey] === expectedToken) {
+      const second = await attemptPlay(true);
+      return second.ok;
+    }
+    return first.ok;
   }
 
   async function runCountdown(seconds, tokenObj, tokenKey, expectedToken) {
@@ -752,8 +770,8 @@
             state.isPlaying = false;
             updatePlayButton();
             if (state.lastAudioError === "autoplay") {
-              $("phase-detail").textContent = "모바일 자동재생 제한으로 대기 중입니다. 아래 '▶ 자동 학습 시작'을 눌러주세요.";
-            } else if (state.lastAudioError === "error") {
+              $("phase-detail").textContent = "브라우저 자동재생 제한으로 대기 중입니다. '▶ 자동 학습 시작'을 눌러주세요.";
+            } else {
               $("phase-detail").textContent = "음성 재생에 일시적 오류가 발생했습니다. '▶ 자동 학습 시작'을 다시 눌러주세요.";
             }
           }
