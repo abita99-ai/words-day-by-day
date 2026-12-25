@@ -64,6 +64,9 @@
     if (searchWrap) {
       searchWrap.hidden = name !== "home";
     }
+    if (name !== "home") {
+      window.scrollTo(0, 0);
+    }
   }
 
   function goToPreviousView() {
@@ -78,10 +81,28 @@
     }
   });
 
+  const SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+  const sharedAudio = new Audio();
+  sharedAudio.preload = "auto";
+  let audioUnlocked = false;
+
+  function unlockAudioPlayer() {
+    if (audioUnlocked) return;
+    try {
+      sharedAudio.src = SILENT_WAV;
+      const p = sharedAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          audioUnlocked = true;
+          sharedAudio.pause();
+        }).catch(() => {});
+      }
+    } catch {}
+  }
+
   function stopCurrentAudio() {
     if (state.currentAudio) {
       state.currentAudio.pause();
-      state.currentAudio.src = "";
       state.currentAudio = null;
     }
   }
@@ -179,6 +200,7 @@
   }
 
   async function playTts(text, speed = state.settings.speed, tokenObj = state, tokenKey = "runToken", expectedToken = state.runToken, voiceOverride = null) {
+    state.lastAudioError = null;
     if (tokenObj[tokenKey] !== expectedToken) return false;
     const targetVoice = voiceOverride || state.settings.voice;
     const audioSrc = await getCachedAudioUrl(text, targetVoice);
@@ -186,18 +208,30 @@
 
     return new Promise((resolve) => {
       stopCurrentAudio();
-      const audio = new Audio(audioSrc);
+      const audio = sharedAudio;
+      audio.onended = null;
+      audio.onerror = null;
+      audio.src = audioSrc;
       audio.playbackRate = speed;
       state.currentAudio = audio;
 
-      const finish = (ok) => {
+      const finish = (ok, errReason = null) => {
+        audio.onended = null;
+        audio.onerror = null;
         if (state.currentAudio === audio) state.currentAudio = null;
+        if (!ok && errReason) state.lastAudioError = errReason;
         resolve(ok && tokenObj[tokenKey] === expectedToken);
       };
 
-      audio.addEventListener("ended", () => finish(true), { once: true });
-      audio.addEventListener("error", () => finish(false), { once: true });
-      audio.play().catch(() => finish(false));
+      audio.onended = () => finish(true);
+      audio.onerror = () => finish(false, "error");
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch((err) => {
+          const isAutoplay = err && (err.name === "NotAllowedError" || String(err).includes("NotAllowedError"));
+          finish(false, isAutoplay ? "autoplay" : "error");
+        });
+      }
     });
   }
 
@@ -252,6 +286,7 @@
       const num = (savedSession.word_index || 0) + 1;
       msg.textContent = `Day ${dayNumber}에서 이전에 학습하던 기록(${num}번 단어: "${savedSession.word}")이 있습니다. 어디부터 시작할까요?`;
       const onClose = () => {
+        unlockAudioPlayer();
         dlg.removeEventListener("close", onClose);
         resolve(dlg.returnValue);
       };
@@ -395,7 +430,10 @@
         <div class="day-card-sub">${escapeHtml(d.subtitle)}</div>
         <div class="day-card-meta">${d.type === "review" ? "빠른 듣기 100 + 중요도 20 퀴즈" : `${d.count}개 단어 · 약 10~15분`}</div>
       `;
-      card.addEventListener("click", () => openDay(d.day));
+      card.addEventListener("click", () => {
+        unlockAudioPlayer();
+        openDay(d.day);
+      });
       grid.appendChild(card);
     });
   }
@@ -642,7 +680,18 @@
       if (step.kind === "word_listen" || step.kind === "expr_listen") {
         const voiceOverride = step.voiceType === "indian" ? state.settings.indianVoice : null;
         const ok = await playTts(step.text, state.settings.speed, state, "runToken", token, voiceOverride);
-        if (!ok) break;
+        if (!ok) {
+          if (state.runToken === token) {
+            state.isPlaying = false;
+            updatePlayButton();
+            if (state.lastAudioError === "autoplay") {
+              $("phase-detail").textContent = "모바일 자동재생 제한으로 대기 중입니다. 아래 '▶ 자동 학습 시작'을 눌러주세요.";
+            } else if (state.lastAudioError === "error") {
+              $("phase-detail").textContent = "음성 재생에 일시적 오류가 발생했습니다. '▶ 자동 학습 시작'을 다시 눌러주세요.";
+            }
+          }
+          break;
+        }
         const gapMs = step.kind === "expr_listen" ? 220 : 450;
         const paused = await sleep(gapMs, state, "runToken", token);
         if (!paused) break;
@@ -657,6 +706,7 @@
   }
 
   function togglePlayPause() {
+    unlockAudioPlayer();
     cancelAutoResume();
     if (state.isPlaying) {
       state.runToken++;
@@ -1070,10 +1120,12 @@
   $("btn-review-back").addEventListener("click", goToPreviousView);
 
   $("btn-continue-next").addEventListener("click", () => {
+    unlockAudioPlayer();
     openDay(getNextUncompletedDay());
   });
 
   $("btn-jump-comp").addEventListener("click", () => {
+    unlockAudioPlayer();
     const compDay = (state.curriculum?.days || []).find((d) => d.title && d.title.includes("비교 표현"));
     if (compDay) openDay(compDay.day);
   });
@@ -1119,6 +1171,7 @@
   $("btn-play-pause").addEventListener("click", togglePlayPause);
 
   $("btn-replay-step").addEventListener("click", () => {
+    unlockAudioPlayer();
     cancelAutoResume();
     state.runToken++;
     stopCurrentAudio();
@@ -1129,6 +1182,7 @@
   });
 
   $("btn-next-step").addEventListener("click", () => {
+    unlockAudioPlayer();
     cancelAutoResume();
     state.runToken++;
     stopCurrentAudio();
@@ -1148,6 +1202,7 @@
   });
 
   $("btn-prev-word").addEventListener("click", () => {
+    unlockAudioPlayer();
     stopAllPlayback();
     if (state.wordIndex > 0) {
       loadWordIntoStudy(state.wordIndex - 1);
@@ -1158,6 +1213,7 @@
   });
 
   $("btn-next-word").addEventListener("click", () => {
+    unlockAudioPlayer();
     stopAllPlayback();
     if (state.wordIndex < state.currentDay.words.length - 1) {
       loadWordIntoStudy(state.wordIndex + 1);
